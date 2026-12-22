@@ -30,10 +30,11 @@ def lookup(client, hostname, prefix):
             "@" + client.resolver, hostname, "A"]
     if prefix is not None:
         args.append("+subnet=" + prefix)
+    started = time.time()
     start = time.monotonic()
     output = run(client.node, *args)
     elapsed = time.monotonic() - start
-    return dict(parse_answer(output), requested_prefix=prefix, resolver=client.resolver,
+    return dict(parse_answer(output), hostname=hostname, started=started, ended=time.time(), requested_prefix=prefix, resolver=client.resolver,
                 lookup_ms=round(elapsed * 1000, 3))
 
 
@@ -88,6 +89,9 @@ def main():
     parser.add_argument("--clients", nargs="+", help="Only these clients disclose a subnet")
     parser.add_argument("--no-ecs", action="store_true")
     parser.add_argument("--wait-ttl", action="store_true")
+    parser.add_argument("--ttl", type=int, choices=[20, 60, 300])
+    parser.add_argument("--observe", action="store_true")
+    parser.add_argument("--change", action="store_true")
     parser.add_argument("--edges", action="store_true")
     args = parser.parse_args()
     if args.clients and args.no_ecs:
@@ -95,6 +99,15 @@ def main():
     subnet("127.0.0.1", args.bits, True)
 
     def report(lab):
+        from dns_observe import observe, change_rows
+        if args.observe or args.change:
+            rows = (change_rows(lab) if args.change else
+                    dns_rows(lab, args.bits, set(args.clients or []), args.wait_ttl))
+            observe(lab, rows)
+            if args.edges:
+                for row in edge_rows(lab):
+                    print(row)
+            return
         with (lab.stack.root / "ecs.jsonl").open("w") as out:
             from itertools import chain
             dns = dns_rows(lab, args.bits, set(args.clients or []), args.wait_ttl)
@@ -104,6 +117,12 @@ def main():
 
     config = json.loads(args.config.read_text())
     config["cdn"]["ecs_bits"] = args.bits
+    if args.ttl:
+        config["cdn"]["ttl"] = args.ttl
+    if args.change:
+        if args.clients or args.wait_ttl:
+            parser.error("--change uses one client and waits for TTL automatically")
+        config["cdn"]["trial_record"] = True
     with TemporaryDirectory() as tmp:
         path = Path(tmp) / "experiment.json"
         path.write_text(json.dumps(config))

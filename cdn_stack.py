@@ -59,6 +59,8 @@ class CDNStack:
         records = [f'$TTL {self.ttl}', '@ IN SOA ns hostmaster (1 60 60 3600 8)',
                    '@ IN NS ns', f'ns IN A {auth_ip}',
                    f'any IN A {provider["anycast"].split("/")[0]}']
+        if self.model.config["cdn"].get("trial_record"):
+            records.append(f"trial IN A {sites[provider['default_site']]}")
         rules = sorted(provider["mappings"].items(),
                        key=lambda item: ipaddress.IPv4Network(item[0]).prefixlen, reverse=True)
         # Split the master-file record into quoted chunks; PowerDNS concatenates them.
