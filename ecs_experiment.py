@@ -62,6 +62,23 @@ def dns_rows(lab, bits, selected, wait_ttl):
                            provider=provider, site=sites[result["address"]], configured_ttl=stack.ttl)
 
 
+def edge_rows(lab):
+    from uuid import uuid4
+    name = next(n for n, r in lab.model.routers.items() if r.get("role") == "client")
+    client = Client(lab, name)
+    for provider, spec in lab.stack.providers.items():
+        path = "object.txt?trial=" + uuid4().hex
+        for site, address in lab.stack.sites(provider).items():
+            for expected in ("MISS", "HIT"):
+                actual, status, owner, body = client.fetch("cdn." + spec["zone"], address, path)
+                if (actual, owner) != (site, provider):
+                    raise RuntimeError("Unexpected edge or provider")
+                yield dict(kind="http", timestamp=time.time(), client=name, site=site,
+                           provider=provider, path=path, expected=expected, observed=status)
+                if status != expected:
+                    raise RuntimeError(f"{site}: expected {expected}, got {status}")
+
+
 def main():
     from pathlib import Path
     from tempfile import TemporaryDirectory
@@ -71,6 +88,7 @@ def main():
     parser.add_argument("--clients", nargs="+", help="Only these clients disclose a subnet")
     parser.add_argument("--no-ecs", action="store_true")
     parser.add_argument("--wait-ttl", action="store_true")
+    parser.add_argument("--edges", action="store_true")
     args = parser.parse_args()
     if args.clients and args.no_ecs:
         parser.error("--clients requires ECS")
@@ -78,7 +96,9 @@ def main():
 
     def report(lab):
         with (lab.stack.root / "ecs.jsonl").open("w") as out:
-            for row in dns_rows(lab, args.bits, set(args.clients or []), args.wait_ttl):
+            from itertools import chain
+            dns = dns_rows(lab, args.bits, set(args.clients or []), args.wait_ttl)
+            for row in chain(dns, edge_rows(lab) if args.edges else ()):
                 print(json.dumps(row), file=out, flush=True)
                 print(row, flush=True)
 
