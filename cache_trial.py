@@ -102,3 +102,66 @@ def trial(lab, provider, scenario, invalidate, interval, timeout):
         if remaining <= 0 or not pending:
             break
         time.sleep(min(interval, remaining))
+
+
+def summarize(rows):
+    from statistics import mean
+    result = {}
+    for phase in ("baseline", "update"):
+        samples = [r for r in rows if r["phase"] == phase]
+        if not samples:
+            continue
+        result[phase] = dict(count=len(samples), mean_ms=mean(r["latency_ms"] for r in samples),
+                             stale_ratio=mean(r["stale"] for r in samples))
+        for status in ("HIT", "MISS", "EXPIRED", "REVALIDATED", "DISABLED"):
+            result[phase][status] = mean(r["status"] == status for r in samples)
+    fresh = {r["site"]: None for r in rows}
+    for r in rows:
+        if r["phase"] == "update" and not r["stale"] and fresh[r["site"]] is None:
+            fresh[r["site"]] = r["elapsed"]
+    result["first_fresh_s"] = fresh
+    result["consistency_s"] = None if None in fresh.values() else max(fresh.values(), default=None)
+    return result
+
+
+def main():
+    import argparse
+    import json
+    import math
+    from lab import main as launch
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, default=Path(__file__).with_name("topology.stack.json"))
+    parser.add_argument("--provider", default="alpha")
+    parser.add_argument("--scenario", choices=["cold", "hot", "partial", "mixed", "inconsistent"],
+                        default="hot")
+    parser.add_argument("--purge", nargs="+", help="Site names or all")
+    parser.add_argument("--interval", type=float, default=1)
+    parser.add_argument("--timeout", type=float, default=75)
+    args = parser.parse_args()
+    if not all(math.isfinite(x) and x > 0 for x in (args.interval, args.timeout)):
+        parser.error("Use positive finite times")
+    if args.scenario == "inconsistent" and args.purge:
+        parser.error("Inconsistent mode already invalidates one edge")
+
+    def report(lab):
+        root = lab.stack.root
+        spec = lab.stack.providers[args.provider]
+        rows = []
+        with (root / "cache.jsonl").open("w") as out:
+            for row in trial(lab, args.provider, args.scenario, args.purge, args.interval, args.timeout):
+                rows.append(row)
+                print(json.dumps(row), file=out, flush=True)
+        summary = summarize(rows)
+        log = root / spec["origin"] / "access.log"
+        summary["origin_requests"] = sum(f"GET /{OBJECT} HTTP/" in line
+                                         for line in log.read_text().splitlines())
+        summary["settings"] = vars(args)
+        output = json.dumps(summary, indent=2, default=str)
+        (root / "cache-summary.json").write_text(output)
+        print(output)
+
+    launch(["--config", str(args.config)], demonstration=report)
+
+
+if __name__ == "__main__":
+    main()
