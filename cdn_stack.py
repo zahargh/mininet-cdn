@@ -12,6 +12,9 @@ class CDNStack:
         self.port = port
         self.ecs = ecs
         spec = model.config["cdn"]
+        self.ecs_bits = spec.get("ecs_bits", 24)
+        if type(self.ecs_bits) is not int or not 1 <= self.ecs_bits <= 32:
+            raise ValueError("ecs_bits must be an integer from 1 to 32")
         self.authority = spec["authority"]
         self.resolver = spec["resolver"]
         self.providers = spec["providers"]
@@ -124,7 +127,7 @@ guardian=no
             if "client_ip" in router:
                 config.append(f'  access-control: {router["client_ip"]}/32 allow')
         if self.ecs:
-            config.extend([f"  send-client-subnet: {authority}", "  max-client-subnet-ipv4: 24"])
+            config.extend([f"  send-client-subnet: {authority}", f"  max-client-subnet-ipv4: {self.ecs_bits}"])
         for provider in self.providers.values():
             config.extend(["stub-zone:", f'  name: "{provider["zone"]}"', f"  stub-addr: {authority}"])
         path = self.write(node, "unbound.conf", "\n".join(config) + "\n")
