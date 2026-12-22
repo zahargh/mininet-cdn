@@ -67,12 +67,16 @@ def observe(lab, rows):
     if proc.returncode:
         raise RuntimeError("Capture failed. See capture.log")
     events = list(exchange(path))
+    results = []
     with (stack.root / "ecs.jsonl").open("w") as output:
         for row in samples:
             result = annotate(row, events)
+            results.append(result)
             print(json.dumps(result), file=output)
             print(result, flush=True)
-    if not any(not e["response"] for e in events):
+    if any(r["phase"] == "after_expiry" and r["stale"] for r in results):
+        raise RuntimeError("Resolver still stale after expiry")
+    if not any(r["authority_queries"] for r in results):
         raise RuntimeError("No upstream A queries captured")
 
 
