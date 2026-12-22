@@ -225,6 +225,9 @@ http {{
             proxy_bind {address};
             proxy_pass http://{origin_ip}:8081;
             proxy_cache {zone};
+            proxy_cache_key "$proxy_host$request_uri";
+            proxy_cache_revalidate on;
+            proxy_cache_lock on;
             proxy_cache_valid 200 {policy["ttl"]}s;
             add_header X-CDN-Provider {provider} always;
             add_header X-CDN-Site {site} always;

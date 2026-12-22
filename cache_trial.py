@@ -27,3 +27,23 @@ def publish(stack, provider, version):
     finally:
         staged.unlink(missing_ok=True)
     return time.monotonic()
+
+
+def purge(stack, provider, selected=None):
+    """Invalidate the trial URL between requests on a quiescent lab."""
+    import hashlib
+    sites = stack.sites(provider)
+    targets = set(sites if selected is None else selected)
+    if targets - sites.keys():
+        raise ValueError("Site outside provider")
+    origin = stack.providers[provider]["origin"]
+    key = f"{stack.model.router_ids[origin]}:8081/{OBJECT}"
+    # Nginx flat cache filename for the explicit proxy_cache_key.
+    filename = hashlib.md5(key.encode(), usedforsecurity=False).hexdigest()
+    removed = []
+    for site in sorted(targets):
+        entry = stack.root / site / "cache" / filename
+        if entry.is_file():
+            entry.unlink()
+            removed.append(site)
+    return removed
