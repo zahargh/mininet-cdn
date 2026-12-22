@@ -19,7 +19,7 @@ def exchange(path):
                 raise RuntimeError("TCP DNS observed. Inspect the pcap for stream reassembly.")
             if UDP not in packet:
                 continue
-            msg = dns.message.from_wire(bytes(packet[UDP].payload))
+            msg = dns.message.from_wire(bytes(packet[UDP].payload)[:packet[UDP].len - 8])
             if not msg.question or msg.question[0].rdtype != 1:
                 continue
             ecs = next((o for o in msg.options if o.otype == 8), None)

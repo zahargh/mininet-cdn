@@ -24,7 +24,7 @@ First and repeat are request order, not verified DNS misses or hits.
 Clients may share cached answers. Compare remaining_ttl and lookup_ms
 (includes dig startup). --wait-ttl adds a pass after TTL + 1 seconds.
 To confirm forwarding, capture port 53 on the authority in its namespace.
-The runner does not count upstream queries.
+Use --observe to count upstream A queries automatically.
 
 --edges pins HTTP directly to each unicast edge using one unique URL per
 provider. The first client requests it twice per edge. Each independent
@@ -34,3 +34,20 @@ No cache replication, routing changes or failure injection are involved.
 Offline tests use simulated HTTP responses.
 
     python3 -m unittest test_ecs_experiment
+
+## Ubuntu batch
+
+Follow TESTING.md for the Mininet prerequisites. Additionally install
+tcpdump python3-scapy python3-dnspython. Run sudo python3 run_zahra.py
+on a dedicated VM. Use python3 run_zahra.py --list for the matrix.
+The summary reports process exit status. Inspect the observations separately.
+
+In ecs.jsonl compare ispir1 and ispir2 at /24 and /32. Check wire_prefixes
+and wire_scopes for the resolver side, response_prefix and scope for the
+client side. A zero authority_queries count means no matching upstream A
+query in the successful dig window. Check capture.log for drops before
+inferring reuse. Capture requires UDP DNS and aborts on TCP.
+For --change, a separate trial A record switches sites using a live BIND
+backend reload. Direct probes verify both answers outside the measurement
+windows. Compare before, after_change, near_expiry and after_expiry.
+Only the generated runtime zone changes. TTL trials use one client.
