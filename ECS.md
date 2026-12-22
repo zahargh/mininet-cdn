@@ -51,3 +51,12 @@ For --change, a separate trial A record switches sites using a live BIND
 backend reload. Direct probes verify both answers outside the measurement
 windows. Compare before, after_change, near_expiry and after_expiry.
 Only the generated runtime zone changes. TTL trials use one client.
+
+Run sudo python3 run_zahra.py --repeat 3 for one offline suite and three
+rounds of 19 live cases. Each live case launches a fresh lab. Keep the VM
+awake. Check summary.txt before using statistics.json. Each metric includes
+successful runs only, with sample count, raw values, mean and sample standard
+deviation (null for one run). DNS latency is averaged within phase per run.
+The unchanged-content case expects MISS, HIT, REVALIDATED, HIT on each edge
+and one origin HTTP 304 per edge. DNS changes require captured upstream
+queries and responses both before the change and after expiry.
