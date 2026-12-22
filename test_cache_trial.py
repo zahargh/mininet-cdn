@@ -65,3 +65,16 @@ class CacheTests(unittest.TestCase):
         self.assertIsNone(summarize(rows[:2])["consistency_s"])
         self.assertEqual(summarize(rows)["consistency_s"], 3)
         self.assertAlmostEqual(summarize(rows)["update"]["stale_ratio"], 1/3)
+
+
+class RevalidationTests(unittest.TestCase):
+    def test_unchanged(self):
+        from cache_trial import verify_revalidation
+        rows = [dict(site="fra", served=1, phase=p, status=s) for p, s in
+                zip(("warm", "baseline", "revalidate", "reuse"), ("MISS", "HIT", "REVALIDATED", "HIT"))]
+        verify_revalidation(rows, ["fra"], 1)
+        with self.assertRaises(RuntimeError):
+            verify_revalidation(rows, ["fra"], 0)
+        rows[2]["status"] = "EXPIRED"
+        with self.assertRaises(RuntimeError):
+            verify_revalidation(rows, ["fra"], 1)

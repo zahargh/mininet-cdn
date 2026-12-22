@@ -52,7 +52,7 @@ def purge(stack, provider, selected=None):
 def warm_sites(sites, scenario):
     names = sorted(sites)
     return {"cold": [], "hot": names, "partial": names[:1],
-            "mixed": names[1:], "inconsistent": names}[scenario]
+            "mixed": names[1:], "inconsistent": names, "revalidate": names}[scenario]
 
 
 def sample(client, stack, provider, site, version, phase, changed=None):
@@ -84,6 +84,15 @@ def trial(lab, provider, scenario, invalidate, interval, timeout):
         yield sample(client, stack, provider, site, 1, "warm")
     for site in sites:
         yield sample(client, stack, provider, site, 1, "baseline")
+    if scenario == "revalidate":
+        from cdn_stack import cache_policy
+        ttl = max(cache_policy(stack.providers[provider].get("cache"),
+                               stack.model.routers[site].get("cache"))["ttl"] for site in sites)
+        time.sleep(ttl + 2)
+        for phase in ("revalidate", "reuse"):
+            for site in sites:
+                yield sample(client, stack, provider, site, 1, phase)
+        return
     changed = publish(stack, provider, 2)
     if scenario == "inconsistent":
         invalidate = [sorted(sites)[0]]
@@ -107,7 +116,7 @@ def trial(lab, provider, scenario, invalidate, interval, timeout):
 def summarize(rows):
     from statistics import mean
     result = {}
-    for phase in ("baseline", "update"):
+    for phase in ("baseline", "update", "revalidate", "reuse"):
         samples = [r for r in rows if r["phase"] == phase]
         if not samples:
             continue
@@ -115,6 +124,8 @@ def summarize(rows):
                              stale_ratio=mean(r["stale"] for r in samples))
         for status in ("HIT", "MISS", "EXPIRED", "REVALIDATED", "DISABLED"):
             result[phase][status] = mean(r["status"] == status for r in samples)
+    if "revalidate" in result:
+        return result
     fresh = {r["site"]: None for r in rows}
     for r in rows:
         if r["phase"] == "update" and not r["stale"] and fresh[r["site"]] is None:
@@ -122,6 +133,16 @@ def summarize(rows):
     result["first_fresh_s"] = fresh
     result["consistency_s"] = None if None in fresh.values() else max(fresh.values(), default=None)
     return result
+
+
+def verify_revalidation(rows, sites, origin_304):
+    expected = {"warm": "MISS", "baseline": "HIT", "revalidate": "REVALIDATED", "reuse": "HIT"}
+    for site in sites:
+        observed = [(r["phase"], r["status"]) for r in rows if r["site"] == site]
+        if observed != list(expected.items()):
+            raise RuntimeError(f"Unexpected revalidation sequence on {site}: {observed}")
+    if origin_304 != len(sites) or any(r["served"] != 1 for r in rows):
+        raise RuntimeError("Expected unchanged v1 and one origin 304 per edge")
 
 
 def main():
@@ -132,7 +153,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=Path(__file__).with_name("topology.stack.json"))
     parser.add_argument("--provider", default="alpha")
-    parser.add_argument("--scenario", choices=["cold", "hot", "partial", "mixed", "inconsistent"],
+    parser.add_argument("--scenario", choices=["cold", "hot", "partial", "mixed", "inconsistent", "revalidate"],
                         default="hot")
     parser.add_argument("--purge", nargs="+", help="Site names or all")
     parser.add_argument("--interval", type=float, default=1)
@@ -140,8 +161,8 @@ def main():
     args = parser.parse_args()
     if not all(math.isfinite(x) and x > 0 for x in (args.interval, args.timeout)):
         parser.error("Use positive finite times")
-    if args.scenario == "inconsistent" and args.purge:
-        parser.error("Inconsistent mode already invalidates one edge")
+    if args.scenario in ("inconsistent", "revalidate") and args.purge:
+        parser.error("This scenario controls its own cache state")
 
     def report(lab):
         root = lab.stack.root
@@ -155,10 +176,16 @@ def main():
         log = root / spec["origin"] / "access.log"
         summary["origin_requests"] = sum(f"GET /{OBJECT} HTTP/" in line
                                          for line in log.read_text().splitlines())
+        summary["origin_304"] = sum(f'GET /{OBJECT} HTTP/' in line and '" 304 ' in line
+                                    for line in log.read_text().splitlines())
         summary["settings"] = vars(args)
         output = json.dumps(summary, indent=2, default=str)
         (root / "cache-summary.json").write_text(output)
         print(output)
+        if args.scenario == "revalidate":
+            verify_revalidation(rows, lab.stack.sites(args.provider), summary["origin_304"])
+        elif summary["consistency_s"] is None:
+            raise RuntimeError("Timed out before all sites served v2")
 
     launch(["--config", str(args.config)], demonstration=report)
 
