@@ -31,12 +31,12 @@ class StackTests(unittest.TestCase):
         alpha = self.config["cdn"]["providers"]["alpha"]
         self.assertEqual(alpha["expected_catchment"],
                          {"ispeu": "fra", "ispir1": "dxb", "ispir2": "dxb"})
-        self.assertEqual(model.origins["ispir1"], ["10.255.0.12/32"])
+        self.assertEqual(model.origins["ispir1"], ["10.255.0.12/32", "10.254.2.1/32"])
 
     def test_separate_services_and_ecs_modes(self):
         model = Model(self.config)
         with tempfile.TemporaryDirectory() as tmp:
-            directory = Path(tmp)
+            directory = Path(tmp).resolve()
             for ecs in (False, True):
                 with self.subTest(ecs=ecs):
                     stack = CDNStack(model, directory, ecs=ecs)
@@ -53,7 +53,7 @@ class StackTests(unittest.TestCase):
                     ])
             origin = directory / "origina"
             conf = (origin / "nginx.conf").read_text()
-            self.assertIn(f'root "{origin}/objects";', conf)
+            self.assertIn(f'root "{origin / "objects"}";', conf)
             self.assertIn(f'access_log "{origin}/access.log";', conf)
             self.assertIn("listen 10.255.0.14:8081;", conf)
             self.assertEqual((origin / "objects/object.txt").read_text(), "alpha\n")
@@ -63,7 +63,7 @@ class StackTests(unittest.TestCase):
             zone = (directory / "t2eu/alpha.test.zone").read_text()
             self.assertIn("any IN A 203.0.113.1", zone)
             self.assertIn("p='198.51.100.11'", zone)
-            self.assertNotIn("netmask(", zone)
+            self.assertIn("netmask({'10.254.2.0/24'})", zone)
 
     def test_http_probe_preserves_cache_status_case(self):
         client = Client.__new__(Client)
