@@ -158,7 +158,8 @@ http {{
         for site, address in self.sites(name).items():
             directory = self.root / site
             config = self.write(site, "nginx.conf", nginx_config(
-                directory, name, site, address, origin_ip, self.port))
+                directory, name, site, address, origin_ip, self.port, provider.get("cache"),
+                self.model.routers[site].get("cache")))
             self.services.append((site, ["nginx", "-p", str(directory) + "/", "-c", str(config)]))
 
     def render(self, resolver_directory=None):
@@ -189,7 +190,25 @@ http {{
             self.resolver_config = None
 
 
-def nginx_config(directory, provider, site, address, origin_ip, port):
+def cache_policy(*layers):
+    options = dict(enabled=True, ttl=60, size_mb=16)
+    for layer in layers:
+        if layer is None:
+            continue
+        if not isinstance(layer, dict) or layer.keys() - options.keys():
+            raise ValueError("Invalid cache policy")
+        options.update(layer)
+    if type(options["enabled"]) is not bool:
+        raise ValueError("Expected boolean cache.enabled")
+    for key in ("ttl", "size_mb"):
+        if type(options[key]) is not int or not 1 <= options[key] <= 86400:
+            raise ValueError(f"Invalid cache.{key}")
+    return options
+
+
+def nginx_config(directory, provider, site, address, origin_ip, port, defaults=None, override=None):
+    policy = cache_policy(defaults, override)
+    zone, status = ("edge", "$upstream_cache_status") if policy["enabled"] else ("off", "DISABLED")
     return f"""daemon off;
 worker_processes 1;
 pid "{directory}/nginx.pid";
@@ -199,17 +218,17 @@ http {{
     access_log "{directory}/access.log";
     client_body_temp_path "{directory}/body";
     proxy_temp_path "{directory}/proxy";
-    proxy_cache_path "{directory}/cache" keys_zone=edge:1m max_size=16m;
+    proxy_cache_path "{directory}/cache" keys_zone=edge:1m max_size={policy["size_mb"]}m;
     server {{
         listen {port};
         location / {{
             proxy_bind {address};
             proxy_pass http://{origin_ip}:8081;
-            proxy_cache edge;
-            proxy_cache_valid 200 60s;
+            proxy_cache {zone};
+            proxy_cache_valid 200 {policy["ttl"]}s;
             add_header X-CDN-Provider {provider} always;
             add_header X-CDN-Site {site} always;
-            add_header X-Cache $upstream_cache_status always;
+            add_header X-Cache {status} always;
         }}
     }}
 }}
