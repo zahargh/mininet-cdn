@@ -38,6 +38,20 @@ def annotate(row, events):
                 wire_scopes=[e["scope"] for e in replies])
 
 
+def check_capture(results, log):
+    import re
+    if re.search(r"(?m)^[1-9]\d* packets dropped by kernel", log):
+        raise RuntimeError("Kernel dropped packets during DNS capture")
+    for row in results:
+        if row["phase"] in ("before", "after_expiry"):
+            if not row["authority_queries"] or not row["wire_scopes"]:
+                raise RuntimeError(f"Missing upstream query or reply at {row['phase']}")
+        if row["phase"] == "after_expiry" and row["stale"]:
+            raise RuntimeError("Resolver still stale after expiry")
+    if not any(r["authority_queries"] for r in results):
+        raise RuntimeError("No upstream A queries captured")
+
+
 def observe(lab, rows):
     import dns.message
     import scapy.all
@@ -48,7 +62,7 @@ def observe(lab, rows):
     path = stack.root / "authority.pcap"
     samples = []
     with path.open("wb") as out, (stack.root / "capture.log").open("wb") as err:
-        proc = node.popen(["tcpdump", "-i", "any", "-U", "-s", "0", "-w", "-",
+        proc = node.popen(["tcpdump", "--immediate-mode", "-nn", "-i", "any", "-U", "-s", "0", "-w", "-",
                            f"host {resolver} and host {authority} and port 53"],
                           stdout=out, stderr=err)
         try:
@@ -60,7 +74,8 @@ def observe(lab, rows):
                 for row in rows:
                     samples.append(row)
                     print(json.dumps(row), file=raw, flush=True)
-            time.sleep(1)
+            # Allow the last response to reach the pcap before stopping tcpdump.
+            time.sleep(2)
         finally:
             proc.send_signal(signal.SIGINT)
             proc.wait(timeout=10)
@@ -74,10 +89,7 @@ def observe(lab, rows):
             results.append(result)
             print(json.dumps(result), file=output)
             print(result, flush=True)
-    if any(r["phase"] == "after_expiry" and r["stale"] for r in results):
-        raise RuntimeError("Resolver still stale after expiry")
-    if not any(r["authority_queries"] for r in results):
-        raise RuntimeError("No upstream A queries captured")
+    check_capture(results, (stack.root / "capture.log").read_text())
 
 
 def change_rows(lab):

@@ -37,3 +37,17 @@ class ObservationTests(unittest.TestCase):
         row = lookup(Mock(resolver="10.0.0.1"), "cdn.alpha.test", "0.0.0.0/0")
         self.assertLessEqual(row["started"], row["ended"])
         self.assertIn("+subnet=0.0.0.0/0", run.call_args.args)
+
+
+class CaptureChecks(unittest.TestCase):
+    def test_expiry_evidence(self):
+        from dns_observe import check_capture
+        first = dict(phase="before", authority_queries=1, wire_scopes=[None])
+        last = dict(first, phase="after_expiry", stale=False)
+        check_capture([first, last], "0 packets dropped by kernel")
+        for bad in (dict(last, authority_queries=0), dict(last, wire_scopes=[]),
+                    dict(last, stale=True)):
+            with self.assertRaises(RuntimeError):
+                check_capture([first, bad], "")
+        with self.assertRaises(RuntimeError):
+            check_capture([first, last], "2 packets dropped by kernel")
