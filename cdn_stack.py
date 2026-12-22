@@ -1,0 +1,213 @@
+"""Generate and run the authoritative DNS, recursive DNS, origin and edge services."""
+import ipaddress
+import re
+import tempfile
+from pathlib import Path
+
+
+class CDNStack:
+    def __init__(self, model, directory, port=8080, ecs=True):
+        self.model = model
+        self.root = Path(directory).resolve()
+        self.port = port
+        self.ecs = ecs
+        spec = model.config["cdn"]
+        self.authority = spec["authority"]
+        self.resolver = spec["resolver"]
+        self.providers = spec["providers"]
+        self.ttl = spec["ttl"]
+        self.services = []
+        self.edges = {}
+        self.resolver_config = None
+        if not self.providers or type(self.ttl) is not int or not 1 <= self.ttl <= 86400:
+            raise ValueError("Configure providers and a TTL from 1 to 86400 seconds")
+        placements = [self.authority, self.resolver]
+        zones = set()
+        for name, provider in self.providers.items():
+            zone = provider["zone"]
+            if not re.fullmatch(r"[a-z][a-z0-9-]{0,40}", name) or not re.fullmatch(r"(?:[a-z][a-z0-9-]{0,40}\.)+test", zone) or zone in zones:
+                raise ValueError("Use unique local .test zones and simple provider names")
+            zones.add(zone)
+            placements.append(provider["origin"])
+            sites = self.sites(name)
+            if provider["default_site"] not in sites:
+                raise ValueError("Default site must belong to its provider")
+            for prefix, site in provider["mappings"].items():
+                ipaddress.IPv4Network(prefix)
+                if site not in sites:
+                    raise ValueError("Mapping crosses provider boundary")
+        if len(set(placements)) != len(placements) or any(n not in model.routers for n in placements):
+            raise ValueError("Use distinct existing authority, resolver and origin nodes")
+
+    def sites(self, name):
+        return {node: router["unicast"].split("/")[0] for node, router in self.model.routers.items()
+                if router.get("role") == "site" and router.get("provider") == name}
+
+    def write(self, node, filename, content):
+        directory = self.root / node
+        directory.mkdir(parents=True, exist_ok=True)
+        path = directory / filename
+        path.write_text(content, encoding="ascii")
+        return path
+
+    def zone(self, name, provider):
+        sites = self.sites(name)
+        auth_ip = self.model.router_ids[self.authority]
+        records = [f'$TTL {self.ttl}', '@ IN SOA ns hostmaster (1 60 60 3600 8)',
+                   '@ IN NS ns', f'ns IN A {auth_ip}',
+                   f'any IN A {provider["anycast"].split("/")[0]}']
+        rules = sorted(provider["mappings"].items(),
+                       key=lambda item: ipaddress.IPv4Network(item[0]).prefixlen, reverse=True)
+        # Split the master-file record into quoted chunks; PowerDNS concatenates them.
+        chunks = [';local p']
+        for index, (prefix, site) in enumerate(rules):
+            branch = 'if' if index == 0 else 'elseif'
+            chunks.append(f" {branch} netmask({{'{prefix}'}}) then p='{sites[site]}'")
+        default = sites[provider["default_site"]]
+        chunks.append(f" else p='{default}' end " if rules else f" p='{default}' ")
+        # 4.5 accepts one flat pool. "all" also returns the full pool on
+        # total failure. Include an unserved loopback in the authority namespace
+        # to distinguish that fallback from a list of genuinely healthy edges.
+        chunks.append("local up=ifportup(" + str(self.port) + ",{'127.0.0.2',")
+        chunks.extend(f"'{address}'," for address in sites.values())
+        chunks.append("},{source='" + auth_ip + "',selector='all',backupSelector='all',timeout='1'}) ")
+        chunks.append("local first=nil local preferred=false ")
+        chunks.append("for _,ip in ipairs(up) do if ip=='127.0.0.2' then return {} end ")
+        chunks.append("first=first or ip if ip==p then preferred=true end end ")
+        chunks.append("if preferred then return p end return first or {}")
+        records.append('cdn IN LUA A (\n' + '\n'.join(f' "{part}"' for part in chunks) + '\n)')
+        return '\n'.join(records) + '\n'
+
+    def render_authority(self):
+        node = self.authority
+        zones = []
+        for name, provider in self.providers.items():
+            zone = provider["zone"]
+            path = self.write(node, zone + ".zone", self.zone(name, provider))
+            zones.append(f'zone "{zone}" {{ type master; file "{path}"; }};')
+        named = self.write(node, "named.conf", "\n".join(zones) + "\n")
+        directory = self.root / node
+        self.write(node, "pdns.conf", f"""launch=bind
+bind-config={named}
+local-address={self.model.router_ids[node]}
+enable-lua-records=yes
+edns-subnet-processing=yes
+cache-ttl=0
+query-cache-ttl=0
+negquery-cache-ttl=0
+socket-dir={directory}
+daemon=no
+guardian=no
+""")
+        self.services.append((node, ["pdns_server", "--config-dir=" + str(directory)]))
+
+    def render_resolver(self, working_directory=None):
+        node = self.resolver
+        address = self.model.router_ids[node]
+        authority = self.model.router_ids[self.authority]
+        modules = "subnetcache iterator" if self.ecs else "iterator"
+        config = [f"""server:
+  username: ""
+  chroot: ""
+  use-syslog: no
+  do-ip6: no
+  do-daemonize: no
+  pidfile: ""
+  directory: "{working_directory or self.root / node}"
+  interface: {address}
+  outgoing-interface: {address}
+  access-control: 10.0.0.0/8 allow
+  local-zone: "test." nodefault
+  module-config: "{modules}"
+""".rstrip()]
+        for router in self.model.routers.values():
+            if "client_ip" in router:
+                config.append(f'  access-control: {router["client_ip"]}/32 allow')
+        if self.ecs:
+            config.extend([f"  send-client-subnet: {authority}", "  max-client-subnet-ipv4: 24"])
+        for provider in self.providers.values():
+            config.extend(["stub-zone:", f'  name: "{provider["zone"]}"', f"  stub-addr: {authority}"])
+        path = self.write(node, "unbound.conf", "\n".join(config) + "\n")
+        self.services.append((node, ["unbound", "-d", "-c", str(path)]))
+
+    def render_content(self, name, provider):
+        origin = provider["origin"]
+        origin_ip = self.model.router_ids[origin]
+        directory = self.root / origin / "objects"
+        directory.mkdir(parents=True, exist_ok=True)
+        (directory / "object.txt").write_text(name + "\n", encoding="ascii")
+        origin_dir = directory.parent
+        config = self.write(origin, "nginx.conf", f"""daemon off;
+worker_processes 1;
+pid "{origin_dir}/nginx.pid";
+error_log stderr;
+events {{ worker_connections 128; }}
+http {{
+    access_log "{origin_dir}/access.log";
+    client_body_temp_path "{origin_dir}/body";
+    server {{
+        listen {origin_ip}:8081;
+        root "{directory}";
+    }}
+}}
+""")
+        self.services.append((origin, ["nginx", "-p", str(origin_dir) + "/", "-c", str(config)]))
+        for site, address in self.sites(name).items():
+            directory = self.root / site
+            config = self.write(site, "nginx.conf", nginx_config(
+                directory, name, site, address, origin_ip, self.port))
+            self.services.append((site, ["nginx", "-p", str(directory) + "/", "-c", str(config)]))
+
+    def render(self, resolver_directory=None):
+        self.services.clear()
+        for name, provider in self.providers.items():
+            self.render_content(name, provider)
+        self.render_authority()
+        self.render_resolver(resolver_directory)
+
+    def start(self, lab, resolver_directory=Path("/etc/unbound")):
+        self.render(resolver_directory)
+        for node, command in self.services:
+            if node == self.resolver and command[0] == "unbound":
+                # Ubuntu confines the daemon to its packaged config tree. Keep
+                # a unique live copy outside the host resolver's include glob.
+                with tempfile.NamedTemporaryFile(dir=resolver_directory, prefix="mininet-cdn-",
+                                                 suffix=".cfg", delete=False) as staged:
+                    self.resolver_config = Path(staged.name)
+                    staged.write(Path(command[-1]).read_bytes())
+                command = [*command[:-1], str(self.resolver_config)]
+            process = lab.start_process(node, command, 'service.log')
+            if self.model.routers[node].get('role') == 'site':
+                self.edges[node] = process
+
+    def remove_runtime_config(self):
+        if self.resolver_config is not None:
+            self.resolver_config.unlink(missing_ok=True)
+            self.resolver_config = None
+
+
+def nginx_config(directory, provider, site, address, origin_ip, port):
+    return f"""daemon off;
+worker_processes 1;
+pid "{directory}/nginx.pid";
+error_log stderr;
+events {{ worker_connections 128; }}
+http {{
+    access_log "{directory}/access.log";
+    client_body_temp_path "{directory}/body";
+    proxy_temp_path "{directory}/proxy";
+    proxy_cache_path "{directory}/cache" keys_zone=edge:1m max_size=16m;
+    server {{
+        listen {port};
+        location / {{
+            proxy_bind {address};
+            proxy_pass http://{origin_ip}:8081;
+            proxy_cache edge;
+            proxy_cache_valid 200 60s;
+            add_header X-CDN-Provider {provider} always;
+            add_header X-CDN-Site {site} always;
+            add_header X-Cache $upstream_cache_status always;
+        }}
+    }}
+}}
+"""
