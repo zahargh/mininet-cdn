@@ -1,0 +1,241 @@
+{
+  "local_preference_policy": {
+    "mode": "latency",
+    "samples": 5,
+    "interval_s": 0.2,
+    "timeout_s": 1,
+    "tolerance_ms": 0.5
+  },
+  "local_preference": {
+    "customer": 300,
+    "peer": 200,
+    "provider": 100
+  },
+  "timers": {
+    "keepalive": 3,
+    "hold": 9
+  },
+  "link_defaults": {
+    "bw_mbps": 100,
+    "loss_pct": 0
+  },
+  "routers": {
+    "t1eu": {
+      "asn": 64501
+    },
+    "t1asia": {
+      "asn": 64502
+    },
+    "t2eu": {
+      "asn": 64511
+    },
+    "t2tr": {
+      "asn": 64512
+    },
+    "t2gulf": {
+      "asn": 64513
+    },
+    "irgw": {
+      "asn": 64514
+    },
+    "ispeu": {
+      "asn": 64521,
+      "role": "client",
+      "client_ip": "10.254.1.1"
+    },
+    "pubdns": {
+      "asn": 64522,
+      "role": "resolver"
+    },
+    "fra": {
+      "asn": 64600,
+      "role": "site",
+      "unicast": "198.51.100.11/32",
+      "provider": "alpha"
+    },
+    "ist": {
+      "asn": 64600,
+      "role": "site",
+      "unicast": "198.51.100.12/32",
+      "provider": "alpha"
+    },
+    "dxb": {
+      "asn": 64600,
+      "role": "site",
+      "unicast": "198.51.100.13/32",
+      "provider": "alpha"
+    },
+    "ispir1": {
+      "asn": 64523,
+      "role": "client",
+      "client_ip": "10.254.2.1"
+    },
+    "ispir2": {
+      "asn": 64524,
+      "role": "client",
+      "client_ip": "10.254.2.2"
+    },
+    "origina": {
+      "asn": 64525
+    },
+    "ispmh": {
+      "asn": 64526,
+      "role": "client",
+      "client_ip": "10.254.3.1"
+    },
+    "ispmh2": {
+      "asn": 64527,
+      "role": "client",
+      "client_ip": "10.254.4.1"
+    },
+    "ispmh3": {
+      "asn": 64528,
+      "role": "client",
+      "client_ip": "10.254.5.1"
+    }
+  },
+  "links": [
+    {
+      "a": "t1eu",
+      "b": "t1asia",
+      "relationship": "peer",
+      "delay_ms": 25
+    },
+    {
+      "a": "t1eu",
+      "b": "t2eu",
+      "relationship": "provider-customer",
+      "delay_ms": 3
+    },
+    {
+      "a": "t1eu",
+      "b": "t2tr",
+      "relationship": "provider-customer",
+      "delay_ms": 15
+    },
+    {
+      "a": "t1asia",
+      "b": "t2gulf",
+      "relationship": "provider-customer",
+      "delay_ms": 10
+    },
+    {
+      "a": "t1asia",
+      "b": "irgw",
+      "relationship": "provider-customer",
+      "delay_ms": 12
+    },
+    {
+      "a": "t2eu",
+      "b": "ispeu",
+      "relationship": "provider-customer",
+      "delay_ms": 2
+    },
+    {
+      "a": "t2eu",
+      "b": "pubdns",
+      "relationship": "provider-customer",
+      "delay_ms": 2
+    },
+    {
+      "a": "t2eu",
+      "b": "fra",
+      "relationship": "provider-customer",
+      "delay_ms": 1
+    },
+    {
+      "a": "t2tr",
+      "b": "ist",
+      "relationship": "provider-customer",
+      "delay_ms": 1
+    },
+    {
+      "a": "t2gulf",
+      "b": "dxb",
+      "relationship": "provider-customer",
+      "delay_ms": 1
+    },
+    {
+      "a": "irgw",
+      "b": "ispir1",
+      "relationship": "provider-customer",
+      "delay_ms": 3
+    },
+    {
+      "a": "irgw",
+      "b": "ispir2",
+      "relationship": "provider-customer",
+      "delay_ms": 3
+    },
+    {
+      "a": "t1eu",
+      "b": "origina",
+      "relationship": "provider-customer",
+      "delay_ms": 1
+    },
+    {
+      "a": "t2eu",
+      "b": "ispmh",
+      "relationship": "provider-customer",
+      "delay_ms": 2
+    },
+    {
+      "a": "t2tr",
+      "b": "ispmh",
+      "relationship": "peer",
+      "delay_ms": 15
+    },
+    {
+      "a": "t2eu",
+      "b": "ispmh2",
+      "relationship": "provider-customer",
+      "delay_ms": 3
+    },
+    {
+      "a": "t2tr",
+      "b": "ispmh2",
+      "relationship": "peer",
+      "delay_ms": 30
+    },
+    {
+      "a": "t2gulf",
+      "b": "ispmh3",
+      "relationship": "provider-customer",
+      "delay_ms": 2
+    },
+    {
+      "a": "t2tr",
+      "b": "ispmh3",
+      "relationship": "peer",
+      "delay_ms": 35
+    }
+  ],
+  "cdn": {
+    "authority": "t2eu",
+    "resolver": "pubdns",
+    "ttl": 8,
+    "providers": {
+      "alpha": {
+        "zone": "alpha.test",
+        "origin": "origina",
+        "anycast": "203.0.113.1/32",
+        "default_site": "fra",
+        "mappings": {
+          "10.254.1.0/24": "fra",
+          "10.254.2.0/24": "dxb",
+          "10.254.3.0/24": "fra",
+          "10.254.4.0/24": "fra",
+          "10.254.5.0/24": "dxb"
+        },
+        "expected_catchment": {
+          "ispeu": "fra",
+          "ispir1": "dxb",
+          "ispir2": "dxb",
+          "ispmh": "fra",
+          "ispmh2": "fra",
+          "ispmh3": "dxb"
+        }
+      }
+    }
+  }
+}

@@ -14,6 +14,28 @@ def number(value, low, high, label):
         raise ValueError(f"{label} must be between {low} and {high}")
 
 
+def preference_policy(config):
+    options = dict(mode="relationship", samples=5, interval_s=0.2,
+                   timeout_s=1, tolerance_ms=0.5)
+    if config is None:
+        return options
+    if not isinstance(config, dict) or config.keys() - options.keys():
+        raise ValueError("Invalid local_preference_policy")
+    options.update(config)
+    if options["mode"] not in ("relationship", "latency"):
+        raise ValueError("local_preference_policy.mode must be relationship or latency")
+    if type(options["samples"]) is not int or not 1 <= options["samples"] <= 50:
+        raise ValueError("local_preference_policy.samples must be an integer from 1 to 50")
+    for key, low, high in (("interval_s", 0.001, 10), ("timeout_s", 0.1, 60),
+                           ("tolerance_ms", 0, 10000)):
+        number(options[key], low, high, f"local_preference_policy.{key}")
+    return options
+
+
+def provider_tag(name):
+    return name.upper().replace("-", "_")
+
+
 class Model:
     def __init__(self, config):
         self.config = config
@@ -27,6 +49,7 @@ class Model:
                 raise ValueError("Local preference must be an integer")
         if not self.preferences["customer"] > self.preferences["peer"] > self.preferences["provider"]:
             raise ValueError("Require customer > peer > provider local preference")
+        self.preference_policy = preference_policy(config.get("local_preference_policy"))
         timers = config["timers"]
         for key in ("keepalive", "hold"):
             number(timers[key], 1, 65535, key)
@@ -116,10 +139,31 @@ class Model:
     def load(cls, path):
         return cls(json.loads(Path(path).read_text(encoding="utf-8")))
 
-    def bgp_config(self, name):
+    @property
+    def latency_preference(self):
+        return self.preference_policy["mode"] == "latency"
+
+    @staticmethod
+    def anycast_prefix_list(provider):
+        return "ANYCAST_" + provider_tag(provider)
+
+    def route_map_in(self, neighbor):
+        if self.latency_preference:
+            return f"IN_{neighbor['role'].upper()}_{neighbor['name'].upper()}"
+        return f"IN-{neighbor['role'].upper()}"
+
+    def provider_sequence(self, provider):
+        return (list(self.config["cdn"]["providers"]).index(provider) + 1) * 10
+
+    def bgp_config(self, name, anycast_overrides=None):
+        anycast_overrides = anycast_overrides or {}
         lines = [f"hostname {name}", "log stdout informational", "!"]
         for index, prefix in enumerate(self.origins[name], 1):
             lines.append(f"ip prefix-list OWN seq {index * 10} permit {prefix}")
+        if self.latency_preference:
+            for provider, spec in self.config["cdn"]["providers"].items():
+                lines.append(f"ip prefix-list {self.anycast_prefix_list(provider)} "
+                             f"seq 10 permit {self.prefix(spec['anycast'])}")
         lines.extend(["bgp community-list standard FROM-CUSTOMER permit 65000:1", "!"])
         for role, tag in (("customer", 1), ("peer", 2), ("provider", 3)):
             lines.extend([
@@ -127,6 +171,26 @@ class Model:
                 f" set local-preference {self.preferences[role]}",
                 f" set community 65000:{tag}", "!",
             ])
+        if self.latency_preference:
+            tags = {"customer": 1, "peer": 2, "provider": 3}
+            for neighbor in self.neighbors[name]:
+                role = neighbor["role"]
+                route_map = self.route_map_in(neighbor)
+                for provider in self.config["cdn"]["providers"]:
+                    value = anycast_overrides.get((neighbor["ip"], provider), self.preferences[role])
+                    if isinstance(value, bool) or not isinstance(value, int) or not 1 <= value <= 4294967295:
+                        raise ValueError("Anycast local preference must be an integer")
+                    lines.extend([
+                        f"route-map {route_map} permit {self.provider_sequence(provider)}",
+                        f" match ip address prefix-list {self.anycast_prefix_list(provider)}",
+                        f" set local-preference {value}",
+                        f" set community 65000:{tags[role]}", "!",
+                    ])
+                lines.extend([
+                    f"route-map {route_map} permit 10000",
+                    f" set local-preference {self.preferences[role]}",
+                    f" set community 65000:{tags[role]}", "!",
+                ])
         lines.extend([
             "route-map OUT-CUSTOMER permit 10", "!",
             "route-map OUT-UPSTREAM permit 10", " match ip address prefix-list OWN", "!",
@@ -148,20 +212,21 @@ class Model:
             outbound = "OUT-CUSTOMER" if role == "customer" else "OUT-UPSTREAM"
             lines.extend([
                 f"  neighbor {address} activate",
-                f"  neighbor {address} route-map IN-{role.upper()} in",
+                f"  neighbor {address} route-map {self.route_map_in(neighbor)} in",
                 f"  neighbor {address} route-map {outbound} out",
             ])
         lines.extend([" exit-address-family", "!", ""])
         return "\n".join(lines)
 
-    def write_configs(self, directory):
+    def write_configs(self, directory, overrides=None):
         directory = Path(directory)
         directory.mkdir(parents=True, exist_ok=True)
         for name in self.routers:
             router_dir = directory / name
             router_dir.mkdir(exist_ok=True)
             (router_dir / "zebra.conf").write_text(f"hostname {name}\nlog stdout informational\n", encoding="ascii")
-            (router_dir / "bgpd.conf").write_text(self.bgp_config(name), encoding="ascii")
+            (router_dir / "bgpd.conf").write_text(
+                self.bgp_config(name, (overrides or {}).get(name)), encoding="ascii")
         (directory / "addressing.json").write_text(json.dumps({
             "router_ids": self.router_ids, "origins": self.origins, "links": self.links,
         }, indent=2) + "\n", encoding="ascii")

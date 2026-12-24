@@ -12,6 +12,7 @@ python3 lab.py --no-ecs --generate "$build/plain"
 ```
 
 Both runs generate the same topology. ECS changes the resolver configuration.
+`lab.py --config topology.preference.json --generate "$build/preference"` adds per-neighbor anycast route-maps for the latency local-preference policy (see PREFERENCE.md).
 
 ## 2. Check the native software and generated configurations
 

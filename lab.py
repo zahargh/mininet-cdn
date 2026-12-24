@@ -141,7 +141,7 @@ class Lab:
             self.net.stop()
 
 
-def main(argv=None, demonstration=None):
+def main(argv=None, demonstration=None, apply_policy=True):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=Path(__file__).with_name("topology.stack.json"))
     parser.add_argument("--generate", type=Path, metavar="DIRECTORY", help="Generate FRR configs without Linux/root/Mininet")
@@ -176,6 +176,9 @@ def main(argv=None, demonstration=None):
         lab.start()
         lab.wait_convergence(args.timeout)
         print("BGP converged. Source probes from the advertised loopback addresses.", flush=True)
+        if apply_policy and model.latency_preference:
+            from preference import apply_latency_policy
+            apply_latency_policy(lab)
         lab.stack.start(lab)
         if demonstration:
             demonstration(lab)

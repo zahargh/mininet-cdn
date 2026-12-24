@@ -12,6 +12,7 @@ sudo /usr/bin/python3 lab.py --check       # live DNS, delivery, cache and catch
 sudo /usr/bin/python3 lab.py --no-ecs --check
 sudo ./run_demo.sh                      # all nine checkpoints on one live network
 sudo /usr/bin/python3 demo.py --task resolver
+sudo /usr/bin/python3 preference_experiment.py --config topology.preference.json
 ```
 
 The individual demo tasks are environment, topology, bgp, dataset, anycast, dns, resolver, measurements, and integrated. Dataset replay uses the current lab's FRR paths. Measurements ping each provider's site-specific addresses five times per client and compare the selected site's median with the minimum. The integrated task checks healthy DNS, HTTP, caching and anycast. The bundled configuration has no withdrawal scenario. A fresh invocation rebuilds the lab.
@@ -23,5 +24,6 @@ The individual demo tasks are environment, topology, bgp, dataset, anycast, dns,
 3. `cdn_stack.py` configures and launches the four NGINX servers, PowerDNS and Unbound.
 4. `stack_checks.py` checks DNS and HTTP delivery, cache misses and hits, and actual anycast catchments. `node_command.py` runs commands in the nodes.
 5. `demo.py` presents the live evidence. `bgp_dataset.py` replays route records; `measurement.py` and `measure.py` analyze RTT samples.
+6. `preference.py` and `preference_experiment.py` implement and compare latency-aware anycast local preference; see PREFERENCE.md.
 
 For generation, the unit suite, native config validation, and packet-level inspection see TESTING.md. PROJECT_PROPOSAL.md describes the research goals.
