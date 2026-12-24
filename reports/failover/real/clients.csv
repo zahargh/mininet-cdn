@@ -1,0 +1,1261 @@
+scenario,ttl,run,mechanism,client,baseline_site,final_site,affected,classification,path,mapping_changes,flips_per_minute,longest_stable_s,requests,failed,longest_failure_s,first_new_site_s,last_failed_site_success_s,rtt_before_ms,rtt_after_ms,flips,off_mode_share,flipping,mean_time_between_flips_s,extra_rtt_ms,rtt_gap_ms
+withdraw,20,run-01,dns,a12735,ist,ist,False,stable,ist,0,0.0,47.75,143,0,0.0,,,3.704,3.606,0,0.0,False,,,
+withdraw,20,run-01,dns,a15924,ist,ist,False,stable,ist,0,0.0,47.75,143,0,0.0,,,1.96,1.856,0,0.0,False,,,
+withdraw,20,run-01,dns,a17547,sin,sin,True,stable,sin,0,0.0,47.75,143,0,0.0,,35.062,2.592,2.535,0,0.0,False,,,
+withdraw,20,run-01,dns,a18106,sin,sin,True,stable,sin,0,0.0,47.75,143,0,0.0,,35.062,1.321,1.296,0,0.0,False,,,
+withdraw,20,run-01,dns,a18403,sin,sin,True,stable,sin,0,0.0,47.75,143,0,0.0,,35.062,2.556,2.558,0,0.0,False,,,
+withdraw,20,run-01,dns,a31334,fra,fra,False,stable,fra,0,0.0,47.75,143,0,0.0,,,2.74,2.737,0,0.0,False,,,
+withdraw,20,run-01,dns,a3209,fra,fra,False,stable,fra,0,0.0,47.75,143,0,0.0,,,1.967,1.971,0,0.0,False,,,
+withdraw,20,run-01,dns,a3320,fra,fra,False,stable,fra,0,0.0,47.75,143,0,0.0,,,0.851,0.844,0,0.0,False,,,
+withdraw,20,run-01,dns,a34984,ist,ist,False,stable,ist,0,0.0,47.75,143,0,0.0,,,3.776,3.586,0,0.0,False,,,
+withdraw,20,run-01,dns,a4657,sin,sin,True,stable,sin,0,0.0,47.75,143,0,0.0,,35.062,1.371,1.318,0,0.0,False,,,
+withdraw,20,run-01,dns,a4788,sin,sin,True,stable,sin,0,0.0,47.75,143,0,0.0,,35.062,1.364,1.322,0,0.0,False,,,
+withdraw,20,run-01,dns,a6805,fra,fra,False,stable,fra,0,0.0,47.75,143,0,0.0,,,1.603,1.597,0,0.0,False,,,
+withdraw,20,run-01,dns,a8422,fra,fra,False,stable,fra,0,0.0,47.75,143,0,0.0,,,0.857,0.848,0,0.0,False,,,
+withdraw,20,run-01,dns,a8717,ist,ist,False,stable,ist,0,0.0,47.75,143,0,0.0,,,70.738,70.587,0,0.0,False,,,
+withdraw,20,run-01,dns,a8866,ist,ist,False,stable,ist,0,0.0,47.75,143,0,0.0,,,70.745,70.601,0,0.0,False,,,
+withdraw,20,run-01,dns,a8881,fra,fra,False,stable,fra,0,0.0,47.75,143,0,0.0,,,1.603,1.604,0,0.0,False,,,
+withdraw,20,run-01,dns,a9121,ist,ist,False,stable,ist,0,0.0,47.75,143,0,0.0,,,3.793,3.628,0,0.0,False,,,
+withdraw,20,run-01,dns,a9930,sin,sin,True,stable,sin,0,0.0,47.75,143,0,0.0,,35.062,1.375,1.329,0,0.0,False,,,
+withdraw,20,run-01,anycast,a12735,ist,ist,False,stable,ist,0,0.0,47.75,143,0,0.0,,,3.539,3.543,0,0.0,False,,,
+withdraw,20,run-01,anycast,a15924,ist,ist,False,stable,ist,0,0.0,47.75,143,0,0.0,,,1.824,1.825,0,0.0,False,,,
+withdraw,20,run-01,anycast,a17547,sin,fra,True,single_failover,sin fra,1,1.257,34.75,143,0,0.0,0.312,0.062,2.464,169.786,1,0.021,False,,-167.365,167.365
+withdraw,20,run-01,anycast,a18106,sin,ist,True,single_failover,sin ist,1,1.257,34.75,143,0,0.0,0.312,0.062,1.286,231.101,1,0.021,False,,-229.741,229.741
+withdraw,20,run-01,anycast,a18403,sin,fra,True,single_failover,sin fra,1,1.257,34.75,143,0,0.0,0.312,0.062,2.466,169.762,1,0.021,False,,-167.321,167.321
+withdraw,20,run-01,anycast,a31334,fra,fra,False,stable,fra,0,0.0,47.75,143,0,0.0,,,2.773,2.753,0,0.0,False,,,
+withdraw,20,run-01,anycast,a3209,fra,fra,False,stable,fra,0,0.0,47.75,143,0,0.0,,,2.007,1.995,0,0.0,False,,,
+withdraw,20,run-01,anycast,a3320,fra,fra,False,stable,fra,0,0.0,47.75,143,0,0.0,,,0.875,0.86,0,0.0,False,,,
+withdraw,20,run-01,anycast,a34984,ist,ist,False,stable,ist,0,0.0,47.75,143,0,0.0,,,3.54,3.541,0,0.0,False,,,
+withdraw,20,run-01,anycast,a4657,sin,fra,True,single_failover,sin fra,1,1.257,34.75,143,0,0.0,0.312,0.062,1.292,169.76,1,0.021,False,,-168.489,168.489
+withdraw,20,run-01,anycast,a4788,sin,ist,True,single_failover,sin ist,1,1.257,34.75,143,0,0.0,0.312,0.062,1.281,205.253,1,0.021,False,,-203.995,203.995
+withdraw,20,run-01,anycast,a6805,sin,fra,True,single_failover,sin fra,1,1.257,34.75,143,1,0.25,0.312,-0.188,170.246,1.619,1,0.0141,False,,168.542,168.542
+withdraw,20,run-01,anycast,a8422,fra,fra,False,stable,fra,0,0.0,47.75,143,0,0.0,,,0.868,0.849,0,0.0,False,,,
+withdraw,20,run-01,anycast,a8717,sin,fra,True,single_failover,sin fra,1,1.257,34.75,143,1,0.25,0.312,-0.188,230.502,35.252,1,0.0141,False,,195.297,195.297
+withdraw,20,run-01,anycast,a8866,sin,fra,True,single_failover,sin fra,1,1.257,34.75,143,1,0.25,0.312,-0.188,230.511,35.242,1,0.0141,False,,195.349,195.349
+withdraw,20,run-01,anycast,a8881,sin,fra,True,single_failover,sin fra,1,1.257,34.75,143,1,0.25,0.312,-0.188,170.245,1.628,1,0.0141,False,,168.589,168.589
+withdraw,20,run-01,anycast,a9121,ist,ist,False,stable,ist,0,0.0,47.75,143,0,0.0,,,3.543,3.535,0,0.0,False,,,
+withdraw,20,run-01,anycast,a9930,sin,ist,True,single_failover,sin ist,1,1.257,34.75,143,0,0.0,0.312,0.062,1.312,218.072,1,0.021,False,,-216.717,216.717
+withdraw,20,run-02,dns,a12735,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,3.609,3.622,0,0.0,False,,,
+withdraw,20,run-02,dns,a15924,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,1.863,1.881,0,0.0,False,,,
+withdraw,20,run-02,dns,a17547,sin,sin,True,stable,sin,0,0.0,64.0,142,0,0.0,,34.879,2.469,2.474,0,0.0,False,,,
+withdraw,20,run-02,dns,a18106,sin,sin,True,stable,sin,0,0.0,64.0,142,0,0.0,,34.879,1.284,1.277,0,0.0,False,,,
+withdraw,20,run-02,dns,a18403,sin,sin,True,stable,sin,0,0.0,64.0,142,0,0.0,,34.879,2.472,2.482,0,0.0,False,,,
+withdraw,20,run-02,dns,a31334,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,2.711,2.747,0,0.0,False,,,
+withdraw,20,run-02,dns,a3209,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,1.947,1.986,0,0.0,False,,,
+withdraw,20,run-02,dns,a3320,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,0.829,0.844,0,0.0,False,,,
+withdraw,20,run-02,dns,a34984,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,3.605,3.62,0,0.0,False,,,
+withdraw,20,run-02,dns,a4657,sin,sin,True,stable,sin,0,0.0,64.0,142,0,0.0,,34.879,1.285,1.288,0,0.0,False,,,
+withdraw,20,run-02,dns,a4788,sin,sin,True,stable,sin,0,0.0,64.0,142,0,0.0,,34.879,1.286,1.285,0,0.0,False,,,
+withdraw,20,run-02,dns,a6805,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,1.584,1.606,0,0.0,False,,,
+withdraw,20,run-02,dns,a8422,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,0.831,0.855,0,0.0,False,,,
+withdraw,20,run-02,dns,a8717,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,70.576,70.639,0,0.0,False,,,
+withdraw,20,run-02,dns,a8866,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,70.595,70.662,0,0.0,False,,,
+withdraw,20,run-02,dns,a8881,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,1.592,1.615,0,0.0,False,,,
+withdraw,20,run-02,dns,a9121,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,3.575,3.638,0,0.0,False,,,
+withdraw,20,run-02,dns,a9930,sin,sin,True,stable,sin,0,0.0,64.0,142,0,0.0,,34.879,1.28,1.302,0,0.0,False,,,
+withdraw,20,run-02,anycast,a12735,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,3.51,3.559,0,0.0,False,,,
+withdraw,20,run-02,anycast,a15924,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,1.808,1.844,0,0.0,False,,,
+withdraw,20,run-02,anycast,a17547,sin,fra,True,single_failover,sin fra,1,0.938,34.5,142,0,0.0,0.379,0.129,2.439,169.737,1,0.0211,False,,-167.323,167.323
+withdraw,20,run-02,anycast,a18106,sin,ist,True,single_failover,sin ist,1,0.938,34.5,142,0,0.0,0.379,0.129,1.264,231.119,1,0.0211,False,,-229.788,229.788
+withdraw,20,run-02,anycast,a18403,sin,fra,True,single_failover,sin fra,1,0.938,34.5,142,0,0.0,0.379,0.129,2.441,169.757,1,0.0211,False,,-167.313,167.313
+withdraw,20,run-02,anycast,a31334,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,2.727,2.772,0,0.0,False,,,
+withdraw,20,run-02,anycast,a3209,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,1.977,2.019,0,0.0,False,,,
+withdraw,20,run-02,anycast,a3320,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,0.836,0.889,0,0.0,False,,,
+withdraw,20,run-02,anycast,a34984,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,3.519,3.564,0,0.0,False,,,
+withdraw,20,run-02,anycast,a4657,sin,fra,True,single_failover,sin fra,1,0.938,34.5,142,0,0.0,0.379,0.129,1.267,169.742,1,0.0211,False,,-168.486,168.486
+withdraw,20,run-02,anycast,a4788,sin,ist,True,single_failover,sin ist,1,0.938,34.5,142,0,0.0,0.379,0.129,1.252,205.205,1,0.0211,False,,-203.957,203.957
+withdraw,20,run-02,anycast,a6805,sin,fra,True,single_failover,sin fra,1,0.938,34.75,142,0,0.0,0.129,-0.121,170.188,1.659,1,0.0141,False,,168.565,168.565
+withdraw,20,run-02,anycast,a8422,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,0.836,0.885,0,0.0,False,,,
+withdraw,20,run-02,anycast,a8717,sin,fra,True,single_failover,sin fra,1,0.938,34.75,142,1,0.25,0.129,-0.371,230.408,35.298,1,0.0071,False,,195.0,195.0
+withdraw,20,run-02,anycast,a8866,sin,fra,True,single_failover,sin fra,1,0.938,34.75,142,1,0.25,0.129,-0.371,230.394,35.276,1,0.0071,False,,195.134,195.134
+withdraw,20,run-02,anycast,a8881,sin,fra,True,single_failover,sin fra,1,0.938,34.75,142,0,0.0,0.129,-0.121,170.182,1.644,1,0.0141,False,,168.6,168.6
+withdraw,20,run-02,anycast,a9121,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,3.513,3.564,0,0.0,False,,,
+withdraw,20,run-02,anycast,a9930,sin,ist,True,single_failover,sin ist,1,0.938,34.5,142,0,0.0,0.379,0.129,1.251,218.083,1,0.0211,False,,-216.858,216.858
+withdraw,20,run-03,dns,a12735,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.691,3.588,0,0.0,False,,,
+withdraw,20,run-03,dns,a15924,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,1.918,1.831,0,0.0,False,,,
+withdraw,20,run-03,dns,a17547,sin,sin,True,stable,sin,0,0.0,49.75,142,0,0.0,,34.99,2.732,2.555,0,0.0,False,,,
+withdraw,20,run-03,dns,a18106,sin,sin,True,stable,sin,0,0.0,49.75,142,0,0.0,,34.99,1.385,1.293,0,0.0,False,,,
+withdraw,20,run-03,dns,a18403,sin,sin,True,stable,sin,0,0.0,49.75,142,0,0.0,,34.99,2.752,2.543,0,0.0,False,,,
+withdraw,20,run-03,dns,a31334,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,2.755,2.748,0,0.0,False,,,
+withdraw,20,run-03,dns,a3209,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,1.975,1.974,0,0.0,False,,,
+withdraw,20,run-03,dns,a3320,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,0.862,0.851,0,0.0,False,,,
+withdraw,20,run-03,dns,a34984,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.684,3.577,0,0.0,False,,,
+withdraw,20,run-03,dns,a4657,sin,sin,True,stable,sin,0,0.0,49.75,142,0,0.0,,34.99,1.492,1.327,0,0.0,False,,,
+withdraw,20,run-03,dns,a4788,sin,sin,True,stable,sin,0,0.0,49.75,142,0,0.0,,34.99,1.515,1.329,0,0.0,False,,,
+withdraw,20,run-03,dns,a6805,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,1.614,1.599,0,0.0,False,,,
+withdraw,20,run-03,dns,a8422,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,0.867,0.849,0,0.0,False,,,
+withdraw,20,run-03,dns,a8717,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,70.707,70.495,0,0.0,False,,,
+withdraw,20,run-03,dns,a8866,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,70.691,70.498,0,0.0,False,,,
+withdraw,20,run-03,dns,a8881,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,1.623,1.609,0,0.0,False,,,
+withdraw,20,run-03,dns,a9121,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.64,3.593,0,0.0,False,,,
+withdraw,20,run-03,dns,a9930,sin,sin,True,stable,sin,0,0.0,49.75,142,0,0.0,,34.99,1.503,1.332,0,0.0,False,,,
+withdraw,20,run-03,anycast,a12735,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.568,3.545,0,0.0,False,,,
+withdraw,20,run-03,anycast,a15924,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,1.845,1.819,0,0.0,False,,,
+withdraw,20,run-03,anycast,a17547,sin,fra,True,single_failover,sin fra,1,1.206,34.75,142,0,0.0,0.24,-0.01,2.495,169.778,1,0.0141,False,,-167.289,167.289
+withdraw,20,run-03,anycast,a18106,sin,ist,True,single_failover,sin ist,1,1.206,34.75,142,0,0.0,0.24,-0.01,1.307,230.997,1,0.0141,False,,-229.675,229.675
+withdraw,20,run-03,anycast,a18403,sin,fra,True,single_failover,sin fra,1,1.206,34.75,142,0,0.0,0.24,-0.01,2.485,169.776,1,0.0141,False,,-167.287,167.287
+withdraw,20,run-03,anycast,a31334,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,2.771,2.737,0,0.0,False,,,
+withdraw,20,run-03,anycast,a3209,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,2.026,1.99,0,0.0,False,,,
+withdraw,20,run-03,anycast,a3320,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,0.888,0.847,0,0.0,False,,,
+withdraw,20,run-03,anycast,a34984,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.563,3.538,0,0.0,False,,,
+withdraw,20,run-03,anycast,a4657,sin,fra,True,single_failover,sin fra,1,1.206,34.75,142,0,0.0,0.24,-0.01,1.299,169.774,1,0.0141,False,,-168.406,168.406
+withdraw,20,run-03,anycast,a4788,sin,ist,True,single_failover,sin ist,1,1.206,34.75,142,0,0.0,0.24,-0.01,1.309,205.12,1,0.0141,False,,-203.63,203.63
+withdraw,20,run-03,anycast,a6805,sin,fra,True,single_failover,sin fra,1,1.206,34.75,142,1,0.25,0.24,-0.26,170.383,1.625,1,0.0071,False,,168.739,168.739
+withdraw,20,run-03,anycast,a8422,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,0.886,0.862,0,0.0,False,,,
+withdraw,20,run-03,anycast,a8717,sin,fra,True,single_failover,sin fra,1,1.206,34.75,142,1,0.25,0.24,-0.26,230.533,35.211,1,0.0071,False,,195.291,195.291
+withdraw,20,run-03,anycast,a8866,sin,fra,True,single_failover,sin fra,1,1.206,34.75,142,1,0.25,0.24,-0.26,230.581,35.206,1,0.0071,False,,195.282,195.282
+withdraw,20,run-03,anycast,a8881,sin,fra,True,single_failover,sin fra,1,1.206,34.75,142,1,0.25,0.24,-0.26,170.373,1.62,1,0.0071,False,,168.787,168.787
+withdraw,20,run-03,anycast,a9121,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.586,3.55,0,0.0,False,,,
+withdraw,20,run-03,anycast,a9930,sin,ist,True,single_failover,sin ist,1,1.206,34.75,142,0,0.0,0.24,-0.01,1.294,218.038,1,0.0141,False,,-216.389,216.389
+withdraw,20,run-04,dns,a12735,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.522,3.515,0,0.0,False,,,
+withdraw,20,run-04,dns,a15924,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,1.792,1.797,0,0.0,False,,,
+withdraw,20,run-04,dns,a17547,sin,sin,True,stable,sin,0,0.0,49.75,142,0,0.0,,35.029,2.453,2.466,0,0.0,False,,,
+withdraw,20,run-04,dns,a18106,sin,sin,True,stable,sin,0,0.0,49.75,142,0,0.0,,35.029,1.272,1.273,0,0.0,False,,,
+withdraw,20,run-04,dns,a18403,sin,sin,True,stable,sin,0,0.0,49.75,142,0,0.0,,35.029,2.46,2.469,0,0.0,False,,,
+withdraw,20,run-04,dns,a31334,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,2.715,2.72,0,0.0,False,,,
+withdraw,20,run-04,dns,a3209,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,1.952,1.961,0,0.0,False,,,
+withdraw,20,run-04,dns,a3320,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,0.827,0.837,0,0.0,False,,,
+withdraw,20,run-04,dns,a34984,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.491,3.51,0,0.0,False,,,
+withdraw,20,run-04,dns,a4657,sin,sin,True,stable,sin,0,0.0,49.75,142,0,0.0,,35.029,1.273,1.271,0,0.0,False,,,
+withdraw,20,run-04,dns,a4788,sin,sin,True,stable,sin,0,0.0,49.75,142,0,0.0,,35.029,1.261,1.276,0,0.0,False,,,
+withdraw,20,run-04,dns,a6805,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,1.578,1.587,0,0.0,False,,,
+withdraw,20,run-04,dns,a8422,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,0.83,0.837,0,0.0,False,,,
+withdraw,20,run-04,dns,a8717,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,70.442,70.439,0,0.0,False,,,
+withdraw,20,run-04,dns,a8866,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,70.461,70.45,0,0.0,False,,,
+withdraw,20,run-04,dns,a8881,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,1.587,1.591,0,0.0,False,,,
+withdraw,20,run-04,dns,a9121,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.524,3.514,0,0.0,False,,,
+withdraw,20,run-04,dns,a9930,sin,sin,True,stable,sin,0,0.0,49.75,142,0,0.0,,35.029,1.274,1.286,0,0.0,False,,,
+withdraw,20,run-04,anycast,a12735,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.538,3.518,0,0.0,False,,,
+withdraw,20,run-04,anycast,a15924,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,1.797,1.809,0,0.0,False,,,
+withdraw,20,run-04,anycast,a17547,sin,fra,True,single_failover,sin fra,1,1.206,34.75,142,0,0.0,0.279,0.029,2.413,169.688,1,0.0141,False,,-167.143,167.143
+withdraw,20,run-04,anycast,a18106,sin,ist,True,single_failover,sin ist,1,1.206,34.75,142,0,0.0,0.279,0.029,1.268,230.889,1,0.0141,False,,-229.599,229.599
+withdraw,20,run-04,anycast,a18403,sin,fra,True,single_failover,sin fra,1,1.206,34.75,142,0,0.0,0.279,0.029,2.439,169.702,1,0.0141,False,,-167.234,167.234
+withdraw,20,run-04,anycast,a31334,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,2.728,2.729,0,0.0,False,,,
+withdraw,20,run-04,anycast,a3209,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,1.978,1.981,0,0.0,False,,,
+withdraw,20,run-04,anycast,a3320,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,0.845,0.841,0,0.0,False,,,
+withdraw,20,run-04,anycast,a34984,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.502,3.518,0,0.0,False,,,
+withdraw,20,run-04,anycast,a4657,sin,fra,True,single_failover,sin fra,1,1.206,34.75,142,0,0.0,0.279,0.029,1.269,169.692,1,0.0141,False,,-168.441,168.441
+withdraw,20,run-04,anycast,a4788,sin,ist,True,single_failover,sin ist,1,1.206,34.75,142,0,0.0,0.279,0.029,1.261,204.984,1,0.0141,False,,-203.729,203.729
+withdraw,20,run-04,anycast,a6805,sin,fra,True,single_failover,sin fra,1,1.206,34.75,142,1,0.25,0.279,-0.221,170.132,1.601,1,0.0071,False,,168.533,168.533
+withdraw,20,run-04,anycast,a8422,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,0.835,0.849,0,0.0,False,,,
+withdraw,20,run-04,anycast,a8717,sin,fra,True,single_failover,sin fra,1,1.206,34.75,142,1,0.25,0.279,-0.221,230.339,35.178,1,0.0071,False,,195.17,195.17
+withdraw,20,run-04,anycast,a8866,sin,fra,True,single_failover,sin fra,1,1.206,34.75,142,1,0.25,0.279,-0.221,230.332,35.185,1,0.0071,False,,195.307,195.307
+withdraw,20,run-04,anycast,a8881,sin,fra,True,single_failover,sin fra,1,1.206,34.75,142,1,0.25,0.279,-0.221,170.13,1.611,1,0.0071,False,,168.525,168.525
+withdraw,20,run-04,anycast,a9121,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.511,3.521,0,0.0,False,,,
+withdraw,20,run-04,anycast,a9930,sin,ist,True,single_failover,sin ist,1,1.206,34.75,142,0,0.0,0.279,0.029,1.254,217.94,1,0.0141,False,,-216.623,216.623
+withdraw,20,run-05,dns,a12735,ist,ist,False,stable,ist,0,0.0,57.5,143,0,0.0,,,3.51,3.595,0,0.0,False,,,
+withdraw,20,run-05,dns,a15924,ist,ist,False,stable,ist,0,0.0,57.5,143,0,0.0,,,1.81,1.878,0,0.0,False,,,
+withdraw,20,run-05,dns,a17547,sin,sin,True,stable,sin,0,0.0,57.5,143,0,0.0,,35.042,2.458,2.481,0,0.0,False,,,
+withdraw,20,run-05,dns,a18106,sin,sin,True,stable,sin,0,0.0,57.5,143,0,0.0,,35.042,1.258,1.287,0,0.0,False,,,
+withdraw,20,run-05,dns,a18403,sin,sin,True,stable,sin,0,0.0,57.5,143,0,0.0,,35.042,2.452,2.484,0,0.0,False,,,
+withdraw,20,run-05,dns,a31334,fra,fra,False,stable,fra,0,0.0,57.5,143,0,0.0,,,2.69,2.762,0,0.0,False,,,
+withdraw,20,run-05,dns,a3209,fra,fra,False,stable,fra,0,0.0,57.5,143,0,0.0,,,1.925,2.01,0,0.0,False,,,
+withdraw,20,run-05,dns,a3320,fra,fra,False,stable,fra,0,0.0,57.5,143,0,0.0,,,0.806,0.868,0,0.0,False,,,
+withdraw,20,run-05,dns,a34984,ist,ist,False,stable,ist,0,0.0,57.5,143,0,0.0,,,3.515,3.608,0,0.0,False,,,
+withdraw,20,run-05,dns,a4657,sin,sin,True,stable,sin,0,0.0,57.5,143,0,0.0,,35.042,1.272,1.29,0,0.0,False,,,
+withdraw,20,run-05,dns,a4788,sin,sin,True,stable,sin,0,0.0,57.5,143,0,0.0,,35.042,1.26,1.282,0,0.0,False,,,
+withdraw,20,run-05,dns,a6805,fra,fra,False,stable,fra,0,0.0,57.5,143,0,0.0,,,1.562,1.636,0,0.0,False,,,
+withdraw,20,run-05,dns,a8422,fra,fra,False,stable,fra,0,0.0,57.5,143,0,0.0,,,0.802,0.879,0,0.0,False,,,
+withdraw,20,run-05,dns,a8717,ist,ist,False,stable,ist,0,0.0,57.5,143,0,0.0,,,70.508,70.51,0,0.0,False,,,
+withdraw,20,run-05,dns,a8866,ist,ist,False,stable,ist,0,0.0,57.5,143,0,0.0,,,70.504,70.525,0,0.0,False,,,
+withdraw,20,run-05,dns,a8881,fra,fra,False,stable,fra,0,0.0,57.5,143,0,0.0,,,1.567,1.638,0,0.0,False,,,
+withdraw,20,run-05,dns,a9121,ist,ist,False,stable,ist,0,0.0,57.5,143,0,0.0,,,3.516,3.621,0,0.0,False,,,
+withdraw,20,run-05,dns,a9930,sin,sin,True,stable,sin,0,0.0,57.5,143,0,0.0,,35.042,1.263,1.296,0,0.0,False,,,
+withdraw,20,run-05,anycast,a12735,ist,ist,False,stable,ist,0,0.0,57.5,143,0,0.0,,,3.505,3.589,0,0.0,False,,,
+withdraw,20,run-05,anycast,a15924,ist,ist,False,stable,ist,0,0.0,57.5,143,0,0.0,,,1.779,1.869,0,0.0,False,,,
+withdraw,20,run-05,anycast,a17547,sin,fra,True,single_failover,sin fra,1,1.043,34.75,143,0,0.0,0.292,0.042,2.42,169.781,1,0.021,False,,-167.279,167.279
+withdraw,20,run-05,anycast,a18106,sin,ist,True,single_failover,sin ist,1,1.043,34.75,143,0,0.0,0.292,0.042,1.243,230.934,1,0.021,False,,-229.516,229.516
+withdraw,20,run-05,anycast,a18403,sin,fra,True,single_failover,sin fra,1,1.043,34.75,143,0,0.0,0.292,0.042,2.418,169.774,1,0.021,False,,-167.273,167.273
+withdraw,20,run-05,anycast,a31334,fra,fra,False,stable,fra,0,0.0,57.5,143,0,0.0,,,2.698,2.826,0,0.0,False,,,
+withdraw,20,run-05,anycast,a3209,fra,fra,False,stable,fra,0,0.0,57.5,143,0,0.0,,,1.95,2.065,0,0.0,False,,,
+withdraw,20,run-05,anycast,a3320,fra,fra,False,stable,fra,0,0.0,57.5,143,0,0.0,,,0.821,0.917,0,0.0,False,,,
+withdraw,20,run-05,anycast,a34984,ist,ist,False,stable,ist,0,0.0,57.5,143,0,0.0,,,3.505,3.582,0,0.0,False,,,
+withdraw,20,run-05,anycast,a4657,sin,fra,True,single_failover,sin fra,1,1.043,34.75,143,0,0.0,0.292,0.042,1.238,169.791,1,0.021,False,,-168.469,168.469
+withdraw,20,run-05,anycast,a4788,sin,ist,True,single_failover,sin ist,1,1.043,34.75,143,0,0.0,0.292,0.042,1.243,205.075,1,0.021,False,,-203.789,203.789
+withdraw,20,run-05,anycast,a6805,sin,fra,True,single_failover,sin fra,1,1.043,34.75,143,1,0.25,0.292,-0.208,170.14,1.707,1,0.0141,False,,168.449,168.449
+withdraw,20,run-05,anycast,a8422,fra,fra,False,stable,fra,0,0.0,57.5,143,0,0.0,,,0.825,0.93,0,0.0,False,,,
+withdraw,20,run-05,anycast,a8717,sin,fra,True,single_failover,sin fra,1,1.043,35.0,143,0,0.0,0.042,-0.208,230.323,35.261,1,0.014,False,,195.102,195.102
+withdraw,20,run-05,anycast,a8866,sin,fra,True,single_failover,sin fra,1,1.043,35.0,143,0,0.0,0.042,-0.208,230.317,35.261,1,0.014,False,,195.107,195.107
+withdraw,20,run-05,anycast,a8881,sin,fra,True,single_failover,sin fra,1,1.043,34.75,143,1,0.25,0.292,-0.208,170.142,1.704,1,0.0141,False,,168.446,168.446
+withdraw,20,run-05,anycast,a9121,ist,ist,False,stable,ist,0,0.0,57.5,143,0,0.0,,,3.49,3.587,0,0.0,False,,,
+withdraw,20,run-05,anycast,a9930,sin,ist,True,single_failover,sin ist,1,1.043,34.75,143,0,0.0,0.292,0.042,1.253,217.994,1,0.021,False,,-216.671,216.671
+crash,20,run-01,dns,a12735,ist,ist,False,stable,ist,0,0.0,47.5,142,0,0.0,,,3.669,3.652,0,0.0,False,,,
+crash,20,run-01,dns,a15924,ist,ist,False,stable,ist,0,0.0,47.5,142,0,0.0,,,1.934,1.904,0,0.0,False,,,
+crash,20,run-01,dns,a17547,sin,fra,True,single_failover,sin fra,1,1.263,34.0,142,3,0.75,0.812,-0.188,2.569,169.8,1,0.0144,False,,-167.205,167.205
+crash,20,run-01,dns,a18106,sin,fra,True,single_failover,sin fra,1,1.263,34.0,142,3,0.75,0.812,-0.188,1.367,171.036,1,0.0144,False,,-169.675,169.675
+crash,20,run-01,dns,a18403,sin,fra,True,single_failover,sin fra,1,1.263,34.0,142,3,0.75,0.812,-0.188,2.598,169.801,1,0.0144,False,,-167.28,167.28
+crash,20,run-01,dns,a31334,fra,fra,False,stable,fra,0,0.0,47.5,142,0,0.0,,,2.734,2.732,0,0.0,False,,,
+crash,20,run-01,dns,a3209,fra,fra,False,stable,fra,0,0.0,47.5,142,0,0.0,,,1.969,1.975,0,0.0,False,,,
+crash,20,run-01,dns,a3320,fra,fra,False,stable,fra,0,0.0,47.5,142,0,0.0,,,0.852,0.852,0,0.0,False,,,
+crash,20,run-01,dns,a34984,ist,ist,False,stable,ist,0,0.0,47.5,142,0,0.0,,,3.679,3.667,0,0.0,False,,,
+crash,20,run-01,dns,a4657,sin,fra,True,single_failover,sin fra,1,1.263,34.0,142,3,0.75,0.812,-0.188,1.356,169.797,1,0.0144,False,,-168.328,168.328
+crash,20,run-01,dns,a4788,sin,fra,True,single_failover,sin fra,1,1.263,34.0,142,3,0.75,0.812,-0.188,1.352,169.802,1,0.0144,False,,-168.397,168.397
+crash,20,run-01,dns,a6805,fra,fra,False,stable,fra,0,0.0,47.5,142,0,0.0,,,1.628,1.618,0,0.0,False,,,
+crash,20,run-01,dns,a8422,fra,fra,False,stable,fra,0,0.0,47.5,142,0,0.0,,,0.858,0.856,0,0.0,False,,,
+crash,20,run-01,dns,a8717,ist,ist,False,stable,ist,0,0.0,47.5,142,0,0.0,,,70.732,70.648,0,0.0,False,,,
+crash,20,run-01,dns,a8866,ist,ist,False,stable,ist,0,0.0,47.5,142,0,0.0,,,70.704,70.672,0,0.0,False,,,
+crash,20,run-01,dns,a8881,fra,fra,False,stable,fra,0,0.0,47.5,142,0,0.0,,,1.624,1.625,0,0.0,False,,,
+crash,20,run-01,dns,a9121,ist,ist,False,stable,ist,0,0.0,47.5,142,0,0.0,,,3.651,3.66,0,0.0,False,,,
+crash,20,run-01,dns,a9930,sin,fra,True,single_failover,sin fra,1,1.263,34.0,142,3,0.75,0.812,-0.188,1.384,169.78,1,0.0144,False,,-168.412,168.412
+crash,20,run-01,anycast,a12735,ist,ist,False,stable,ist,0,0.0,47.5,142,0,0.0,,,3.534,3.559,0,0.0,False,,,
+crash,20,run-01,anycast,a15924,ist,ist,False,stable,ist,0,0.0,47.5,142,0,0.0,,,1.817,1.841,0,0.0,False,,,
+crash,20,run-01,anycast,a17547,sin,sin,True,unavailable,sin,0,0.0,12.5,142,140,35.0,,-0.188,2.461,2.508,0,0.0,False,,,
+crash,20,run-01,anycast,a18106,sin,sin,True,unavailable,sin,0,0.0,12.5,142,140,35.0,,-0.188,1.28,1.318,0,0.0,False,,,
+crash,20,run-01,anycast,a18403,sin,sin,True,unavailable,sin,0,0.0,12.5,142,140,35.0,,-0.188,2.467,2.498,0,0.0,False,,,
+crash,20,run-01,anycast,a31334,fra,fra,False,stable,fra,0,0.0,47.5,142,0,0.0,,,2.757,2.766,0,0.0,False,,,
+crash,20,run-01,anycast,a3209,fra,fra,False,stable,fra,0,0.0,47.5,142,0,0.0,,,2.008,2.025,0,0.0,False,,,
+crash,20,run-01,anycast,a3320,fra,fra,False,stable,fra,0,0.0,47.5,142,0,0.0,,,0.855,0.882,0,0.0,False,,,
+crash,20,run-01,anycast,a34984,ist,ist,False,stable,ist,0,0.0,47.5,142,0,0.0,,,3.554,3.548,0,0.0,False,,,
+crash,20,run-01,anycast,a4657,sin,sin,True,unavailable,sin,0,0.0,12.5,142,140,35.0,,-0.188,1.277,1.407,0,0.0,False,,,
+crash,20,run-01,anycast,a4788,sin,sin,True,unavailable,sin,0,0.0,12.5,142,140,35.0,,-0.188,1.271,1.295,0,0.0,False,,,
+crash,20,run-01,anycast,a6805,sin,sin,True,unavailable,sin,0,0.0,12.25,142,141,35.25,,-0.438,170.301,170.45,0,0.0,False,,,
+crash,20,run-01,anycast,a8422,fra,fra,False,stable,fra,0,0.0,47.5,142,0,0.0,,,0.868,0.879,0,0.0,False,,,
+crash,20,run-01,anycast,a8717,sin,sin,True,unavailable,sin,0,0.0,12.25,142,141,35.25,,-0.438,230.567,230.592,0,0.0,False,,,
+crash,20,run-01,anycast,a8866,sin,sin,True,unavailable,sin,0,0.0,12.25,142,141,35.25,,-0.438,230.477,230.339,0,0.0,False,,,
+crash,20,run-01,anycast,a8881,sin,sin,True,unavailable,sin,0,0.0,12.25,142,141,35.25,,-0.438,170.275,170.214,0,0.0,False,,,
+crash,20,run-01,anycast,a9121,ist,ist,False,stable,ist,0,0.0,47.5,142,0,0.0,,,3.53,3.56,0,0.0,False,,,
+crash,20,run-01,anycast,a9930,sin,sin,True,unavailable,sin,0,0.0,12.5,142,140,35.0,,-0.188,1.297,1.296,0,0.0,False,,,
+crash,20,run-02,dns,a12735,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,3.582,3.658,0,0.0,False,,,
+crash,20,run-02,dns,a15924,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,1.843,1.874,0,0.0,False,,,
+crash,20,run-02,dns,a17547,sin,fra,True,single_failover,sin fra,1,0.938,29.25,142,23,5.75,5.629,-0.371,2.502,169.888,1,0.0084,False,,-167.423,167.423
+crash,20,run-02,dns,a18106,sin,fra,True,single_failover,sin fra,1,0.938,29.25,142,23,5.75,5.629,-0.371,1.291,217.803,1,0.0084,False,,-216.523,216.523
+crash,20,run-02,dns,a18403,sin,fra,True,single_failover,sin fra,1,0.938,29.25,142,23,5.75,5.629,-0.371,2.507,169.854,1,0.0084,False,,-167.246,167.246
+crash,20,run-02,dns,a31334,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,2.723,2.742,0,0.0,False,,,
+crash,20,run-02,dns,a3209,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,1.963,1.969,0,0.0,False,,,
+crash,20,run-02,dns,a3320,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,0.83,0.85,0,0.0,False,,,
+crash,20,run-02,dns,a34984,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,3.619,3.651,0,0.0,False,,,
+crash,20,run-02,dns,a4657,sin,fra,True,single_failover,sin fra,1,0.938,29.25,142,23,5.75,5.629,-0.371,1.285,169.855,1,0.0084,False,,-168.572,168.572
+crash,20,run-02,dns,a4788,sin,fra,True,single_failover,sin fra,1,0.938,29.25,142,23,5.75,5.629,-0.371,1.299,169.887,1,0.0084,False,,-168.564,168.564
+crash,20,run-02,dns,a6805,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,1.591,1.615,0,0.0,False,,,
+crash,20,run-02,dns,a8422,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,0.836,0.852,0,0.0,False,,,
+crash,20,run-02,dns,a8717,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,70.6,70.736,0,0.0,False,,,
+crash,20,run-02,dns,a8866,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,70.587,70.721,0,0.0,False,,,
+crash,20,run-02,dns,a8881,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,1.592,1.621,0,0.0,False,,,
+crash,20,run-02,dns,a9121,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,3.566,3.641,0,0.0,False,,,
+crash,20,run-02,dns,a9930,sin,fra,True,single_failover,sin fra,1,0.938,29.25,142,23,5.75,5.629,-0.371,1.301,169.845,1,0.0084,False,,-168.45,168.45
+crash,20,run-02,anycast,a12735,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,3.513,3.543,0,0.0,False,,,
+crash,20,run-02,anycast,a15924,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,1.794,1.835,0,0.0,False,,,
+crash,20,run-02,anycast,a17547,sin,sin,True,unavailable,sin,0,0.0,29.0,142,140,35.0,,-0.121,2.446,2.534,0,0.0,False,,,
+crash,20,run-02,anycast,a18106,sin,sin,True,unavailable,sin,0,0.0,29.0,142,140,35.0,,-0.121,1.258,1.289,0,0.0,False,,,
+crash,20,run-02,anycast,a18403,sin,sin,True,unavailable,sin,0,0.0,29.0,142,140,35.0,,-0.121,2.444,2.511,0,0.0,False,,,
+crash,20,run-02,anycast,a31334,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,2.724,2.761,0,0.0,False,,,
+crash,20,run-02,anycast,a3209,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,1.977,2.011,0,0.0,False,,,
+crash,20,run-02,anycast,a3320,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,0.837,0.867,0,0.0,False,,,
+crash,20,run-02,anycast,a34984,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,3.513,3.55,0,0.0,False,,,
+crash,20,run-02,anycast,a4657,sin,sin,True,unavailable,sin,0,0.0,29.0,142,140,35.0,,-0.121,1.258,1.323,0,0.0,False,,,
+crash,20,run-02,anycast,a4788,sin,sin,True,unavailable,sin,0,0.0,29.0,142,140,35.0,,-0.121,1.263,1.288,0,0.0,False,,,
+crash,20,run-02,anycast,a6805,sin,sin,True,unavailable,sin,0,0.0,28.75,142,141,35.25,,-0.371,170.226,170.162,0,0.0,False,,,
+crash,20,run-02,anycast,a8422,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,0.845,0.867,0,0.0,False,,,
+crash,20,run-02,anycast,a8717,sin,sin,True,unavailable,sin,0,0.0,28.75,142,141,35.25,,-0.371,230.377,230.608,0,0.0,False,,,
+crash,20,run-02,anycast,a8866,sin,sin,True,unavailable,sin,0,0.0,28.75,142,141,35.25,,-0.371,230.362,230.613,0,0.0,False,,,
+crash,20,run-02,anycast,a8881,sin,sin,True,unavailable,sin,0,0.0,28.75,142,141,35.25,,-0.371,170.273,170.35,0,0.0,False,,,
+crash,20,run-02,anycast,a9121,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,3.517,3.544,0,0.0,False,,,
+crash,20,run-02,anycast,a9930,sin,sin,True,unavailable,sin,0,0.0,29.0,142,140,35.0,,-0.121,1.259,1.259,0,0.0,False,,,
+crash,20,run-03,dns,a12735,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.704,3.607,0,0.0,False,,,
+crash,20,run-03,dns,a15924,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,1.884,1.856,0,0.0,False,,,
+crash,20,run-03,dns,a17547,sin,fra,True,single_failover,sin fra,1,1.206,16.0,142,76,19.0,18.99,-0.26,2.514,169.77,1,0.0152,False,,-167.217,167.217
+crash,20,run-03,dns,a18106,sin,fra,True,single_failover,sin fra,1,1.206,16.0,142,76,19.0,18.99,-0.26,1.304,264.323,1,0.0152,False,,-262.936,262.936
+crash,20,run-03,dns,a18403,sin,fra,True,single_failover,sin fra,1,1.206,16.0,142,76,19.0,18.99,-0.26,2.516,169.774,1,0.0152,False,,-167.151,167.151
+crash,20,run-03,dns,a31334,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,2.766,2.738,0,0.0,False,,,
+crash,20,run-03,dns,a3209,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,2.006,1.967,0,0.0,False,,,
+crash,20,run-03,dns,a3320,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,0.869,0.847,0,0.0,False,,,
+crash,20,run-03,dns,a34984,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.668,3.608,0,0.0,False,,,
+crash,20,run-03,dns,a4657,sin,fra,True,single_failover,sin fra,1,1.206,16.0,142,76,19.0,18.99,-0.26,1.405,169.776,1,0.0152,False,,-167.734,167.734
+crash,20,run-03,dns,a4788,sin,fra,True,single_failover,sin fra,1,1.206,16.0,142,76,19.0,18.99,-0.26,1.414,169.761,1,0.0152,False,,-168.239,168.239
+crash,20,run-03,dns,a6805,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,1.647,1.605,0,0.0,False,,,
+crash,20,run-03,dns,a8422,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,0.881,0.843,0,0.0,False,,,
+crash,20,run-03,dns,a8717,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,70.922,70.684,0,0.0,False,,,
+crash,20,run-03,dns,a8866,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,70.953,70.657,0,0.0,False,,,
+crash,20,run-03,dns,a8881,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,1.64,1.613,0,0.0,False,,,
+crash,20,run-03,dns,a9121,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.64,3.577,0,0.0,False,,,
+crash,20,run-03,dns,a9930,sin,fra,True,single_failover,sin fra,1,1.206,16.0,142,76,19.0,18.99,-0.26,1.454,169.763,1,0.0152,False,,-168.308,168.308
+crash,20,run-03,anycast,a12735,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.58,3.535,0,0.0,False,,,
+crash,20,run-03,anycast,a15924,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,1.858,1.809,0,0.0,False,,,
+crash,20,run-03,anycast,a17547,sin,sin,True,unavailable,sin,0,0.0,14.75,142,140,35.0,,-0.01,2.48,2.436,0,0.0,False,,,
+crash,20,run-03,anycast,a18106,sin,sin,True,unavailable,sin,0,0.0,14.75,142,140,35.0,,-0.01,1.271,1.242,0,0.0,False,,,
+crash,20,run-03,anycast,a18403,sin,sin,True,unavailable,sin,0,0.0,14.75,142,140,35.0,,-0.01,2.486,2.419,0,0.0,False,,,
+crash,20,run-03,anycast,a31334,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,2.779,2.742,0,0.0,False,,,
+crash,20,run-03,anycast,a3209,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,2.016,2.003,0,0.0,False,,,
+crash,20,run-03,anycast,a3320,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,0.877,0.853,0,0.0,False,,,
+crash,20,run-03,anycast,a34984,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.577,3.538,0,0.0,False,,,
+crash,20,run-03,anycast,a4657,sin,sin,True,unavailable,sin,0,0.0,14.75,142,140,35.0,,-0.01,1.296,1.265,0,0.0,False,,,
+crash,20,run-03,anycast,a4788,sin,sin,True,unavailable,sin,0,0.0,14.75,142,140,35.0,,-0.01,1.288,1.312,0,0.0,False,,,
+crash,20,run-03,anycast,a6805,sin,sin,True,unavailable,sin,0,0.0,14.5,142,141,35.25,,-0.26,170.27,170.519,0,0.0,False,,,
+crash,20,run-03,anycast,a8422,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,0.869,0.858,0,0.0,False,,,
+crash,20,run-03,anycast,a8717,sin,sin,True,unavailable,sin,0,0.0,14.25,142,142,35.5,,,230.526,,0,,False,,,
+crash,20,run-03,anycast,a8866,sin,sin,True,unavailable,sin,0,0.0,14.25,142,142,35.5,,,230.548,,0,,False,,,
+crash,20,run-03,anycast,a8881,sin,sin,True,unavailable,sin,0,0.0,14.5,142,141,35.25,,-0.26,170.279,170.415,0,0.0,False,,,
+crash,20,run-03,anycast,a9121,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.559,3.535,0,0.0,False,,,
+crash,20,run-03,anycast,a9930,sin,sin,True,unavailable,sin,0,0.0,14.75,142,140,35.0,,-0.01,1.298,1.271,0,0.0,False,,,
+crash,20,run-04,dns,a12735,ist,ist,False,stable,ist,0,0.0,49.5,141,0,0.0,,,3.506,3.518,0,0.0,False,,,
+crash,20,run-04,dns,a15924,ist,ist,False,stable,ist,0,0.0,49.5,141,0,0.0,,,1.802,1.811,0,0.0,False,,,
+crash,20,run-04,dns,a17547,sin,fra,True,single_failover,sin fra,1,1.212,14.5,141,83,20.75,20.779,-0.221,2.489,169.68,1,0.0172,False,,-167.215,167.215
+crash,20,run-04,dns,a18106,sin,fra,True,single_failover,sin fra,1,1.212,14.5,141,83,20.75,20.779,-0.221,1.28,264.203,1,0.0172,False,,-262.997,262.997
+crash,20,run-04,dns,a18403,sin,fra,True,single_failover,sin fra,1,1.212,14.5,141,83,20.75,20.779,-0.221,2.493,169.686,1,0.0172,False,,-167.225,167.225
+crash,20,run-04,dns,a31334,fra,fra,False,stable,fra,0,0.0,49.5,141,0,0.0,,,2.707,2.71,0,0.0,False,,,
+crash,20,run-04,dns,a3209,fra,fra,False,stable,fra,0,0.0,49.5,141,0,0.0,,,1.958,1.945,0,0.0,False,,,
+crash,20,run-04,dns,a3320,fra,fra,False,stable,fra,0,0.0,49.5,141,0,0.0,,,0.834,0.825,0,0.0,False,,,
+crash,20,run-04,dns,a34984,ist,ist,False,stable,ist,0,0.0,49.5,141,0,0.0,,,3.51,3.521,0,0.0,False,,,
+crash,20,run-04,dns,a4657,sin,fra,True,single_failover,sin fra,1,1.212,14.5,141,83,20.75,20.779,-0.221,1.315,169.689,1,0.0172,False,,-168.419,168.419
+crash,20,run-04,dns,a4788,sin,fra,True,single_failover,sin fra,1,1.212,14.5,141,83,20.75,20.779,-0.221,1.292,169.696,1,0.0172,False,,-168.4,168.4
+crash,20,run-04,dns,a6805,fra,fra,False,stable,fra,0,0.0,49.5,141,0,0.0,,,1.584,1.586,0,0.0,False,,,
+crash,20,run-04,dns,a8422,fra,fra,False,stable,fra,0,0.0,49.5,141,0,0.0,,,0.833,0.824,0,0.0,False,,,
+crash,20,run-04,dns,a8717,ist,ist,False,stable,ist,0,0.0,49.5,141,0,0.0,,,70.489,70.472,0,0.0,False,,,
+crash,20,run-04,dns,a8866,ist,ist,False,stable,ist,0,0.0,49.5,141,0,0.0,,,70.478,70.452,0,0.0,False,,,
+crash,20,run-04,dns,a8881,fra,fra,False,stable,fra,0,0.0,49.5,141,0,0.0,,,1.598,1.586,0,0.0,False,,,
+crash,20,run-04,dns,a9121,ist,ist,False,stable,ist,0,0.0,49.5,141,0,0.0,,,3.521,3.534,0,0.0,False,,,
+crash,20,run-04,dns,a9930,sin,fra,True,single_failover,sin fra,1,1.212,14.5,141,83,20.75,20.779,-0.221,1.314,169.687,1,0.0172,False,,-168.432,168.432
+crash,20,run-04,anycast,a12735,ist,ist,False,stable,ist,0,0.0,49.5,141,0,0.0,,,3.534,3.509,0,0.0,False,,,
+crash,20,run-04,anycast,a15924,ist,ist,False,stable,ist,0,0.0,49.5,141,0,0.0,,,1.811,1.8,0,0.0,False,,,
+crash,20,run-04,anycast,a17547,sin,sin,True,unavailable,sin,0,0.0,14.5,141,140,35.0,,-0.221,2.454,2.371,0,0.0,False,,,
+crash,20,run-04,anycast,a18106,sin,sin,True,unavailable,sin,0,0.0,14.5,141,140,35.0,,-0.221,1.272,1.25,0,0.0,False,,,
+crash,20,run-04,anycast,a18403,sin,sin,True,unavailable,sin,0,0.0,14.5,141,140,35.0,,-0.221,2.458,2.409,0,0.0,False,,,
+crash,20,run-04,anycast,a31334,fra,fra,False,stable,fra,0,0.0,49.5,141,0,0.0,,,2.742,2.722,0,0.0,False,,,
+crash,20,run-04,anycast,a3209,fra,fra,False,stable,fra,0,0.0,49.5,141,0,0.0,,,1.984,1.979,0,0.0,False,,,
+crash,20,run-04,anycast,a3320,fra,fra,False,stable,fra,0,0.0,49.5,141,0,0.0,,,0.857,0.833,0,0.0,False,,,
+crash,20,run-04,anycast,a34984,ist,ist,False,stable,ist,0,0.0,49.5,141,0,0.0,,,3.534,3.512,0,0.0,False,,,
+crash,20,run-04,anycast,a4657,sin,sin,True,unavailable,sin,0,0.0,14.5,141,140,35.0,,-0.221,1.274,1.265,0,0.0,False,,,
+crash,20,run-04,anycast,a4788,sin,sin,True,unavailable,sin,0,0.0,14.5,141,140,35.0,,-0.221,1.264,1.195,0,0.0,False,,,
+crash,20,run-04,anycast,a6805,sin,sin,True,unavailable,sin,0,0.0,14.25,141,141,35.25,,,170.151,,0,,False,,,
+crash,20,run-04,anycast,a8422,fra,fra,False,stable,fra,0,0.0,49.5,141,0,0.0,,,0.85,0.838,0,0.0,False,,,
+crash,20,run-04,anycast,a8717,sin,sin,True,unavailable,sin,0,0.0,14.25,141,141,35.25,,,230.322,,0,,False,,,
+crash,20,run-04,anycast,a8866,sin,sin,True,unavailable,sin,0,0.0,14.25,141,141,35.25,,,230.326,,0,,False,,,
+crash,20,run-04,anycast,a8881,sin,sin,True,unavailable,sin,0,0.0,14.25,141,141,35.25,,,170.149,,0,,False,,,
+crash,20,run-04,anycast,a9121,ist,ist,False,stable,ist,0,0.0,49.5,141,0,0.0,,,3.526,3.514,0,0.0,False,,,
+crash,20,run-04,anycast,a9930,sin,sin,True,unavailable,sin,0,0.0,14.5,141,140,35.0,,-0.221,1.278,1.235,0,0.0,False,,,
+crash,20,run-05,dns,a12735,ist,ist,False,stable,ist,0,0.0,57.25,142,0,0.0,,,3.525,3.535,0,0.0,False,,,
+crash,20,run-05,dns,a15924,ist,ist,False,stable,ist,0,0.0,57.25,142,0,0.0,,,1.833,1.839,0,0.0,False,,,
+crash,20,run-05,dns,a17547,sin,fra,True,single_failover,sin fra,1,1.048,22.25,142,51,12.75,12.792,-0.208,2.466,169.697,1,0.022,False,,-167.312,167.312
+crash,20,run-05,dns,a18106,sin,fra,True,single_failover,sin fra,1,1.048,22.25,142,51,12.75,12.792,-0.208,1.26,264.244,1,0.022,False,,-263.004,263.004
+crash,20,run-05,dns,a18403,sin,fra,True,single_failover,sin fra,1,1.048,22.25,142,51,12.75,12.792,-0.208,2.45,169.709,1,0.022,False,,-167.267,167.267
+crash,20,run-05,dns,a31334,fra,fra,False,stable,fra,0,0.0,57.25,142,0,0.0,,,2.744,2.733,0,0.0,False,,,
+crash,20,run-05,dns,a3209,fra,fra,False,stable,fra,0,0.0,57.25,142,0,0.0,,,1.984,1.968,0,0.0,False,,,
+crash,20,run-05,dns,a3320,fra,fra,False,stable,fra,0,0.0,57.25,142,0,0.0,,,0.867,0.845,0,0.0,False,,,
+crash,20,run-05,dns,a34984,ist,ist,False,stable,ist,0,0.0,57.25,142,0,0.0,,,3.529,3.541,0,0.0,False,,,
+crash,20,run-05,dns,a4657,sin,fra,True,single_failover,sin fra,1,1.048,22.25,142,51,12.75,12.792,-0.208,1.272,169.694,1,0.022,False,,-168.474,168.474
+crash,20,run-05,dns,a4788,sin,fra,True,single_failover,sin fra,1,1.048,22.25,142,51,12.75,12.792,-0.208,1.273,169.701,1,0.022,False,,-168.467,168.467
+crash,20,run-05,dns,a6805,fra,fra,False,stable,fra,0,0.0,57.25,142,0,0.0,,,1.623,1.611,0,0.0,False,,,
+crash,20,run-05,dns,a8422,fra,fra,False,stable,fra,0,0.0,57.25,142,0,0.0,,,0.86,0.838,0,0.0,False,,,
+crash,20,run-05,dns,a8717,ist,ist,False,stable,ist,0,0.0,57.25,142,0,0.0,,,70.539,70.493,0,0.0,False,,,
+crash,20,run-05,dns,a8866,ist,ist,False,stable,ist,0,0.0,57.25,142,0,0.0,,,70.55,70.495,0,0.0,False,,,
+crash,20,run-05,dns,a8881,fra,fra,False,stable,fra,0,0.0,57.25,142,0,0.0,,,1.638,1.618,0,0.0,False,,,
+crash,20,run-05,dns,a9121,ist,ist,False,stable,ist,0,0.0,57.25,142,0,0.0,,,3.536,3.556,0,0.0,False,,,
+crash,20,run-05,dns,a9930,sin,fra,True,single_failover,sin fra,1,1.048,22.25,142,51,12.75,12.792,-0.208,1.273,169.705,1,0.022,False,,-168.463,168.463
+crash,20,run-05,anycast,a12735,ist,ist,False,stable,ist,0,0.0,57.25,142,0,0.0,,,3.546,3.54,0,0.0,False,,,
+crash,20,run-05,anycast,a15924,ist,ist,False,stable,ist,0,0.0,57.25,142,0,0.0,,,1.819,1.817,0,0.0,False,,,
+crash,20,run-05,anycast,a17547,sin,sin,True,unavailable,sin,0,0.0,22.25,142,140,35.0,,-0.208,2.475,2.399,0,0.0,False,,,
+crash,20,run-05,anycast,a18106,sin,sin,True,unavailable,sin,0,0.0,22.25,142,140,35.0,,-0.208,1.268,1.22,0,0.0,False,,,
+crash,20,run-05,anycast,a18403,sin,sin,True,unavailable,sin,0,0.0,22.25,142,140,35.0,,-0.208,2.482,2.404,0,0.0,False,,,
+crash,20,run-05,anycast,a31334,fra,fra,False,stable,fra,0,0.0,57.25,142,0,0.0,,,2.77,2.758,0,0.0,False,,,
+crash,20,run-05,anycast,a3209,fra,fra,False,stable,fra,0,0.0,57.25,142,0,0.0,,,2.013,2.016,0,0.0,False,,,
+crash,20,run-05,anycast,a3320,fra,fra,False,stable,fra,0,0.0,57.25,142,0,0.0,,,0.861,0.875,0,0.0,False,,,
+crash,20,run-05,anycast,a34984,ist,ist,False,stable,ist,0,0.0,57.25,142,0,0.0,,,3.562,3.534,0,0.0,False,,,
+crash,20,run-05,anycast,a4657,sin,sin,True,unavailable,sin,0,0.0,22.25,142,140,35.0,,-0.208,1.283,1.236,0,0.0,False,,,
+crash,20,run-05,anycast,a4788,sin,sin,True,unavailable,sin,0,0.0,22.25,142,140,35.0,,-0.208,1.28,1.272,0,0.0,False,,,
+crash,20,run-05,anycast,a6805,sin,sin,True,unavailable,sin,0,0.0,22.0,142,141,35.25,,-0.458,170.139,170.066,0,0.0,False,,,
+crash,20,run-05,anycast,a8422,fra,fra,False,stable,fra,0,0.0,57.25,142,0,0.0,,,0.857,0.855,0,0.0,False,,,
+crash,20,run-05,anycast,a8717,sin,sin,True,unavailable,sin,0,0.0,22.0,142,141,35.25,,-0.458,230.352,230.37,0,0.0,False,,,
+crash,20,run-05,anycast,a8866,sin,sin,True,unavailable,sin,0,0.0,22.0,142,141,35.25,,-0.458,230.357,230.271,0,0.0,False,,,
+crash,20,run-05,anycast,a8881,sin,sin,True,unavailable,sin,0,0.0,22.0,142,141,35.25,,-0.458,170.156,170.112,0,0.0,False,,,
+crash,20,run-05,anycast,a9121,ist,ist,False,stable,ist,0,0.0,57.25,142,0,0.0,,,3.545,3.531,0,0.0,False,,,
+crash,20,run-05,anycast,a9930,sin,sin,True,unavailable,sin,0,0.0,22.25,142,140,35.0,,-0.208,1.272,1.221,0,0.0,False,,,
+crash-monitor,20,run-01,dns,a12735,ist,ist,False,stable,ist,0,0.0,47.5,142,0,0.0,,,3.706,3.674,0,0.0,False,,,
+crash-monitor,20,run-01,dns,a15924,ist,ist,False,stable,ist,0,0.0,47.5,142,0,0.0,,,1.979,1.911,0,0.0,False,,,
+crash-monitor,20,run-01,dns,a17547,sin,fra,True,single_failover,sin fra,1,1.263,13.5,142,85,21.25,21.312,-0.188,2.488,169.698,1,0.0351,False,,-167.215,167.215
+crash-monitor,20,run-01,dns,a18106,sin,fra,True,single_failover,sin fra,1,1.263,13.5,142,85,21.25,21.312,-0.188,1.294,264.293,1,0.0351,False,,-263.063,263.063
+crash-monitor,20,run-01,dns,a18403,sin,fra,True,single_failover,sin fra,1,1.263,13.5,142,85,21.25,21.312,-0.188,2.478,169.703,1,0.0351,False,,-167.248,167.248
+crash-monitor,20,run-01,dns,a31334,fra,fra,False,stable,fra,0,0.0,47.5,142,0,0.0,,,2.758,2.752,0,0.0,False,,,
+crash-monitor,20,run-01,dns,a3209,fra,fra,False,stable,fra,0,0.0,47.5,142,0,0.0,,,1.998,1.969,0,0.0,False,,,
+crash-monitor,20,run-01,dns,a3320,fra,fra,False,stable,fra,0,0.0,47.5,142,0,0.0,,,0.858,0.836,0,0.0,False,,,
+crash-monitor,20,run-01,dns,a34984,ist,ist,False,stable,ist,0,0.0,47.5,142,0,0.0,,,3.731,3.657,0,0.0,False,,,
+crash-monitor,20,run-01,dns,a4657,sin,fra,True,single_failover,sin fra,1,1.263,13.5,142,85,21.25,21.312,-0.188,1.297,169.7,1,0.0351,False,,-168.408,168.408
+crash-monitor,20,run-01,dns,a4788,sin,fra,True,single_failover,sin fra,1,1.263,13.5,142,85,21.25,21.312,-0.188,1.288,169.733,1,0.0351,False,,-168.467,168.467
+crash-monitor,20,run-01,dns,a6805,fra,fra,False,stable,fra,0,0.0,47.5,142,0,0.0,,,1.627,1.6,0,0.0,False,,,
+crash-monitor,20,run-01,dns,a8422,fra,fra,False,stable,fra,0,0.0,47.5,142,0,0.0,,,0.861,0.847,0,0.0,False,,,
+crash-monitor,20,run-01,dns,a8717,ist,ist,False,stable,ist,0,0.0,47.5,142,0,0.0,,,70.827,70.651,0,0.0,False,,,
+crash-monitor,20,run-01,dns,a8866,ist,ist,False,stable,ist,0,0.0,47.5,142,0,0.0,,,70.814,70.662,0,0.0,False,,,
+crash-monitor,20,run-01,dns,a8881,fra,fra,False,stable,fra,0,0.0,47.5,142,0,0.0,,,1.62,1.61,0,0.0,False,,,
+crash-monitor,20,run-01,dns,a9121,ist,ist,False,stable,ist,0,0.0,47.5,142,0,0.0,,,3.723,3.678,0,0.0,False,,,
+crash-monitor,20,run-01,dns,a9930,sin,fra,True,single_failover,sin fra,1,1.263,13.5,142,85,21.25,21.312,-0.188,1.292,169.707,1,0.0351,False,,-168.443,168.443
+crash-monitor,20,run-01,anycast,a12735,ist,ist,False,stable,ist,0,0.0,47.5,142,0,0.0,,,3.548,3.532,0,0.0,False,,,
+crash-monitor,20,run-01,anycast,a15924,ist,ist,False,stable,ist,0,0.0,47.5,142,0,0.0,,,1.822,1.819,0,0.0,False,,,
+crash-monitor,20,run-01,anycast,a17547,sin,fra,True,single_failover,sin fra,1,1.263,32.0,142,11,2.75,2.812,-0.188,2.474,169.712,1,0.0153,False,,-167.221,167.221
+crash-monitor,20,run-01,anycast,a18106,sin,ist,True,single_failover,sin ist,1,1.263,32.0,142,11,2.75,2.812,-0.188,1.273,231.05,1,0.0153,False,,-229.767,229.767
+crash-monitor,20,run-01,anycast,a18403,sin,fra,True,single_failover,sin fra,1,1.263,32.0,142,11,2.75,2.812,-0.188,2.468,169.717,1,0.0153,False,,-167.175,167.175
+crash-monitor,20,run-01,anycast,a31334,fra,fra,False,stable,fra,0,0.0,47.5,142,0,0.0,,,2.755,2.743,0,0.0,False,,,
+crash-monitor,20,run-01,anycast,a3209,fra,fra,False,stable,fra,0,0.0,47.5,142,0,0.0,,,2.01,1.994,0,0.0,False,,,
+crash-monitor,20,run-01,anycast,a3320,fra,fra,False,stable,fra,0,0.0,47.5,142,0,0.0,,,0.855,0.846,0,0.0,False,,,
+crash-monitor,20,run-01,anycast,a34984,ist,ist,False,stable,ist,0,0.0,47.5,142,0,0.0,,,3.542,3.535,0,0.0,False,,,
+crash-monitor,20,run-01,anycast,a4657,sin,fra,True,single_failover,sin fra,1,1.263,32.0,142,11,2.75,2.812,-0.188,1.275,169.72,1,0.0153,False,,-168.387,168.387
+crash-monitor,20,run-01,anycast,a4788,sin,ist,True,single_failover,sin ist,1,1.263,32.0,142,11,2.75,2.812,-0.188,1.27,205.158,1,0.0153,False,,-203.888,203.888
+crash-monitor,20,run-01,anycast,a6805,sin,fra,True,single_failover,sin fra,1,1.263,32.0,142,12,3.0,2.812,-0.438,170.21,1.626,1,0.0077,False,,168.47,168.47
+crash-monitor,20,run-01,anycast,a8422,fra,fra,False,stable,fra,0,0.0,47.5,142,0,0.0,,,0.85,0.854,0,0.0,False,,,
+crash-monitor,20,run-01,anycast,a8717,sin,fra,True,single_failover,sin fra,1,1.263,32.0,142,12,3.0,2.812,-0.438,230.638,35.298,1,0.0077,False,,195.247,195.247
+crash-monitor,20,run-01,anycast,a8866,sin,fra,True,single_failover,sin fra,1,1.263,32.0,142,12,3.0,2.812,-0.438,230.615,35.281,1,0.0077,False,,195.331,195.331
+crash-monitor,20,run-01,anycast,a8881,sin,fra,True,single_failover,sin fra,1,1.263,32.0,142,12,3.0,2.812,-0.438,170.197,1.615,1,0.0077,False,,168.519,168.519
+crash-monitor,20,run-01,anycast,a9121,ist,ist,False,stable,ist,0,0.0,47.5,142,0,0.0,,,3.562,3.539,0,0.0,False,,,
+crash-monitor,20,run-01,anycast,a9930,sin,ist,True,single_failover,sin ist,1,1.263,32.0,142,11,2.75,2.812,-0.188,1.28,218.07,1,0.0153,False,,-216.83,216.83
+crash-monitor,20,run-02,dns,a12735,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,3.592,3.601,0,0.0,False,,,
+crash-monitor,20,run-02,dns,a15924,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,1.858,1.841,0,0.0,False,,,
+crash-monitor,20,run-02,dns,a17547,sin,fra,True,single_failover,sin fra,1,0.938,30.25,142,19,4.75,4.629,-0.371,2.611,169.78,1,0.0081,False,,-167.245,167.245
+crash-monitor,20,run-02,dns,a18106,sin,fra,True,single_failover,sin fra,1,0.938,30.25,142,19,4.75,4.629,-0.371,1.342,264.337,1,0.0081,False,,-263.08,263.08
+crash-monitor,20,run-02,dns,a18403,sin,fra,True,single_failover,sin fra,1,0.938,30.25,142,19,4.75,4.629,-0.371,2.627,169.781,1,0.0081,False,,-167.245,167.245
+crash-monitor,20,run-02,dns,a31334,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,2.737,2.742,0,0.0,False,,,
+crash-monitor,20,run-02,dns,a3209,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,1.978,1.958,0,0.0,False,,,
+crash-monitor,20,run-02,dns,a3320,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,0.856,0.841,0,0.0,False,,,
+crash-monitor,20,run-02,dns,a34984,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,3.59,3.61,0,0.0,False,,,
+crash-monitor,20,run-02,dns,a4657,sin,fra,True,single_failover,sin fra,1,0.938,30.25,142,19,4.75,4.629,-0.371,1.397,169.774,1,0.0081,False,,-168.469,168.469
+crash-monitor,20,run-02,dns,a4788,sin,fra,True,single_failover,sin fra,1,0.938,30.25,142,19,4.75,4.629,-0.371,1.387,169.78,1,0.0081,False,,-168.444,168.444
+crash-monitor,20,run-02,dns,a6805,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,1.617,1.587,0,0.0,False,,,
+crash-monitor,20,run-02,dns,a8422,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,0.852,0.84,0,0.0,False,,,
+crash-monitor,20,run-02,dns,a8717,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,70.683,70.546,0,0.0,False,,,
+crash-monitor,20,run-02,dns,a8866,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,70.69,70.559,0,0.0,False,,,
+crash-monitor,20,run-02,dns,a8881,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,1.611,1.591,0,0.0,False,,,
+crash-monitor,20,run-02,dns,a9121,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,3.595,3.569,0,0.0,False,,,
+crash-monitor,20,run-02,dns,a9930,sin,fra,True,single_failover,sin fra,1,0.938,30.25,142,19,4.75,4.629,-0.371,1.377,169.775,1,0.0081,False,,-168.524,168.524
+crash-monitor,20,run-02,anycast,a12735,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,3.562,3.529,0,0.0,False,,,
+crash-monitor,20,run-02,anycast,a15924,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,1.831,1.809,0,0.0,False,,,
+crash-monitor,20,run-02,anycast,a17547,sin,fra,True,single_failover,sin fra,1,0.938,32.5,142,9,2.25,2.379,-0.121,2.487,169.758,1,0.015,False,,-167.327,167.327
+crash-monitor,20,run-02,anycast,a18106,sin,ist,True,single_failover,sin ist,1,0.938,32.5,142,9,2.25,2.379,-0.121,1.276,230.937,1,0.015,False,,-229.682,229.682
+crash-monitor,20,run-02,anycast,a18403,sin,fra,True,single_failover,sin fra,1,0.938,32.5,142,9,2.25,2.379,-0.121,2.479,169.764,1,0.015,False,,-167.243,167.243
+crash-monitor,20,run-02,anycast,a31334,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,2.767,2.726,0,0.0,False,,,
+crash-monitor,20,run-02,anycast,a3209,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,2.017,1.973,0,0.0,False,,,
+crash-monitor,20,run-02,anycast,a3320,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,0.867,0.843,0,0.0,False,,,
+crash-monitor,20,run-02,anycast,a34984,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,3.556,3.527,0,0.0,False,,,
+crash-monitor,20,run-02,anycast,a4657,sin,fra,True,single_failover,sin fra,1,0.938,32.5,142,9,2.25,2.379,-0.121,1.281,169.747,1,0.015,False,,-168.503,168.503
+crash-monitor,20,run-02,anycast,a4788,sin,ist,True,single_failover,sin ist,1,0.938,32.5,142,9,2.25,2.379,-0.121,1.28,205.071,1,0.015,False,,-203.783,203.783
+crash-monitor,20,run-02,anycast,a6805,sin,fra,True,single_failover,sin fra,1,0.938,32.5,142,10,2.5,2.379,-0.371,170.285,1.609,1,0.0076,False,,168.655,168.655
+crash-monitor,20,run-02,anycast,a8422,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,0.868,0.843,0,0.0,False,,,
+crash-monitor,20,run-02,anycast,a8717,sin,fra,True,single_failover,sin fra,1,0.938,32.5,142,10,2.5,2.379,-0.371,230.4,35.249,1,0.0076,False,,195.168,195.168
+crash-monitor,20,run-02,anycast,a8866,sin,fra,True,single_failover,sin fra,1,0.938,32.5,142,10,2.5,2.379,-0.371,230.399,35.24,1,0.0076,False,,195.182,195.182
+crash-monitor,20,run-02,anycast,a8881,sin,fra,True,single_failover,sin fra,1,0.938,32.5,142,10,2.5,2.379,-0.371,170.32,1.604,1,0.0076,False,,168.579,168.579
+crash-monitor,20,run-02,anycast,a9121,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,3.553,3.529,0,0.0,False,,,
+crash-monitor,20,run-02,anycast,a9930,sin,ist,True,single_failover,sin ist,1,0.938,32.5,142,9,2.25,2.379,-0.121,1.287,218.024,1,0.015,False,,-216.641,216.641
+crash-monitor,20,run-03,dns,a12735,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.587,3.603,0,0.0,False,,,
+crash-monitor,20,run-03,dns,a15924,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,1.877,1.891,0,0.0,False,,,
+crash-monitor,20,run-03,dns,a17547,sin,fra,True,single_failover,sin fra,1,1.206,15.25,142,79,19.75,19.74,-0.26,2.574,169.709,1,0.0159,False,,-167.135,167.135
+crash-monitor,20,run-03,dns,a18106,sin,fra,True,single_failover,sin fra,1,1.206,15.25,142,79,19.75,19.74,-0.26,1.31,217.625,1,0.0159,False,,-216.395,216.395
+crash-monitor,20,run-03,dns,a18403,sin,fra,True,single_failover,sin fra,1,1.206,15.25,142,79,19.75,19.74,-0.26,2.538,169.719,1,0.0159,False,,-167.073,167.073
+crash-monitor,20,run-03,dns,a31334,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,2.748,2.756,0,0.0,False,,,
+crash-monitor,20,run-03,dns,a3209,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,1.965,1.99,0,0.0,False,,,
+crash-monitor,20,run-03,dns,a3320,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,0.841,0.85,0,0.0,False,,,
+crash-monitor,20,run-03,dns,a34984,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.569,3.583,0,0.0,False,,,
+crash-monitor,20,run-03,dns,a4657,sin,fra,True,single_failover,sin fra,1,1.206,15.25,142,79,19.75,19.74,-0.26,1.301,169.719,1,0.0159,False,,-168.425,168.425
+crash-monitor,20,run-03,dns,a4788,sin,fra,True,single_failover,sin fra,1,1.206,15.25,142,79,19.75,19.74,-0.26,1.344,169.738,1,0.0159,False,,-168.318,168.318
+crash-monitor,20,run-03,dns,a6805,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,1.619,1.615,0,0.0,False,,,
+crash-monitor,20,run-03,dns,a8422,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,0.851,0.854,0,0.0,False,,,
+crash-monitor,20,run-03,dns,a8717,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,70.578,70.524,0,0.0,False,,,
+crash-monitor,20,run-03,dns,a8866,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,70.593,70.504,0,0.0,False,,,
+crash-monitor,20,run-03,dns,a8881,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,1.623,1.626,0,0.0,False,,,
+crash-monitor,20,run-03,dns,a9121,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.568,3.606,0,0.0,False,,,
+crash-monitor,20,run-03,dns,a9930,sin,fra,True,single_failover,sin fra,1,1.206,15.25,142,79,19.75,19.74,-0.26,1.327,169.74,1,0.0159,False,,-168.452,168.452
+crash-monitor,20,run-03,anycast,a12735,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.535,3.559,0,0.0,False,,,
+crash-monitor,20,run-03,anycast,a15924,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,1.824,1.844,0,0.0,False,,,
+crash-monitor,20,run-03,anycast,a17547,sin,fra,True,single_failover,sin fra,1,1.206,32.25,142,10,2.5,2.74,-0.01,2.463,169.751,1,0.0152,False,,-167.313,167.313
+crash-monitor,20,run-03,anycast,a18106,sin,ist,True,single_failover,sin ist,1,1.206,32.25,142,10,2.5,2.74,-0.01,1.285,230.92,1,0.0152,False,,-229.678,229.678
+crash-monitor,20,run-03,anycast,a18403,sin,fra,True,single_failover,sin fra,1,1.206,32.25,142,10,2.5,2.74,-0.01,2.452,169.767,1,0.0152,False,,-167.362,167.362
+crash-monitor,20,run-03,anycast,a31334,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,2.726,2.785,0,0.0,False,,,
+crash-monitor,20,run-03,anycast,a3209,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,1.998,2.031,0,0.0,False,,,
+crash-monitor,20,run-03,anycast,a3320,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,0.861,0.883,0,0.0,False,,,
+crash-monitor,20,run-03,anycast,a34984,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.535,3.558,0,0.0,False,,,
+crash-monitor,20,run-03,anycast,a4657,sin,fra,True,single_failover,sin fra,1,1.206,32.25,142,10,2.5,2.74,-0.01,1.268,169.755,1,0.0152,False,,-168.463,168.463
+crash-monitor,20,run-03,anycast,a4788,sin,ist,True,single_failover,sin ist,1,1.206,32.25,142,10,2.5,2.74,-0.01,1.287,205.097,1,0.0152,False,,-203.776,203.776
+crash-monitor,20,run-03,anycast,a6805,sin,fra,True,single_failover,sin fra,1,1.206,32.25,142,11,2.75,2.74,-0.26,170.267,1.658,1,0.0076,False,,168.459,168.459
+crash-monitor,20,run-03,anycast,a8422,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,0.849,0.887,0,0.0,False,,,
+crash-monitor,20,run-03,anycast,a8717,sin,fra,True,single_failover,sin fra,1,1.206,32.25,142,12,3.0,2.74,,230.374,35.26,0,0.0,False,,,
+crash-monitor,20,run-03,anycast,a8866,sin,fra,True,single_failover,sin fra,1,1.206,32.25,142,12,3.0,2.74,,230.361,35.267,0,0.0,False,,,
+crash-monitor,20,run-03,anycast,a8881,sin,fra,True,single_failover,sin fra,1,1.206,32.25,142,11,2.75,2.74,-0.26,170.226,1.657,1,0.0076,False,,168.459,168.459
+crash-monitor,20,run-03,anycast,a9121,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.545,3.558,0,0.0,False,,,
+crash-monitor,20,run-03,anycast,a9930,sin,ist,True,single_failover,sin ist,1,1.206,32.25,142,10,2.5,2.74,-0.01,1.274,217.983,1,0.0152,False,,-216.758,216.758
+crash-monitor,20,run-04,dns,a12735,ist,ist,False,stable,ist,0,0.0,49.5,141,0,0.0,,,3.524,3.54,0,0.0,False,,,
+crash-monitor,20,run-04,dns,a15924,ist,ist,False,stable,ist,0,0.0,49.5,141,0,0.0,,,1.808,1.82,0,0.0,False,,,
+crash-monitor,20,run-04,dns,a17547,sin,fra,True,single_failover,sin fra,1,1.212,14.5,141,83,20.75,20.779,-0.221,2.488,169.724,1,0.0172,False,,-167.286,167.286
+crash-monitor,20,run-04,dns,a18106,sin,fra,True,single_failover,sin fra,1,1.212,14.5,141,83,20.75,20.779,-0.221,1.276,264.234,1,0.0172,False,,-263.004,263.004
+crash-monitor,20,run-04,dns,a18403,sin,fra,True,single_failover,sin fra,1,1.212,14.5,141,83,20.75,20.779,-0.221,2.488,169.729,1,0.0172,False,,-167.315,167.315
+crash-monitor,20,run-04,dns,a31334,fra,fra,False,stable,fra,0,0.0,49.5,141,0,0.0,,,2.719,2.723,0,0.0,False,,,
+crash-monitor,20,run-04,dns,a3209,fra,fra,False,stable,fra,0,0.0,49.5,141,0,0.0,,,1.948,1.964,0,0.0,False,,,
+crash-monitor,20,run-04,dns,a3320,fra,fra,False,stable,fra,0,0.0,49.5,141,0,0.0,,,0.826,0.832,0,0.0,False,,,
+crash-monitor,20,run-04,dns,a34984,ist,ist,False,stable,ist,0,0.0,49.5,141,0,0.0,,,3.51,3.53,0,0.0,False,,,
+crash-monitor,20,run-04,dns,a4657,sin,fra,True,single_failover,sin fra,1,1.212,14.5,141,83,20.75,20.779,-0.221,1.309,169.721,1,0.0172,False,,-168.467,168.467
+crash-monitor,20,run-04,dns,a4788,sin,fra,True,single_failover,sin fra,1,1.212,14.5,141,83,20.75,20.779,-0.221,1.298,169.743,1,0.0172,False,,-168.502,168.502
+crash-monitor,20,run-04,dns,a6805,fra,fra,False,stable,fra,0,0.0,49.5,141,0,0.0,,,1.583,1.594,0,0.0,False,,,
+crash-monitor,20,run-04,dns,a8422,fra,fra,False,stable,fra,0,0.0,49.5,141,0,0.0,,,0.83,0.837,0,0.0,False,,,
+crash-monitor,20,run-04,dns,a8717,ist,ist,False,stable,ist,0,0.0,49.5,141,0,0.0,,,70.453,70.479,0,0.0,False,,,
+crash-monitor,20,run-04,dns,a8866,ist,ist,False,stable,ist,0,0.0,49.5,141,0,0.0,,,70.463,70.481,0,0.0,False,,,
+crash-monitor,20,run-04,dns,a8881,fra,fra,False,stable,fra,0,0.0,49.5,141,0,0.0,,,1.586,1.592,0,0.0,False,,,
+crash-monitor,20,run-04,dns,a9121,ist,ist,False,stable,ist,0,0.0,49.5,141,0,0.0,,,3.518,3.554,0,0.0,False,,,
+crash-monitor,20,run-04,dns,a9930,sin,fra,True,single_failover,sin fra,1,1.212,14.5,141,83,20.75,20.779,-0.221,1.292,169.731,1,0.0172,False,,-168.507,168.507
+crash-monitor,20,run-04,anycast,a12735,sin,ist,True,single_failover,sin ist,1,1.212,32.0,141,12,3.0,2.779,,230.276,3.539,0,0.0,False,,,
+crash-monitor,20,run-04,anycast,a15924,ist,ist,False,stable,ist,0,0.0,49.5,141,0,0.0,,,1.781,1.811,0,0.0,False,,,
+crash-monitor,20,run-04,anycast,a17547,sin,fra,True,single_failover,sin fra,1,1.212,32.0,141,11,2.75,2.779,-0.221,2.431,169.721,1,0.0077,False,,-167.26,167.26
+crash-monitor,20,run-04,anycast,a18106,sin,ist,True,single_failover,sin ist,1,1.212,32.0,141,11,2.75,2.779,-0.221,1.253,230.91,1,0.0077,False,,-229.658,229.658
+crash-monitor,20,run-04,anycast,a18403,sin,fra,True,single_failover,sin fra,1,1.212,32.0,141,11,2.75,2.779,-0.221,2.434,169.73,1,0.0077,False,,-167.275,167.275
+crash-monitor,20,run-04,anycast,a31334,fra,fra,False,stable,fra,0,0.0,49.5,141,0,0.0,,,2.708,2.744,0,0.0,False,,,
+crash-monitor,20,run-04,anycast,a3209,fra,fra,False,stable,fra,0,0.0,49.5,141,0,0.0,,,1.979,1.985,0,0.0,False,,,
+crash-monitor,20,run-04,anycast,a3320,fra,fra,False,stable,fra,0,0.0,49.5,141,0,0.0,,,0.822,0.854,0,0.0,False,,,
+crash-monitor,20,run-04,anycast,a34984,ist,ist,False,stable,ist,0,0.0,49.5,141,0,0.0,,,3.511,3.523,0,0.0,False,,,
+crash-monitor,20,run-04,anycast,a4657,sin,fra,True,single_failover,sin fra,1,1.212,32.0,141,11,2.75,2.779,-0.221,1.257,169.726,1,0.0077,False,,-168.417,168.417
+crash-monitor,20,run-04,anycast,a4788,sin,ist,True,single_failover,sin ist,1,1.212,32.0,141,11,2.75,2.779,-0.221,1.253,205.062,1,0.0077,False,,-203.752,203.752
+crash-monitor,20,run-04,anycast,a6805,sin,fra,True,single_failover,sin fra,1,1.212,32.25,141,11,2.75,2.529,,170.142,1.619,0,0.0,False,,,
+crash-monitor,20,run-04,anycast,a8422,fra,fra,False,stable,fra,0,0.0,49.5,141,0,0.0,,,0.843,0.858,0,0.0,False,,,
+crash-monitor,20,run-04,anycast,a8717,sin,fra,True,single_failover,sin fra,1,1.212,32.25,141,11,2.75,2.529,,230.306,35.183,0,0.0,False,,,
+crash-monitor,20,run-04,anycast,a8866,sin,fra,True,single_failover,sin fra,1,1.212,32.25,141,11,2.75,2.529,,230.319,35.206,0,0.0,False,,,
+crash-monitor,20,run-04,anycast,a8881,sin,fra,True,single_failover,sin fra,1,1.212,32.25,141,11,2.75,2.529,,170.155,1.615,0,0.0,False,,,
+crash-monitor,20,run-04,anycast,a9121,sin,ist,True,single_failover,sin ist,1,1.212,32.0,141,12,3.0,2.779,,230.264,3.529,0,0.0,False,,,
+crash-monitor,20,run-04,anycast,a9930,sin,ist,True,single_failover,sin ist,1,1.212,32.0,141,11,2.75,2.779,-0.221,1.26,217.959,1,0.0077,False,,-216.691,216.691
+crash-monitor,20,run-05,dns,a12735,ist,ist,False,stable,ist,0,0.0,57.25,142,0,0.0,,,3.512,3.556,0,0.0,False,,,
+crash-monitor,20,run-05,dns,a15924,ist,ist,False,stable,ist,0,0.0,57.25,142,0,0.0,,,1.789,1.847,0,0.0,False,,,
+crash-monitor,20,run-05,dns,a17547,sin,fra,True,single_failover,sin fra,1,1.048,22.25,142,54,13.5,13.542,-0.208,2.456,169.72,1,0.0227,False,,-167.3,167.3
+crash-monitor,20,run-05,dns,a18106,sin,fra,True,single_failover,sin fra,1,1.048,22.25,142,54,13.5,13.542,-0.208,1.24,264.25,1,0.0227,False,,-263.026,263.026
+crash-monitor,20,run-05,dns,a18403,sin,fra,True,single_failover,sin fra,1,1.048,22.25,142,54,13.5,13.542,-0.208,2.439,169.72,1,0.0227,False,,-167.328,167.328
+crash-monitor,20,run-05,dns,a31334,fra,fra,False,stable,fra,0,0.0,57.25,142,0,0.0,,,2.692,2.723,0,0.0,False,,,
+crash-monitor,20,run-05,dns,a3209,fra,fra,False,stable,fra,0,0.0,57.25,142,0,0.0,,,1.922,1.957,0,0.0,False,,,
+crash-monitor,20,run-05,dns,a3320,fra,fra,False,stable,fra,0,0.0,57.25,142,0,0.0,,,0.801,0.831,0,0.0,False,,,
+crash-monitor,20,run-05,dns,a34984,ist,ist,False,stable,ist,0,0.0,57.25,142,0,0.0,,,3.513,3.551,0,0.0,False,,,
+crash-monitor,20,run-05,dns,a4657,sin,fra,True,single_failover,sin fra,1,1.048,22.25,142,54,13.5,13.542,-0.208,1.257,169.716,1,0.0227,False,,-168.482,168.482
+crash-monitor,20,run-05,dns,a4788,sin,fra,True,single_failover,sin fra,1,1.048,22.25,142,54,13.5,13.542,-0.208,1.262,169.726,1,0.0227,False,,-168.474,168.474
+crash-monitor,20,run-05,dns,a6805,fra,fra,False,stable,fra,0,0.0,57.25,142,0,0.0,,,1.559,1.589,0,0.0,False,,,
+crash-monitor,20,run-05,dns,a8422,fra,fra,False,stable,fra,0,0.0,57.25,142,0,0.0,,,0.804,0.835,0,0.0,False,,,
+crash-monitor,20,run-05,dns,a8717,ist,ist,False,stable,ist,0,0.0,57.25,142,0,0.0,,,70.483,70.501,0,0.0,False,,,
+crash-monitor,20,run-05,dns,a8866,ist,ist,False,stable,ist,0,0.0,57.25,142,0,0.0,,,70.481,70.493,0,0.0,False,,,
+crash-monitor,20,run-05,dns,a8881,fra,fra,False,stable,fra,0,0.0,57.25,142,0,0.0,,,1.562,1.591,0,0.0,False,,,
+crash-monitor,20,run-05,dns,a9121,ist,ist,False,stable,ist,0,0.0,57.25,142,0,0.0,,,3.51,3.583,0,0.0,False,,,
+crash-monitor,20,run-05,dns,a9930,sin,fra,True,single_failover,sin fra,1,1.048,22.25,142,54,13.5,13.542,-0.208,1.259,169.721,1,0.0227,False,,-168.49,168.49
+crash-monitor,20,run-05,anycast,a12735,ist,ist,False,stable,ist,0,0.0,57.25,142,0,0.0,,,3.476,3.521,0,0.0,False,,,
+crash-monitor,20,run-05,anycast,a15924,ist,ist,False,stable,ist,0,0.0,57.25,142,0,0.0,,,1.776,1.816,0,0.0,False,,,
+crash-monitor,20,run-05,anycast,a17547,sin,fra,True,single_failover,sin fra,1,1.048,31.75,142,12,3.0,3.042,-0.208,2.417,169.721,1,0.0154,False,,-167.26,167.26
+crash-monitor,20,run-05,anycast,a18106,sin,ist,True,single_failover,sin ist,1,1.048,31.75,142,12,3.0,3.042,-0.208,1.224,230.907,1,0.0154,False,,-229.707,229.707
+crash-monitor,20,run-05,anycast,a18403,sin,fra,True,single_failover,sin fra,1,1.048,31.75,142,12,3.0,3.042,-0.208,2.42,169.716,1,0.0154,False,,-167.327,167.327
+crash-monitor,20,run-05,anycast,a31334,fra,fra,False,stable,fra,0,0.0,57.25,142,0,0.0,,,2.695,2.736,0,0.0,False,,,
+crash-monitor,20,run-05,anycast,a3209,fra,fra,False,stable,fra,0,0.0,57.25,142,0,0.0,,,1.945,1.992,0,0.0,False,,,
+crash-monitor,20,run-05,anycast,a3320,fra,fra,False,stable,fra,0,0.0,57.25,142,0,0.0,,,0.825,0.849,0,0.0,False,,,
+crash-monitor,20,run-05,anycast,a34984,ist,ist,False,stable,ist,0,0.0,57.25,142,0,0.0,,,3.489,3.527,0,0.0,False,,,
+crash-monitor,20,run-05,anycast,a4657,sin,fra,True,single_failover,sin fra,1,1.048,31.75,142,12,3.0,3.042,-0.208,1.235,169.731,1,0.0154,False,,-168.513,168.513
+crash-monitor,20,run-05,anycast,a4788,sin,ist,True,single_failover,sin ist,1,1.048,31.75,142,12,3.0,3.042,-0.208,1.236,205.013,1,0.0154,False,,-203.773,203.773
+crash-monitor,20,run-05,anycast,a6805,sin,fra,True,single_failover,sin fra,1,1.048,32.0,142,12,3.0,2.792,-0.458,170.125,1.617,1,0.0077,False,,168.57,168.57
+crash-monitor,20,run-05,anycast,a8422,fra,fra,False,stable,fra,0,0.0,57.25,142,0,0.0,,,0.808,0.859,0,0.0,False,,,
+crash-monitor,20,run-05,anycast,a8717,sin,fra,True,single_failover,sin fra,1,1.048,32.0,142,12,3.0,2.792,-0.458,230.346,35.235,1,0.0077,False,,195.088,195.088
+crash-monitor,20,run-05,anycast,a8866,sin,fra,True,single_failover,sin fra,1,1.048,32.0,142,12,3.0,2.792,-0.458,230.324,35.233,1,0.0077,False,,195.039,195.039
+crash-monitor,20,run-05,anycast,a8881,sin,fra,True,single_failover,sin fra,1,1.048,32.0,142,12,3.0,2.792,-0.458,170.131,1.622,1,0.0077,False,,168.569,168.569
+crash-monitor,20,run-05,anycast,a9121,ist,ist,False,stable,ist,0,0.0,57.25,142,0,0.0,,,3.489,3.537,0,0.0,False,,,
+crash-monitor,20,run-05,anycast,a9930,sin,ist,True,single_failover,sin ist,1,1.048,31.75,142,12,3.0,3.042,-0.208,1.239,217.974,1,0.0154,False,,-216.754,216.754
+link-down,20,run-01,dns,a12735,ist,ist,False,stable,ist,0,0.0,47.5,142,0,0.0,,,3.641,3.581,0,0.0,False,,,
+link-down,20,run-01,dns,a15924,ist,ist,False,stable,ist,0,0.0,47.5,142,0,0.0,,,1.881,1.837,0,0.0,False,,,
+link-down,20,run-01,dns,a17547,sin,fra,True,single_failover,sin fra,1,1.263,33.75,142,4,1.0,1.062,-0.188,2.588,169.765,1,0.0145,False,,-167.255,167.255
+link-down,20,run-01,dns,a18106,sin,fra,True,single_failover,sin fra,1,1.263,33.75,142,4,1.0,1.062,-0.188,1.32,264.384,1,0.0145,False,,-263.035,263.035
+link-down,20,run-01,dns,a18403,sin,fra,True,single_failover,sin fra,1,1.263,33.75,142,4,1.0,1.062,-0.188,2.581,169.782,1,0.0145,False,,-167.115,167.115
+link-down,20,run-01,dns,a31334,fra,fra,False,stable,fra,0,0.0,47.5,142,0,0.0,,,2.759,2.734,0,0.0,False,,,
+link-down,20,run-01,dns,a3209,fra,fra,False,stable,fra,0,0.0,47.5,142,0,0.0,,,1.971,1.971,0,0.0,False,,,
+link-down,20,run-01,dns,a3320,fra,fra,False,stable,fra,0,0.0,47.5,142,0,0.0,,,0.864,0.846,0,0.0,False,,,
+link-down,20,run-01,dns,a34984,ist,ist,False,stable,ist,0,0.0,47.5,142,0,0.0,,,3.671,3.566,0,0.0,False,,,
+link-down,20,run-01,dns,a4657,sin,fra,True,single_failover,sin fra,1,1.263,33.75,142,4,1.0,1.062,-0.188,1.35,169.758,1,0.0145,False,,-168.433,168.433
+link-down,20,run-01,dns,a4788,sin,fra,True,single_failover,sin fra,1,1.263,33.75,142,4,1.0,1.062,-0.188,1.383,169.776,1,0.0145,False,,-168.388,168.388
+link-down,20,run-01,dns,a6805,fra,fra,False,stable,fra,0,0.0,47.5,142,0,0.0,,,1.631,1.604,0,0.0,False,,,
+link-down,20,run-01,dns,a8422,fra,fra,False,stable,fra,0,0.0,47.5,142,0,0.0,,,0.858,0.852,0,0.0,False,,,
+link-down,20,run-01,dns,a8717,ist,ist,False,stable,ist,0,0.0,47.5,142,0,0.0,,,70.805,70.574,0,0.0,False,,,
+link-down,20,run-01,dns,a8866,ist,ist,False,stable,ist,0,0.0,47.5,142,0,0.0,,,70.778,70.582,0,0.0,False,,,
+link-down,20,run-01,dns,a8881,fra,fra,False,stable,fra,0,0.0,47.5,142,0,0.0,,,1.637,1.607,0,0.0,False,,,
+link-down,20,run-01,dns,a9121,ist,ist,False,stable,ist,0,0.0,47.5,142,0,0.0,,,3.617,3.567,0,0.0,False,,,
+link-down,20,run-01,dns,a9930,sin,fra,True,single_failover,sin fra,1,1.263,33.75,142,4,1.0,1.062,-0.188,1.358,169.788,1,0.0145,False,,-168.367,168.367
+link-down,20,run-01,anycast,a12735,ist,ist,False,stable,ist,0,0.0,47.5,142,0,0.0,,,3.587,3.548,0,0.0,False,,,
+link-down,20,run-01,anycast,a15924,ist,ist,False,stable,ist,0,0.0,47.5,142,0,0.0,,,1.853,1.829,0,0.0,False,,,
+link-down,20,run-01,anycast,a17547,sin,fra,True,single_failover,sin fra,1,1.263,34.5,142,1,0.25,0.312,-0.188,2.493,169.777,1,0.0142,False,,-167.24,167.24
+link-down,20,run-01,anycast,a18106,sin,ist,True,single_failover,sin ist,1,1.263,34.5,142,1,0.25,0.312,-0.188,1.312,230.937,1,0.0142,False,,-229.589,229.589
+link-down,20,run-01,anycast,a18403,sin,fra,True,single_failover,sin fra,1,1.263,34.5,142,1,0.25,0.312,-0.188,2.514,169.78,1,0.0142,False,,-167.291,167.291
+link-down,20,run-01,anycast,a31334,fra,fra,False,stable,fra,0,0.0,47.5,142,0,0.0,,,2.825,2.751,0,0.0,False,,,
+link-down,20,run-01,anycast,a3209,fra,fra,False,stable,fra,0,0.0,47.5,142,0,0.0,,,2.028,2.005,0,0.0,False,,,
+link-down,20,run-01,anycast,a3320,fra,fra,False,stable,fra,0,0.0,47.5,142,0,0.0,,,0.883,0.853,0,0.0,False,,,
+link-down,20,run-01,anycast,a34984,ist,ist,False,stable,ist,0,0.0,47.5,142,0,0.0,,,3.565,3.542,0,0.0,False,,,
+link-down,20,run-01,anycast,a4657,sin,fra,True,single_failover,sin fra,1,1.263,34.5,142,1,0.25,0.312,-0.188,1.343,169.764,1,0.0142,False,,-168.407,168.407
+link-down,20,run-01,anycast,a4788,sin,ist,True,single_failover,sin ist,1,1.263,34.5,142,1,0.25,0.312,-0.188,1.308,205.138,1,0.0142,False,,-203.798,203.798
+link-down,20,run-01,anycast,a6805,sin,fra,True,single_failover,sin fra,1,1.263,34.75,142,1,0.25,0.062,-0.438,170.264,1.635,1,0.0071,False,,168.606,168.606
+link-down,20,run-01,anycast,a8422,fra,fra,False,stable,fra,0,0.0,47.5,142,0,0.0,,,0.893,0.871,0,0.0,False,,,
+link-down,20,run-01,anycast,a8717,sin,fra,True,single_failover,sin fra,1,1.263,34.75,142,1,0.25,0.062,-0.438,230.403,35.227,1,0.0071,False,,195.188,195.188
+link-down,20,run-01,anycast,a8866,sin,fra,True,single_failover,sin fra,1,1.263,34.75,142,1,0.25,0.062,-0.438,230.441,35.216,1,0.0071,False,,195.345,195.345
+link-down,20,run-01,anycast,a8881,sin,fra,True,single_failover,sin fra,1,1.263,34.75,142,1,0.25,0.062,-0.438,170.312,1.629,1,0.0071,False,,168.61,168.61
+link-down,20,run-01,anycast,a9121,ist,ist,False,stable,ist,0,0.0,47.5,142,0,0.0,,,3.567,3.545,0,0.0,False,,,
+link-down,20,run-01,anycast,a9930,sin,ist,True,single_failover,sin ist,1,1.263,34.5,142,1,0.25,0.312,-0.188,1.317,218.023,1,0.0142,False,,-216.746,216.746
+link-down,20,run-02,dns,a12735,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,3.632,3.616,0,0.0,False,,,
+link-down,20,run-02,dns,a15924,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,1.872,1.849,0,0.0,False,,,
+link-down,20,run-02,dns,a17547,sin,fra,True,single_failover,sin fra,1,0.938,30.0,142,20,5.0,4.879,-0.371,2.537,169.762,1,0.0082,False,,-167.194,167.194
+link-down,20,run-02,dns,a18106,sin,fra,True,single_failover,sin fra,1,0.938,30.0,142,20,5.0,4.879,-0.371,1.282,264.378,1,0.0082,False,,-263.104,263.104
+link-down,20,run-02,dns,a18403,sin,fra,True,single_failover,sin fra,1,0.938,30.0,142,20,5.0,4.879,-0.371,2.524,169.763,1,0.0082,False,,-167.28,167.28
+link-down,20,run-02,dns,a31334,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,2.741,2.751,0,0.0,False,,,
+link-down,20,run-02,dns,a3209,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,1.978,1.982,0,0.0,False,,,
+link-down,20,run-02,dns,a3320,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,0.851,0.857,0,0.0,False,,,
+link-down,20,run-02,dns,a34984,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,3.652,3.602,0,0.0,False,,,
+link-down,20,run-02,dns,a4657,sin,fra,True,single_failover,sin fra,1,0.938,30.0,142,20,5.0,4.879,-0.371,1.319,169.767,1,0.0082,False,,-168.459,168.459
+link-down,20,run-02,dns,a4788,sin,fra,True,single_failover,sin fra,1,0.938,30.0,142,20,5.0,4.879,-0.371,1.319,169.779,1,0.0082,False,,-168.354,168.354
+link-down,20,run-02,dns,a6805,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,1.614,1.622,0,0.0,False,,,
+link-down,20,run-02,dns,a8422,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,0.846,0.851,0,0.0,False,,,
+link-down,20,run-02,dns,a8717,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,70.562,70.513,0,0.0,False,,,
+link-down,20,run-02,dns,a8866,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,70.576,70.505,0,0.0,False,,,
+link-down,20,run-02,dns,a8881,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,1.614,1.615,0,0.0,False,,,
+link-down,20,run-02,dns,a9121,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,3.618,3.585,0,0.0,False,,,
+link-down,20,run-02,dns,a9930,sin,fra,True,single_failover,sin fra,1,0.938,30.0,142,20,5.0,4.879,-0.371,1.313,169.772,1,0.0082,False,,-168.458,168.458
+link-down,20,run-02,anycast,a12735,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,3.528,3.558,0,0.0,False,,,
+link-down,20,run-02,anycast,a15924,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,1.813,1.849,0,0.0,False,,,
+link-down,20,run-02,anycast,a17547,sin,fra,True,single_failover,sin fra,1,0.938,34.75,142,0,0.0,0.129,-0.121,2.457,169.772,1,0.0141,False,,-167.334,167.334
+link-down,20,run-02,anycast,a18106,sin,ist,True,single_failover,sin ist,1,0.938,34.75,142,0,0.0,0.129,-0.121,1.279,231.012,1,0.0141,False,,-229.717,229.717
+link-down,20,run-02,anycast,a18403,sin,fra,True,single_failover,sin fra,1,0.938,34.75,142,0,0.0,0.129,-0.121,2.455,169.778,1,0.0141,False,,-167.353,167.353
+link-down,20,run-02,anycast,a31334,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,2.754,2.766,0,0.0,False,,,
+link-down,20,run-02,anycast,a3209,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,1.995,2.016,0,0.0,False,,,
+link-down,20,run-02,anycast,a3320,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,0.854,0.868,0,0.0,False,,,
+link-down,20,run-02,anycast,a34984,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,3.536,3.556,0,0.0,False,,,
+link-down,20,run-02,anycast,a4657,sin,fra,True,single_failover,sin fra,1,0.938,34.75,142,0,0.0,0.129,-0.121,1.274,169.755,1,0.0141,False,,-168.531,168.531
+link-down,20,run-02,anycast,a4788,sin,ist,True,single_failover,sin ist,1,0.938,34.75,142,0,0.0,0.129,-0.121,1.275,205.017,1,0.0141,False,,-203.739,203.739
+link-down,20,run-02,anycast,a6805,sin,fra,True,single_failover,sin fra,1,0.938,34.75,142,1,0.25,0.129,-0.371,170.237,1.647,1,0.0071,False,,168.479,168.479
+link-down,20,run-02,anycast,a8422,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,0.857,0.879,0,0.0,False,,,
+link-down,20,run-02,anycast,a8717,sin,fra,True,single_failover,sin fra,1,0.938,34.75,142,1,0.25,0.129,-0.371,230.394,35.239,1,0.0071,False,,195.142,195.142
+link-down,20,run-02,anycast,a8866,sin,fra,True,single_failover,sin fra,1,0.938,34.75,142,1,0.25,0.129,-0.371,230.395,35.237,1,0.0071,False,,195.187,195.187
+link-down,20,run-02,anycast,a8881,sin,fra,True,single_failover,sin fra,1,0.938,34.75,142,1,0.25,0.129,-0.371,170.239,1.641,1,0.0071,False,,168.534,168.534
+link-down,20,run-02,anycast,a9121,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,3.541,3.562,0,0.0,False,,,
+link-down,20,run-02,anycast,a9930,sin,ist,True,single_failover,sin ist,1,0.938,34.75,142,0,0.0,0.129,-0.121,1.273,218.02,1,0.0141,False,,-216.774,216.774
+link-down,20,run-03,dns,a12735,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.575,3.564,0,0.0,False,,,
+link-down,20,run-03,dns,a15924,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,1.841,1.839,0,0.0,False,,,
+link-down,20,run-03,dns,a17547,sin,fra,True,single_failover,sin fra,1,1.206,16.25,142,75,18.75,18.74,-0.26,2.512,169.747,1,0.0149,False,,-167.239,167.239
+link-down,20,run-03,dns,a18106,sin,fra,True,single_failover,sin fra,1,1.206,16.25,142,75,18.75,18.74,-0.26,1.367,264.317,1,0.0149,False,,-262.903,262.903
+link-down,20,run-03,dns,a18403,sin,fra,True,single_failover,sin fra,1,1.206,16.25,142,75,18.75,18.74,-0.26,2.5,169.747,1,0.0149,False,,-167.271,167.271
+link-down,20,run-03,dns,a31334,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,2.729,2.747,0,0.0,False,,,
+link-down,20,run-03,dns,a3209,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,1.96,1.982,0,0.0,False,,,
+link-down,20,run-03,dns,a3320,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,0.841,0.855,0,0.0,False,,,
+link-down,20,run-03,dns,a34984,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.588,3.558,0,0.0,False,,,
+link-down,20,run-03,dns,a4657,sin,fra,True,single_failover,sin fra,1,1.206,16.25,142,75,18.75,18.74,-0.26,1.302,169.75,1,0.0149,False,,-168.44,168.44
+link-down,20,run-03,dns,a4788,sin,fra,True,single_failover,sin fra,1,1.206,16.25,142,75,18.75,18.74,-0.26,1.288,169.742,1,0.0149,False,,-168.404,168.404
+link-down,20,run-03,dns,a6805,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,1.612,1.625,0,0.0,False,,,
+link-down,20,run-03,dns,a8422,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,0.839,0.853,0,0.0,False,,,
+link-down,20,run-03,dns,a8717,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,70.492,70.457,0,0.0,False,,,
+link-down,20,run-03,dns,a8866,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,70.513,70.463,0,0.0,False,,,
+link-down,20,run-03,dns,a8881,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,1.612,1.619,0,0.0,False,,,
+link-down,20,run-03,dns,a9121,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.598,3.568,0,0.0,False,,,
+link-down,20,run-03,dns,a9930,sin,fra,True,single_failover,sin fra,1,1.206,16.25,142,75,18.75,18.74,-0.26,1.316,169.749,1,0.0149,False,,-168.446,168.446
+link-down,20,run-03,anycast,a12735,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.53,3.558,0,0.0,False,,,
+link-down,20,run-03,anycast,a15924,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,1.808,1.844,0,0.0,False,,,
+link-down,20,run-03,anycast,a17547,sin,fra,True,single_failover,sin fra,1,1.206,34.75,142,0,0.0,0.24,-0.01,2.458,169.775,1,0.0141,False,,-167.374,167.374
+link-down,20,run-03,anycast,a18106,sin,ist,True,single_failover,sin ist,1,1.206,34.75,142,0,0.0,0.24,-0.01,1.268,230.94,1,0.0141,False,,-229.7,229.7
+link-down,20,run-03,anycast,a18403,sin,fra,True,single_failover,sin fra,1,1.206,34.75,142,0,0.0,0.24,-0.01,2.461,169.767,1,0.0141,False,,-167.356,167.356
+link-down,20,run-03,anycast,a31334,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,2.728,2.766,0,0.0,False,,,
+link-down,20,run-03,anycast,a3209,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,1.988,2.013,0,0.0,False,,,
+link-down,20,run-03,anycast,a3320,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,0.847,0.867,0,0.0,False,,,
+link-down,20,run-03,anycast,a34984,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.548,3.567,0,0.0,False,,,
+link-down,20,run-03,anycast,a4657,sin,fra,True,single_failover,sin fra,1,1.206,34.75,142,0,0.0,0.24,-0.01,1.275,169.774,1,0.0141,False,,-168.55,168.55
+link-down,20,run-03,anycast,a4788,sin,ist,True,single_failover,sin ist,1,1.206,34.75,142,0,0.0,0.24,-0.01,1.262,205.066,1,0.0141,False,,-203.774,203.774
+link-down,20,run-03,anycast,a6805,sin,fra,True,single_failover,sin fra,1,1.206,34.75,142,1,0.25,0.24,-0.26,170.228,1.643,1,0.0071,False,,168.918,168.918
+link-down,20,run-03,anycast,a8422,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,0.839,0.874,0,0.0,False,,,
+link-down,20,run-03,anycast,a8717,sin,fra,True,single_failover,sin fra,1,1.206,35.0,142,1,0.25,-0.01,,230.373,35.229,0,0.0,False,,,
+link-down,20,run-03,anycast,a8866,sin,fra,True,single_failover,sin fra,1,1.206,35.0,142,1,0.25,-0.01,,230.365,35.221,0,0.0,False,,,
+link-down,20,run-03,anycast,a8881,sin,fra,True,single_failover,sin fra,1,1.206,34.75,142,1,0.25,0.24,-0.26,170.208,1.63,1,0.0071,False,,168.68,168.68
+link-down,20,run-03,anycast,a9121,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.54,3.567,0,0.0,False,,,
+link-down,20,run-03,anycast,a9930,sin,ist,True,single_failover,sin ist,1,1.206,34.75,142,0,0.0,0.24,-0.01,1.272,217.997,1,0.0141,False,,-216.777,216.777
+link-down,20,run-04,dns,a12735,ist,ist,False,stable,ist,0,0.0,49.5,141,0,0.0,,,3.521,3.547,0,0.0,False,,,
+link-down,20,run-04,dns,a15924,ist,ist,False,stable,ist,0,0.0,49.5,141,0,0.0,,,1.821,1.845,0,0.0,False,,,
+link-down,20,run-04,dns,a17547,sin,fra,True,single_failover,sin fra,1,1.212,14.5,141,82,20.5,20.529,-0.221,2.463,169.707,1,0.0169,False,,-167.3,167.3
+link-down,20,run-04,dns,a18106,sin,fra,True,single_failover,sin fra,1,1.212,14.5,141,82,20.5,20.529,-0.221,1.258,264.248,1,0.0169,False,,-262.964,262.964
+link-down,20,run-04,dns,a18403,sin,fra,True,single_failover,sin fra,1,1.212,14.5,141,82,20.5,20.529,-0.221,2.46,169.703,1,0.0169,False,,-167.267,167.267
+link-down,20,run-04,dns,a31334,fra,fra,False,stable,fra,0,0.0,49.5,141,0,0.0,,,2.711,2.742,0,0.0,False,,,
+link-down,20,run-04,dns,a3209,fra,fra,False,stable,fra,0,0.0,49.5,141,0,0.0,,,1.946,1.986,0,0.0,False,,,
+link-down,20,run-04,dns,a3320,fra,fra,False,stable,fra,0,0.0,49.5,141,0,0.0,,,0.821,0.857,0,0.0,False,,,
+link-down,20,run-04,dns,a34984,ist,ist,False,stable,ist,0,0.0,49.5,141,0,0.0,,,3.532,3.562,0,0.0,False,,,
+link-down,20,run-04,dns,a4657,sin,fra,True,single_failover,sin fra,1,1.212,14.5,141,82,20.5,20.529,-0.221,1.273,169.712,1,0.0169,False,,-168.454,168.454
+link-down,20,run-04,dns,a4788,sin,fra,True,single_failover,sin fra,1,1.212,14.5,141,82,20.5,20.529,-0.221,1.274,169.715,1,0.0169,False,,-168.446,168.446
+link-down,20,run-04,dns,a6805,fra,fra,False,stable,fra,0,0.0,49.5,141,0,0.0,,,1.588,1.613,0,0.0,False,,,
+link-down,20,run-04,dns,a8422,fra,fra,False,stable,fra,0,0.0,49.5,141,0,0.0,,,0.829,0.854,0,0.0,False,,,
+link-down,20,run-04,dns,a8717,ist,ist,False,stable,ist,0,0.0,49.5,141,0,0.0,,,70.479,70.496,0,0.0,False,,,
+link-down,20,run-04,dns,a8866,ist,ist,False,stable,ist,0,0.0,49.5,141,0,0.0,,,70.478,70.49,0,0.0,False,,,
+link-down,20,run-04,dns,a8881,fra,fra,False,stable,fra,0,0.0,49.5,141,0,0.0,,,1.583,1.614,0,0.0,False,,,
+link-down,20,run-04,dns,a9121,ist,ist,False,stable,ist,0,0.0,49.5,141,0,0.0,,,3.523,3.581,0,0.0,False,,,
+link-down,20,run-04,dns,a9930,sin,fra,True,single_failover,sin fra,1,1.212,14.5,141,82,20.5,20.529,-0.221,1.288,169.716,1,0.0169,False,,-168.479,168.479
+link-down,20,run-04,anycast,a12735,ist,ist,False,stable,ist,0,0.0,49.5,141,0,0.0,,,3.492,3.567,0,0.0,False,,,
+link-down,20,run-04,anycast,a15924,ist,ist,False,stable,ist,0,0.0,49.5,141,0,0.0,,,1.806,1.871,0,0.0,False,,,
+link-down,20,run-04,anycast,a17547,sin,fra,True,single_failover,sin fra,1,1.212,34.5,141,1,0.25,0.279,-0.221,2.438,169.723,1,0.0071,False,,-167.31,167.31
+link-down,20,run-04,anycast,a18106,sin,ist,True,single_failover,sin ist,1,1.212,34.5,141,1,0.25,0.279,-0.221,1.267,230.919,1,0.0071,False,,-229.68,229.68
+link-down,20,run-04,anycast,a18403,sin,fra,True,single_failover,sin fra,1,1.212,34.5,141,1,0.25,0.279,-0.221,2.448,169.728,1,0.0071,False,,-167.318,167.318
+link-down,20,run-04,anycast,a31334,fra,fra,False,stable,fra,0,0.0,49.5,141,0,0.0,,,2.713,2.82,0,0.0,False,,,
+link-down,20,run-04,anycast,a3209,fra,fra,False,stable,fra,0,0.0,49.5,141,0,0.0,,,1.977,2.053,0,0.0,False,,,
+link-down,20,run-04,anycast,a3320,fra,fra,False,stable,fra,0,0.0,49.5,141,0,0.0,,,0.831,0.93,0,0.0,False,,,
+link-down,20,run-04,anycast,a34984,ist,ist,False,stable,ist,0,0.0,49.5,141,0,0.0,,,3.518,3.569,0,0.0,False,,,
+link-down,20,run-04,anycast,a4657,sin,fra,True,single_failover,sin fra,1,1.212,34.5,141,1,0.25,0.279,-0.221,1.245,169.727,1,0.0071,False,,-168.514,168.514
+link-down,20,run-04,anycast,a4788,sin,ist,True,single_failover,sin ist,1,1.212,34.5,141,1,0.25,0.279,-0.221,1.247,205.06,1,0.0071,False,,-203.78,203.78
+link-down,20,run-04,anycast,a6805,sin,fra,True,single_failover,sin fra,1,1.212,34.75,141,1,0.25,0.029,,170.133,1.695,0,0.0,False,,,
+link-down,20,run-04,anycast,a8422,fra,fra,False,stable,fra,0,0.0,49.5,141,0,0.0,,,0.841,0.914,0,0.0,False,,,
+link-down,20,run-04,anycast,a8717,sin,fra,True,single_failover,sin fra,1,1.212,34.75,141,1,0.25,0.029,,230.319,35.251,0,0.0,False,,,
+link-down,20,run-04,anycast,a8866,sin,fra,True,single_failover,sin fra,1,1.212,34.75,141,1,0.25,0.029,,230.301,35.242,0,0.0,False,,,
+link-down,20,run-04,anycast,a8881,sin,fra,True,single_failover,sin fra,1,1.212,34.75,141,1,0.25,0.029,,170.121,1.692,0,0.0,False,,,
+link-down,20,run-04,anycast,a9121,ist,ist,False,stable,ist,0,0.0,49.5,141,0,0.0,,,3.508,3.572,0,0.0,False,,,
+link-down,20,run-04,anycast,a9930,sin,ist,True,single_failover,sin ist,1,1.212,34.5,141,1,0.25,0.279,-0.221,1.246,217.962,1,0.0071,False,,-216.682,216.682
+link-down,20,run-05,dns,a12735,ist,ist,False,stable,ist,0,0.0,57.25,142,0,0.0,,,3.594,3.555,0,0.0,False,,,
+link-down,20,run-05,dns,a15924,ist,ist,False,stable,ist,0,0.0,57.25,142,0,0.0,,,1.881,1.84,0,0.0,False,,,
+link-down,20,run-05,dns,a17547,sin,fra,True,single_failover,sin fra,1,1.048,22.25,142,54,13.5,13.542,-0.208,2.508,169.707,1,0.0227,False,,-167.201,167.201
+link-down,20,run-05,dns,a18106,sin,fra,True,single_failover,sin fra,1,1.048,22.25,142,54,13.5,13.542,-0.208,1.297,264.26,1,0.0227,False,,-263.026,263.026
+link-down,20,run-05,dns,a18403,sin,fra,True,single_failover,sin fra,1,1.048,22.25,142,54,13.5,13.542,-0.208,2.506,169.695,1,0.0227,False,,-167.214,167.214
+link-down,20,run-05,dns,a31334,fra,fra,False,stable,fra,0,0.0,57.25,142,0,0.0,,,2.743,2.708,0,0.0,False,,,
+link-down,20,run-05,dns,a3209,fra,fra,False,stable,fra,0,0.0,57.25,142,0,0.0,,,1.996,1.949,0,0.0,False,,,
+link-down,20,run-05,dns,a3320,fra,fra,False,stable,fra,0,0.0,57.25,142,0,0.0,,,0.867,0.823,0,0.0,False,,,
+link-down,20,run-05,dns,a34984,ist,ist,False,stable,ist,0,0.0,57.25,142,0,0.0,,,3.614,3.559,0,0.0,False,,,
+link-down,20,run-05,dns,a4657,sin,fra,True,single_failover,sin fra,1,1.048,22.25,142,54,13.5,13.542,-0.208,1.319,169.709,1,0.0227,False,,-168.501,168.501
+link-down,20,run-05,dns,a4788,sin,fra,True,single_failover,sin fra,1,1.048,22.25,142,54,13.5,13.542,-0.208,1.32,169.719,1,0.0227,False,,-168.483,168.483
+link-down,20,run-05,dns,a6805,fra,fra,False,stable,fra,0,0.0,57.25,142,0,0.0,,,1.614,1.578,0,0.0,False,,,
+link-down,20,run-05,dns,a8422,fra,fra,False,stable,fra,0,0.0,57.25,142,0,0.0,,,0.869,0.83,0,0.0,False,,,
+link-down,20,run-05,dns,a8717,ist,ist,False,stable,ist,0,0.0,57.25,142,0,0.0,,,70.584,70.497,0,0.0,False,,,
+link-down,20,run-05,dns,a8866,ist,ist,False,stable,ist,0,0.0,57.25,142,0,0.0,,,70.573,70.507,0,0.0,False,,,
+link-down,20,run-05,dns,a8881,fra,fra,False,stable,fra,0,0.0,57.25,142,0,0.0,,,1.637,1.582,0,0.0,False,,,
+link-down,20,run-05,dns,a9121,ist,ist,False,stable,ist,0,0.0,57.25,142,0,0.0,,,3.62,3.584,0,0.0,False,,,
+link-down,20,run-05,dns,a9930,sin,fra,True,single_failover,sin fra,1,1.048,22.25,142,54,13.5,13.542,-0.208,1.325,169.725,1,0.0227,False,,-168.481,168.481
+link-down,20,run-05,anycast,a12735,ist,ist,False,stable,ist,0,0.0,57.25,142,0,0.0,,,3.572,3.52,0,0.0,False,,,
+link-down,20,run-05,anycast,a15924,ist,ist,False,stable,ist,0,0.0,57.25,142,0,0.0,,,1.872,1.802,0,0.0,False,,,
+link-down,20,run-05,anycast,a17547,sin,fra,True,single_failover,sin fra,1,1.048,34.5,142,1,0.25,0.292,-0.208,2.508,169.708,1,0.0142,False,,-167.289,167.289
+link-down,20,run-05,anycast,a18106,sin,ist,True,single_failover,sin ist,1,1.048,34.5,142,1,0.25,0.292,-0.208,1.328,230.872,1,0.0142,False,,-229.666,229.666
+link-down,20,run-05,anycast,a18403,sin,fra,True,single_failover,sin fra,1,1.048,34.5,142,1,0.25,0.292,-0.208,2.523,169.683,1,0.0142,False,,-167.225,167.225
+link-down,20,run-05,anycast,a31334,fra,fra,False,stable,fra,0,0.0,57.25,142,0,0.0,,,2.822,2.724,0,0.0,False,,,
+link-down,20,run-05,anycast,a3209,fra,fra,False,stable,fra,0,0.0,57.25,142,0,0.0,,,2.061,1.968,0,0.0,False,,,
+link-down,20,run-05,anycast,a3320,fra,fra,False,stable,fra,0,0.0,57.25,142,0,0.0,,,0.913,0.836,0,0.0,False,,,
+link-down,20,run-05,anycast,a34984,ist,ist,False,stable,ist,0,0.0,57.25,142,0,0.0,,,3.586,3.517,0,0.0,False,,,
+link-down,20,run-05,anycast,a4657,sin,fra,True,single_failover,sin fra,1,1.048,34.5,142,1,0.25,0.292,-0.208,1.332,169.685,1,0.0142,False,,-168.466,168.466
+link-down,20,run-05,anycast,a4788,sin,ist,True,single_failover,sin ist,1,1.048,34.5,142,1,0.25,0.292,-0.208,1.335,205.021,1,0.0142,False,,-203.811,203.811
+link-down,20,run-05,anycast,a6805,sin,fra,True,single_failover,sin fra,1,1.048,34.75,142,1,0.25,0.042,-0.458,170.188,1.617,1,0.0071,False,,168.481,168.481
+link-down,20,run-05,anycast,a8422,fra,fra,False,stable,fra,0,0.0,57.25,142,0,0.0,,,0.923,0.84,0,0.0,False,,,
+link-down,20,run-05,anycast,a8717,sin,fra,True,single_failover,sin fra,1,1.048,34.75,142,1,0.25,0.042,-0.458,230.363,35.2,1,0.0071,False,,195.024,195.024
+link-down,20,run-05,anycast,a8866,sin,fra,True,single_failover,sin fra,1,1.048,34.75,142,1,0.25,0.042,-0.458,230.356,35.21,1,0.0071,False,,195.126,195.126
+link-down,20,run-05,anycast,a8881,sin,fra,True,single_failover,sin fra,1,1.048,34.75,142,1,0.25,0.042,-0.458,170.18,1.604,1,0.0071,False,,168.493,168.493
+link-down,20,run-05,anycast,a9121,ist,ist,False,stable,ist,0,0.0,57.25,142,0,0.0,,,3.582,3.513,0,0.0,False,,,
+link-down,20,run-05,anycast,a9930,sin,ist,True,single_failover,sin ist,1,1.048,34.5,142,1,0.25,0.292,-0.208,1.321,217.949,1,0.0142,False,,-216.709,216.709
+link-silent,20,run-01,dns,a12735,ist,ist,False,stable,ist,0,0.0,47.75,143,0,0.0,,,3.596,3.567,0,0.0,False,,,
+link-silent,20,run-01,dns,a15924,ist,ist,False,stable,ist,0,0.0,47.75,143,0,0.0,,,2.05,1.924,0,0.0,False,,,
+link-silent,20,run-01,dns,a17547,sin,fra,True,single_failover,sin fra,1,1.257,13.75,143,85,21.25,21.312,-0.188,2.566,169.733,1,0.0345,False,,-167.233,167.233
+link-silent,20,run-01,dns,a18106,sin,fra,True,single_failover,sin fra,1,1.257,13.75,143,85,21.25,21.312,-0.188,1.337,264.304,1,0.0345,False,,-262.87,262.87
+link-silent,20,run-01,dns,a18403,sin,fra,True,single_failover,sin fra,1,1.257,13.75,143,85,21.25,21.312,-0.188,2.601,169.726,1,0.0345,False,,-167.082,167.082
+link-silent,20,run-01,dns,a31334,fra,fra,False,stable,fra,0,0.0,47.75,143,0,0.0,,,2.734,2.745,0,0.0,False,,,
+link-silent,20,run-01,dns,a3209,fra,fra,False,stable,fra,0,0.0,47.75,143,0,0.0,,,1.99,1.975,0,0.0,False,,,
+link-silent,20,run-01,dns,a3320,fra,fra,False,stable,fra,0,0.0,47.75,143,0,0.0,,,0.856,0.852,0,0.0,False,,,
+link-silent,20,run-01,dns,a34984,ist,ist,False,stable,ist,0,0.0,47.75,143,0,0.0,,,3.626,3.599,0,0.0,False,,,
+link-silent,20,run-01,dns,a4657,sin,fra,True,single_failover,sin fra,1,1.257,13.75,143,85,21.25,21.312,-0.188,1.413,169.745,1,0.0345,False,,-168.328,168.328
+link-silent,20,run-01,dns,a4788,sin,fra,True,single_failover,sin fra,1,1.257,13.75,143,85,21.25,21.312,-0.188,1.38,169.731,1,0.0345,False,,-168.314,168.314
+link-silent,20,run-01,dns,a6805,fra,fra,False,stable,fra,0,0.0,47.75,143,0,0.0,,,1.618,1.622,0,0.0,False,,,
+link-silent,20,run-01,dns,a8422,fra,fra,False,stable,fra,0,0.0,47.75,143,0,0.0,,,0.862,0.851,0,0.0,False,,,
+link-silent,20,run-01,dns,a8717,ist,ist,False,stable,ist,0,0.0,47.75,143,0,0.0,,,70.688,70.585,0,0.0,False,,,
+link-silent,20,run-01,dns,a8866,ist,ist,False,stable,ist,0,0.0,47.75,143,0,0.0,,,70.728,70.593,0,0.0,False,,,
+link-silent,20,run-01,dns,a8881,fra,fra,False,stable,fra,0,0.0,47.75,143,0,0.0,,,1.635,1.616,0,0.0,False,,,
+link-silent,20,run-01,dns,a9121,ist,ist,False,stable,ist,0,0.0,47.75,143,0,0.0,,,3.648,3.611,0,0.0,False,,,
+link-silent,20,run-01,dns,a9930,sin,fra,True,single_failover,sin fra,1,1.257,13.75,143,85,21.25,21.312,-0.188,1.364,169.736,1,0.0345,False,,-168.366,168.366
+link-silent,20,run-01,anycast,a12735,ist,ist,False,stable,ist,0,0.0,47.75,143,0,0.0,,,3.557,3.558,0,0.0,False,,,
+link-silent,20,run-01,anycast,a15924,ist,ist,False,stable,ist,0,0.0,47.75,143,0,0.0,,,1.859,1.85,0,0.0,False,,,
+link-silent,20,run-01,anycast,a17547,sin,fra,True,single_failover,sin fra,1,1.257,28.25,143,27,6.75,6.812,-0.188,2.495,169.779,1,0.0172,False,,-167.164,167.164
+link-silent,20,run-01,anycast,a18106,sin,ist,True,single_failover,sin ist,1,1.257,28.25,143,27,6.75,6.812,-0.188,1.29,231.113,1,0.0172,False,,-229.669,229.669
+link-silent,20,run-01,anycast,a18403,sin,fra,True,single_failover,sin fra,1,1.257,28.25,143,26,6.5,6.812,0.062,2.501,169.785,1,0.0256,False,,-167.098,167.098
+link-silent,20,run-01,anycast,a31334,fra,fra,False,stable,fra,0,0.0,47.75,143,0,0.0,,,2.788,2.79,0,0.0,False,,,
+link-silent,20,run-01,anycast,a3209,fra,fra,False,stable,fra,0,0.0,47.75,143,0,0.0,,,2.04,2.038,0,0.0,False,,,
+link-silent,20,run-01,anycast,a3320,fra,fra,False,stable,fra,0,0.0,47.75,143,0,0.0,,,0.881,0.876,0,0.0,False,,,
+link-silent,20,run-01,anycast,a34984,ist,ist,False,stable,ist,0,0.0,47.75,143,0,0.0,,,3.578,3.571,0,0.0,False,,,
+link-silent,20,run-01,anycast,a4657,sin,fra,True,single_failover,sin fra,1,1.257,28.25,143,27,6.75,6.812,-0.188,1.312,169.798,1,0.0172,False,,-168.447,168.447
+link-silent,20,run-01,anycast,a4788,sin,ist,True,single_failover,sin ist,1,1.257,28.25,143,27,6.75,6.812,-0.188,1.296,205.154,1,0.0172,False,,-203.652,203.652
+link-silent,20,run-01,anycast,a6805,sin,fra,True,single_failover,sin fra,1,1.257,28.5,143,26,6.5,6.562,-0.188,170.308,1.647,1,0.0171,False,,168.551,168.551
+link-silent,20,run-01,anycast,a8422,fra,fra,False,stable,fra,0,0.0,47.75,143,0,0.0,,,0.888,0.893,0,0.0,False,,,
+link-silent,20,run-01,anycast,a8717,sin,fra,True,single_failover,sin fra,1,1.257,28.5,143,27,6.75,6.562,-0.438,230.626,35.289,1,0.0086,False,,195.339,195.339
+link-silent,20,run-01,anycast,a8866,sin,fra,True,single_failover,sin fra,1,1.257,28.5,143,27,6.75,6.562,-0.438,230.585,35.261,1,0.0086,False,,195.418,195.418
+link-silent,20,run-01,anycast,a8881,sin,fra,True,single_failover,sin fra,1,1.257,28.5,143,26,6.5,6.562,-0.188,170.31,1.639,1,0.0171,False,,168.565,168.565
+link-silent,20,run-01,anycast,a9121,ist,ist,False,stable,ist,0,0.0,47.75,143,0,0.0,,,3.581,3.569,0,0.0,False,,,
+link-silent,20,run-01,anycast,a9930,sin,ist,True,single_failover,sin ist,1,1.257,28.25,143,27,6.75,6.812,-0.188,1.318,218.065,1,0.0172,False,,-216.624,216.624
+link-silent,20,run-02,dns,a12735,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,3.608,3.617,0,0.0,False,,,
+link-silent,20,run-02,dns,a15924,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,1.844,1.853,0,0.0,False,,,
+link-silent,20,run-02,dns,a17547,sin,fra,True,single_failover,sin fra,1,0.938,29.75,142,21,5.25,5.129,-0.371,2.502,169.751,1,0.0083,False,,-167.303,167.303
+link-silent,20,run-02,dns,a18106,sin,fra,True,single_failover,sin fra,1,0.938,29.75,142,20,5.0,5.129,-0.121,1.297,170.961,1,0.0164,False,,-169.624,169.624
+link-silent,20,run-02,dns,a18403,sin,fra,True,single_failover,sin fra,1,0.938,29.75,142,20,5.0,5.129,-0.121,2.496,169.733,1,0.0164,False,,-167.253,167.253
+link-silent,20,run-02,dns,a31334,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,2.753,2.748,0,0.0,False,,,
+link-silent,20,run-02,dns,a3209,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,1.982,1.978,0,0.0,False,,,
+link-silent,20,run-02,dns,a3320,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,0.856,0.847,0,0.0,False,,,
+link-silent,20,run-02,dns,a34984,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,3.594,3.614,0,0.0,False,,,
+link-silent,20,run-02,dns,a4657,sin,fra,True,single_failover,sin fra,1,0.938,29.75,142,21,5.25,5.129,-0.371,1.31,169.735,1,0.0083,False,,-168.48,168.48
+link-silent,20,run-02,dns,a4788,sin,fra,True,single_failover,sin fra,1,0.938,29.75,142,21,5.25,5.129,-0.371,1.297,169.739,1,0.0083,False,,-168.477,168.477
+link-silent,20,run-02,dns,a6805,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,1.631,1.607,0,0.0,False,,,
+link-silent,20,run-02,dns,a8422,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,0.864,0.85,0,0.0,False,,,
+link-silent,20,run-02,dns,a8717,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,70.631,70.525,0,0.0,False,,,
+link-silent,20,run-02,dns,a8866,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,70.616,70.517,0,0.0,False,,,
+link-silent,20,run-02,dns,a8881,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,1.622,1.614,0,0.0,False,,,
+link-silent,20,run-02,dns,a9121,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,3.594,3.634,0,0.0,False,,,
+link-silent,20,run-02,dns,a9930,sin,fra,True,single_failover,sin fra,1,0.938,29.75,142,21,5.25,5.129,-0.371,1.31,169.74,1,0.0083,False,,-168.445,168.445
+link-silent,20,run-02,anycast,a12735,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,3.533,3.536,0,0.0,False,,,
+link-silent,20,run-02,anycast,a15924,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,1.81,1.827,0,0.0,False,,,
+link-silent,20,run-02,anycast,a17547,sin,fra,True,single_failover,sin fra,1,0.938,29.0,142,28,7.0,7.129,-0.121,2.469,169.748,1,0.0175,False,,-167.327,167.327
+link-silent,20,run-02,anycast,a18106,sin,ist,True,single_failover,sin ist,1,0.938,29.0,142,29,7.25,7.379,-0.121,1.273,230.957,1,0.0177,False,,-229.645,229.645
+link-silent,20,run-02,anycast,a18403,sin,fra,True,single_failover,sin fra,1,0.938,29.0,142,28,7.0,7.129,-0.121,2.468,169.726,1,0.0175,False,,-167.288,167.288
+link-silent,20,run-02,anycast,a31334,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,2.741,2.767,0,0.0,False,,,
+link-silent,20,run-02,anycast,a3209,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,1.999,1.998,0,0.0,False,,,
+link-silent,20,run-02,anycast,a3320,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,0.855,0.854,0,0.0,False,,,
+link-silent,20,run-02,anycast,a34984,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,3.537,3.543,0,0.0,False,,,
+link-silent,20,run-02,anycast,a4657,sin,fra,True,single_failover,sin fra,1,0.938,29.0,142,28,7.0,7.129,-0.121,1.278,169.761,1,0.0175,False,,-168.505,168.505
+link-silent,20,run-02,anycast,a4788,sin,ist,True,single_failover,sin ist,1,0.938,29.0,142,28,7.0,7.129,-0.121,1.277,205.072,1,0.0175,False,,-203.832,203.832
+link-silent,20,run-02,anycast,a6805,sin,fra,True,single_failover,sin fra,1,0.938,28.75,142,29,7.25,7.129,-0.371,170.184,1.623,1,0.0088,False,,168.516,168.516
+link-silent,20,run-02,anycast,a8422,fra,fra,False,stable,fra,0,0.0,64.0,142,0,0.0,,,0.854,0.863,0,0.0,False,,,
+link-silent,20,run-02,anycast,a8717,sin,fra,True,single_failover,sin fra,1,0.938,28.75,142,29,7.25,7.129,-0.371,230.431,35.227,1,0.0088,False,,195.233,195.233
+link-silent,20,run-02,anycast,a8866,sin,fra,True,single_failover,sin fra,1,0.938,28.75,142,29,7.25,7.129,-0.371,230.426,35.242,1,0.0088,False,,195.197,195.197
+link-silent,20,run-02,anycast,a8881,sin,fra,True,single_failover,sin fra,1,0.938,28.75,142,29,7.25,7.129,-0.371,170.192,1.625,1,0.0088,False,,168.531,168.531
+link-silent,20,run-02,anycast,a9121,ist,ist,False,stable,ist,0,0.0,64.0,142,0,0.0,,,3.545,3.542,0,0.0,False,,,
+link-silent,20,run-02,anycast,a9930,sin,ist,True,single_failover,sin ist,1,0.938,29.0,142,28,7.0,7.129,-0.121,1.268,218.097,1,0.0175,False,,-216.75,216.75
+link-silent,20,run-03,dns,a12735,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.601,3.542,0,0.0,False,,,
+link-silent,20,run-03,dns,a15924,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,1.849,1.823,0,0.0,False,,,
+link-silent,20,run-03,dns,a17547,sin,fra,True,single_failover,sin fra,1,1.206,16.25,142,75,18.75,18.74,-0.26,2.49,169.725,1,0.0149,False,,-167.306,167.306
+link-silent,20,run-03,dns,a18106,sin,fra,True,single_failover,sin fra,1,1.206,16.25,142,75,18.75,18.74,-0.26,1.277,264.244,1,0.0149,False,,-263.008,263.008
+link-silent,20,run-03,dns,a18403,sin,fra,True,single_failover,sin fra,1,1.206,16.25,142,75,18.75,18.74,-0.26,2.5,169.718,1,0.0149,False,,-167.271,167.271
+link-silent,20,run-03,dns,a31334,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,2.727,2.747,0,0.0,False,,,
+link-silent,20,run-03,dns,a3209,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,1.957,1.975,0,0.0,False,,,
+link-silent,20,run-03,dns,a3320,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,0.849,0.851,0,0.0,False,,,
+link-silent,20,run-03,dns,a34984,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.577,3.545,0,0.0,False,,,
+link-silent,20,run-03,dns,a4657,sin,fra,True,single_failover,sin fra,1,1.206,16.25,142,75,18.75,18.74,-0.26,1.309,169.719,1,0.0149,False,,-168.43,168.43
+link-silent,20,run-03,dns,a4788,sin,fra,True,single_failover,sin fra,1,1.206,16.25,142,75,18.75,18.74,-0.26,1.297,169.732,1,0.0149,False,,-168.433,168.433
+link-silent,20,run-03,dns,a6805,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,1.606,1.622,0,0.0,False,,,
+link-silent,20,run-03,dns,a8422,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,0.841,0.863,0,0.0,False,,,
+link-silent,20,run-03,dns,a8717,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,70.522,70.473,0,0.0,False,,,
+link-silent,20,run-03,dns,a8866,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,70.512,70.489,0,0.0,False,,,
+link-silent,20,run-03,dns,a8881,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,1.601,1.622,0,0.0,False,,,
+link-silent,20,run-03,dns,a9121,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.596,3.558,0,0.0,False,,,
+link-silent,20,run-03,dns,a9930,sin,fra,True,single_failover,sin fra,1,1.206,16.25,142,75,18.75,18.74,-0.26,1.296,169.736,1,0.0149,False,,-168.445,168.445
+link-silent,20,run-03,anycast,a12735,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.533,3.551,0,0.0,False,,,
+link-silent,20,run-03,anycast,a15924,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,1.802,1.84,0,0.0,False,,,
+link-silent,20,run-03,anycast,a17547,sin,fra,True,single_failover,sin fra,1,1.206,26.5,142,33,8.25,8.49,-0.01,2.444,169.755,1,0.0183,False,,-167.324,167.324
+link-silent,20,run-03,anycast,a18106,sin,ist,True,single_failover,sin ist,1,1.206,26.5,142,33,8.25,8.49,-0.01,1.26,230.935,1,0.0183,False,,-229.688,229.688
+link-silent,20,run-03,anycast,a18403,sin,fra,True,single_failover,sin fra,1,1.206,26.5,142,33,8.25,8.49,-0.01,2.439,169.742,1,0.0183,False,,-167.221,167.221
+link-silent,20,run-03,anycast,a31334,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,2.745,2.763,0,0.0,False,,,
+link-silent,20,run-03,anycast,a3209,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,1.982,2.018,0,0.0,False,,,
+link-silent,20,run-03,anycast,a3320,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,0.845,0.879,0,0.0,False,,,
+link-silent,20,run-03,anycast,a34984,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.522,3.558,0,0.0,False,,,
+link-silent,20,run-03,anycast,a4657,sin,fra,True,single_failover,sin fra,1,1.206,26.5,142,33,8.25,8.49,-0.01,1.268,169.755,1,0.0183,False,,-168.438,168.438
+link-silent,20,run-03,anycast,a4788,sin,ist,True,single_failover,sin ist,1,1.206,26.5,142,33,8.25,8.49,-0.01,1.27,205.046,1,0.0183,False,,-203.771,203.771
+link-silent,20,run-03,anycast,a6805,sin,fra,True,single_failover,sin fra,1,1.206,26.5,142,34,8.5,8.49,-0.26,170.149,1.654,1,0.0093,False,,168.52,168.52
+link-silent,20,run-03,anycast,a8422,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,0.831,0.885,0,0.0,False,,,
+link-silent,20,run-03,anycast,a8717,sin,fra,True,single_failover,sin fra,1,1.206,26.5,142,35,8.75,8.49,,230.379,35.207,0,0.0,False,,,
+link-silent,20,run-03,anycast,a8866,sin,fra,True,single_failover,sin fra,1,1.206,26.5,142,35,8.75,8.49,,230.389,35.216,0,0.0,False,,,
+link-silent,20,run-03,anycast,a8881,sin,fra,True,single_failover,sin fra,1,1.206,26.5,142,34,8.5,8.49,-0.26,170.211,1.657,1,0.0093,False,,168.613,168.613
+link-silent,20,run-03,anycast,a9121,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.524,3.556,0,0.0,False,,,
+link-silent,20,run-03,anycast,a9930,sin,ist,True,single_failover,sin ist,1,1.206,26.5,142,33,8.25,8.49,-0.01,1.274,217.962,1,0.0183,False,,-216.67,216.67
+link-silent,20,run-04,dns,a12735,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.535,3.518,0,0.0,False,,,
+link-silent,20,run-04,dns,a15924,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,1.831,1.807,0,0.0,False,,,
+link-silent,20,run-04,dns,a17547,sin,fra,True,single_failover,sin fra,1,1.206,14.75,142,81,20.25,20.279,-0.221,2.474,169.727,1,0.0164,False,,-167.275,167.275
+link-silent,20,run-04,dns,a18106,sin,fra,True,single_failover,sin fra,1,1.206,14.75,142,81,20.25,20.279,-0.221,1.272,264.229,1,0.0164,False,,-262.979,262.979
+link-silent,20,run-04,dns,a18403,sin,fra,True,single_failover,sin fra,1,1.206,14.75,142,81,20.25,20.279,-0.221,2.462,169.726,1,0.0164,False,,-167.267,167.267
+link-silent,20,run-04,dns,a31334,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,2.747,2.719,0,0.0,False,,,
+link-silent,20,run-04,dns,a3209,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,1.987,1.949,0,0.0,False,,,
+link-silent,20,run-04,dns,a3320,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,0.85,0.828,0,0.0,False,,,
+link-silent,20,run-04,dns,a34984,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.556,3.544,0,0.0,False,,,
+link-silent,20,run-04,dns,a4657,sin,fra,True,single_failover,sin fra,1,1.206,14.75,142,81,20.25,20.279,-0.221,1.28,169.727,1,0.0164,False,,-168.474,168.474
+link-silent,20,run-04,dns,a4788,sin,fra,True,single_failover,sin fra,1,1.206,14.75,142,81,20.25,20.279,-0.221,1.276,169.743,1,0.0164,False,,-168.504,168.504
+link-silent,20,run-04,dns,a6805,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,1.612,1.586,0,0.0,False,,,
+link-silent,20,run-04,dns,a8422,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,0.868,0.827,0,0.0,False,,,
+link-silent,20,run-04,dns,a8717,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,70.508,70.468,0,0.0,False,,,
+link-silent,20,run-04,dns,a8866,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,70.493,70.462,0,0.0,False,,,
+link-silent,20,run-04,dns,a8881,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,1.634,1.579,0,0.0,False,,,
+link-silent,20,run-04,dns,a9121,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.559,3.53,0,0.0,False,,,
+link-silent,20,run-04,dns,a9930,sin,fra,True,single_failover,sin fra,1,1.206,14.75,142,81,20.25,20.279,-0.221,1.285,169.721,1,0.0164,False,,-168.47,168.47
+link-silent,20,run-04,anycast,a12735,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.553,3.514,0,0.0,False,,,
+link-silent,20,run-04,anycast,a15924,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,1.844,1.808,0,0.0,False,,,
+link-silent,20,run-04,anycast,a17547,sin,fra,True,single_failover,sin fra,1,1.206,26.0,142,36,9.0,9.029,-0.221,2.481,169.734,1,0.0094,False,,-167.303,167.303
+link-silent,20,run-04,anycast,a18106,sin,ist,True,single_failover,sin ist,1,1.206,26.0,142,36,9.0,9.029,-0.221,1.288,230.943,1,0.0094,False,,-229.684,229.684
+link-silent,20,run-04,anycast,a18403,sin,fra,True,single_failover,sin fra,1,1.206,26.0,142,35,8.75,9.029,0.029,2.486,169.727,1,0.0187,False,,-167.334,167.334
+link-silent,20,run-04,anycast,a31334,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,2.779,2.748,0,0.0,False,,,
+link-silent,20,run-04,anycast,a3209,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,2.001,1.984,0,0.0,False,,,
+link-silent,20,run-04,anycast,a3320,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,0.867,0.845,0,0.0,False,,,
+link-silent,20,run-04,anycast,a34984,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.551,3.528,0,0.0,False,,,
+link-silent,20,run-04,anycast,a4657,sin,fra,True,single_failover,sin fra,1,1.206,26.0,142,36,9.0,9.029,-0.221,1.292,169.741,1,0.0094,False,,-168.428,168.428
+link-silent,20,run-04,anycast,a4788,sin,ist,True,single_failover,sin ist,1,1.206,26.0,142,36,9.0,9.029,-0.221,1.284,205.053,1,0.0094,False,,-203.847,203.847
+link-silent,20,run-04,anycast,a6805,sin,fra,True,single_failover,sin fra,1,1.206,26.25,142,36,9.0,8.779,,170.164,1.639,0,0.0,False,,,
+link-silent,20,run-04,anycast,a8422,fra,fra,False,stable,fra,0,0.0,49.75,142,0,0.0,,,0.867,0.863,0,0.0,False,,,
+link-silent,20,run-04,anycast,a8717,sin,fra,True,single_failover,sin fra,1,1.206,26.25,142,36,9.0,8.779,,230.315,35.21,0,0.0,False,,,
+link-silent,20,run-04,anycast,a8866,sin,fra,True,single_failover,sin fra,1,1.206,26.25,142,36,9.0,8.779,,230.314,35.224,0,0.0,False,,,
+link-silent,20,run-04,anycast,a8881,sin,fra,True,single_failover,sin fra,1,1.206,26.25,142,36,9.0,8.779,,170.183,1.656,0,0.0,False,,,
+link-silent,20,run-04,anycast,a9121,ist,ist,False,stable,ist,0,0.0,49.75,142,0,0.0,,,3.555,3.518,0,0.0,False,,,
+link-silent,20,run-04,anycast,a9930,sin,ist,True,single_failover,sin ist,1,1.206,26.0,142,36,9.0,9.029,-0.221,1.299,217.976,1,0.0094,False,,-216.745,216.745
+link-silent,20,run-05,dns,a12735,ist,ist,False,stable,ist,0,0.0,57.5,143,0,0.0,,,3.535,3.538,0,0.0,False,,,
+link-silent,20,run-05,dns,a15924,ist,ist,False,stable,ist,0,0.0,57.5,143,0,0.0,,,1.812,1.829,0,0.0,False,,,
+link-silent,20,run-05,dns,a17547,sin,fra,True,single_failover,sin fra,1,1.043,22.5,143,50,12.5,12.542,-0.208,2.551,169.724,1,0.0215,False,,-167.283,167.283
+link-silent,20,run-05,dns,a18106,sin,fra,True,single_failover,sin fra,1,1.043,22.5,143,50,12.5,12.542,-0.208,1.33,264.261,1,0.0215,False,,-262.941,262.941
+link-silent,20,run-05,dns,a18403,sin,fra,True,single_failover,sin fra,1,1.043,22.5,143,50,12.5,12.542,-0.208,2.51,169.73,1,0.0215,False,,-167.321,167.321
+link-silent,20,run-05,dns,a31334,fra,fra,False,stable,fra,0,0.0,57.5,143,0,0.0,,,2.72,2.724,0,0.0,False,,,
+link-silent,20,run-05,dns,a3209,fra,fra,False,stable,fra,0,0.0,57.5,143,0,0.0,,,1.954,1.958,0,0.0,False,,,
+link-silent,20,run-05,dns,a3320,fra,fra,False,stable,fra,0,0.0,57.5,143,0,0.0,,,0.837,0.834,0,0.0,False,,,
+link-silent,20,run-05,dns,a34984,ist,ist,False,stable,ist,0,0.0,57.5,143,0,0.0,,,3.526,3.545,0,0.0,False,,,
+link-silent,20,run-05,dns,a4657,sin,fra,True,single_failover,sin fra,1,1.043,22.5,143,50,12.5,12.542,-0.208,1.29,169.722,1,0.0215,False,,-168.398,168.398
+link-silent,20,run-05,dns,a4788,sin,fra,True,single_failover,sin fra,1,1.043,22.5,143,50,12.5,12.542,-0.208,1.307,169.739,1,0.0215,False,,-168.491,168.491
+link-silent,20,run-05,dns,a6805,fra,fra,False,stable,fra,0,0.0,57.5,143,0,0.0,,,1.593,1.597,0,0.0,False,,,
+link-silent,20,run-05,dns,a8422,fra,fra,False,stable,fra,0,0.0,57.5,143,0,0.0,,,0.823,0.841,0,0.0,False,,,
+link-silent,20,run-05,dns,a8717,ist,ist,False,stable,ist,0,0.0,57.5,143,0,0.0,,,70.531,70.498,0,0.0,False,,,
+link-silent,20,run-05,dns,a8866,ist,ist,False,stable,ist,0,0.0,57.5,143,0,0.0,,,70.544,70.497,0,0.0,False,,,
+link-silent,20,run-05,dns,a8881,fra,fra,False,stable,fra,0,0.0,57.5,143,0,0.0,,,1.597,1.594,0,0.0,False,,,
+link-silent,20,run-05,dns,a9121,ist,ist,False,stable,ist,0,0.0,57.5,143,0,0.0,,,3.534,3.552,0,0.0,False,,,
+link-silent,20,run-05,dns,a9930,sin,fra,True,single_failover,sin fra,1,1.043,22.5,143,50,12.5,12.542,-0.208,1.292,169.731,1,0.0215,False,,-168.391,168.391
+link-silent,20,run-05,anycast,a12735,ist,ist,False,stable,ist,0,0.0,57.5,143,0,0.0,,,3.532,3.532,0,0.0,False,,,
+link-silent,20,run-05,anycast,a15924,ist,ist,False,stable,ist,0,0.0,57.5,143,0,0.0,,,1.837,1.837,0,0.0,False,,,
+link-silent,20,run-05,anycast,a17547,sin,fra,True,single_failover,sin fra,1,1.043,26.0,143,36,9.0,9.042,-0.208,2.463,169.777,1,0.0187,False,,-167.404,167.404
+link-silent,20,run-05,anycast,a18106,sin,ist,True,single_failover,sin ist,1,1.043,26.0,143,36,9.0,9.042,-0.208,1.29,230.948,1,0.0187,False,,-229.733,229.733
+link-silent,20,run-05,anycast,a18403,sin,fra,True,single_failover,sin fra,1,1.043,28.0,143,28,7.0,7.042,-0.208,2.464,169.785,1,0.0174,False,,-167.389,167.389
+link-silent,20,run-05,anycast,a31334,fra,fra,False,stable,fra,0,0.0,57.5,143,0,0.0,,,2.748,2.757,0,0.0,False,,,
+link-silent,20,run-05,anycast,a3209,fra,fra,False,stable,fra,0,0.0,57.5,143,0,0.0,,,1.999,2.007,0,0.0,False,,,
+link-silent,20,run-05,anycast,a3320,fra,fra,False,stable,fra,0,0.0,57.5,143,0,0.0,,,0.863,0.874,0,0.0,False,,,
+link-silent,20,run-05,anycast,a34984,ist,ist,False,stable,ist,0,0.0,57.5,143,0,0.0,,,3.527,3.529,0,0.0,False,,,
+link-silent,20,run-05,anycast,a4657,sin,fra,True,single_failover,sin fra,1,1.043,26.0,143,36,9.0,9.042,-0.208,1.282,169.782,1,0.0187,False,,-168.534,168.534
+link-silent,20,run-05,anycast,a4788,sin,ist,True,single_failover,sin ist,1,1.043,28.0,143,28,7.0,7.042,-0.208,1.288,205.067,1,0.0174,False,,-203.876,203.876
+link-silent,20,run-05,anycast,a6805,sin,fra,True,single_failover,sin fra,1,1.043,28.0,143,29,7.25,7.042,-0.458,170.151,1.651,1,0.0088,False,,168.433,168.433
+link-silent,20,run-05,anycast,a8422,fra,fra,False,stable,fra,0,0.0,57.5,143,0,0.0,,,0.866,0.864,0,0.0,False,,,
+link-silent,20,run-05,anycast,a8717,sin,fra,True,single_failover,sin fra,1,1.043,28.0,143,29,7.25,7.042,-0.458,230.343,35.236,1,0.0088,False,,195.051,195.051
+link-silent,20,run-05,anycast,a8866,sin,fra,True,single_failover,sin fra,1,1.043,28.0,143,29,7.25,7.042,-0.458,230.34,35.232,1,0.0088,False,,195.113,195.113
+link-silent,20,run-05,anycast,a8881,sin,fra,True,single_failover,sin fra,1,1.043,28.0,143,29,7.25,7.042,-0.458,170.163,1.644,1,0.0088,False,,168.655,168.655
+link-silent,20,run-05,anycast,a9121,ist,ist,False,stable,ist,0,0.0,57.5,143,0,0.0,,,3.532,3.539,0,0.0,False,,,
+link-silent,20,run-05,anycast,a9930,sin,ist,True,single_failover,sin ist,1,1.043,28.0,143,28,7.0,7.042,-0.208,1.278,218.003,1,0.0174,False,,-216.73,216.73
+flap,20,run-01,dns,a12735,ist,ist,False,stable,ist,0,0.0,88.0,304,0,0.0,,,3.618,3.631,0,0.0,False,,,
+flap,20,run-01,dns,a15924,ist,ist,False,stable,ist,0,0.0,88.0,304,0,0.0,,,1.866,1.894,0,0.0,False,,,
+flap,20,run-01,dns,a17547,sin,sin,True,stable,sin,0,0.0,88.0,304,0,0.0,,75.312,2.545,2.524,0,0.0,False,,,
+flap,20,run-01,dns,a18106,sin,sin,True,stable,sin,0,0.0,88.0,304,0,0.0,,75.312,1.323,1.294,0,0.0,False,,,
+flap,20,run-01,dns,a18403,sin,sin,True,stable,sin,0,0.0,88.0,304,0,0.0,,75.312,2.565,2.519,0,0.0,False,,,
+flap,20,run-01,dns,a31334,fra,fra,False,stable,fra,0,0.0,88.0,304,0,0.0,,,2.755,2.738,0,0.0,False,,,
+flap,20,run-01,dns,a3209,fra,fra,False,stable,fra,0,0.0,88.0,304,0,0.0,,,1.96,1.974,0,0.0,False,,,
+flap,20,run-01,dns,a3320,fra,fra,False,stable,fra,0,0.0,88.0,304,0,0.0,,,0.866,0.846,0,0.0,False,,,
+flap,20,run-01,dns,a34984,ist,ist,False,stable,ist,0,0.0,88.0,304,0,0.0,,,3.632,3.647,0,0.0,False,,,
+flap,20,run-01,dns,a4657,sin,sin,True,stable,sin,0,0.0,88.0,304,0,0.0,,75.312,1.354,1.324,0,0.0,False,,,
+flap,20,run-01,dns,a4788,sin,sin,True,stable,sin,0,0.0,88.0,304,0,0.0,,75.312,1.383,1.321,0,0.0,False,,,
+flap,20,run-01,dns,a6805,fra,fra,False,stable,fra,0,0.0,88.0,304,0,0.0,,,1.607,1.606,0,0.0,False,,,
+flap,20,run-01,dns,a8422,fra,fra,False,stable,fra,0,0.0,88.0,304,0,0.0,,,0.853,0.847,0,0.0,False,,,
+flap,20,run-01,dns,a8717,ist,ist,False,stable,ist,0,0.0,88.0,304,0,0.0,,,70.825,70.662,0,0.0,False,,,
+flap,20,run-01,dns,a8866,ist,ist,False,stable,ist,0,0.0,88.0,304,0,0.0,,,70.86,70.656,0,0.0,False,,,
+flap,20,run-01,dns,a8881,fra,fra,False,stable,fra,0,0.0,88.0,304,0,0.0,,,1.626,1.609,0,0.0,False,,,
+flap,20,run-01,dns,a9121,ist,ist,False,stable,ist,0,0.0,88.0,304,0,0.0,,,3.593,3.622,0,0.0,False,,,
+flap,20,run-01,dns,a9930,sin,sin,True,stable,sin,0,0.0,88.0,304,0,0.0,,75.312,1.375,1.325,0,0.0,False,,,
+flap,20,run-01,anycast,a12735,ist,ist,False,stable,ist,0,0.0,88.0,304,0,0.0,,,3.571,3.54,0,0.0,False,,,
+flap,20,run-01,anycast,a15924,ist,ist,False,stable,ist,0,0.0,88.0,304,0,0.0,,,1.849,1.822,0,0.0,False,,,
+flap,20,run-01,anycast,a17547,sin,sin,True,flapping,sin fra sin fra sin fra sin fra sin,8,5.455,39.5,304,3,0.25,0.312,75.312,2.49,2.467,8,0.2625,True,5.071,167.337,167.337
+flap,20,run-01,anycast,a18106,sin,sin,True,flapping,sin ist sin ist sin ist sin ist sin,8,5.455,39.5,304,5,0.25,0.312,75.312,1.282,1.275,8,0.2542,True,5.071,229.735,229.735
+flap,20,run-01,anycast,a18403,sin,sin,True,flapping,sin fra sin fra sin fra sin fra sin,8,5.455,39.5,304,3,0.25,0.312,75.312,2.475,2.46,8,0.2625,True,5.071,167.343,167.343
+flap,20,run-01,anycast,a31334,fra,fra,False,stable,fra,0,0.0,88.0,304,0,0.0,,,2.782,2.743,0,0.0,False,,,
+flap,20,run-01,anycast,a3209,fra,fra,False,stable,fra,0,0.0,88.0,304,0,0.0,,,2.034,1.997,0,0.0,False,,,
+flap,20,run-01,anycast,a3320,fra,fra,False,stable,fra,0,0.0,88.0,304,0,0.0,,,0.878,0.86,0,0.0,False,,,
+flap,20,run-01,anycast,a34984,ist,ist,False,stable,ist,0,0.0,88.0,304,0,0.0,,,3.563,3.547,0,0.0,False,,,
+flap,20,run-01,anycast,a4657,sin,sin,True,flapping,sin fra sin fra sin fra sin fra sin,8,5.455,39.5,304,2,0.25,0.312,75.312,1.312,1.286,8,0.2616,True,5.071,168.543,168.543
+flap,20,run-01,anycast,a4788,sin,sin,True,flapping,sin ist sin ist sin ist sin ist sin,8,5.455,39.5,304,3,0.25,0.312,75.312,1.3,1.284,8,0.2591,True,5.071,203.851,203.851
+flap,20,run-01,anycast,a6805,sin,sin,True,flapping,sin fra sin fra sin fra sin fra sin,8,5.455,39.5,304,3,0.25,0.312,75.312,170.334,170.243,8,0.2791,True,5.071,-168.618,168.618
+flap,20,run-01,anycast,a8422,fra,fra,False,stable,fra,0,0.0,88.0,304,0,0.0,,,0.875,0.856,0,0.0,False,,,
+flap,20,run-01,anycast,a8717,sin,sin,True,flapping,sin fra sin fra sin fra sin fra sin,8,5.455,39.5,304,4,0.25,0.062,75.312,230.47,230.407,8,0.2833,True,5.107,-195.105,195.105
+flap,20,run-01,anycast,a8866,sin,sin,True,flapping,sin fra sin fra sin fra sin fra sin,8,5.455,39.5,304,4,0.25,0.062,75.312,230.421,230.405,8,0.2833,True,5.107,-195.123,195.123
+flap,20,run-01,anycast,a8881,sin,sin,True,flapping,sin fra sin fra sin fra sin fra sin,8,5.455,39.5,304,3,0.25,0.312,75.312,170.29,170.261,8,0.2791,True,5.071,-168.619,168.619
+flap,20,run-01,anycast,a9121,ist,ist,False,stable,ist,0,0.0,88.0,304,0,0.0,,,3.555,3.541,0,0.0,False,,,
+flap,20,run-01,anycast,a9930,sin,sin,True,flapping,sin ist sin ist sin ist sin ist sin,8,5.455,39.5,304,3,0.25,0.312,75.312,1.288,1.29,8,0.2591,True,5.071,216.751,216.751
+flap,20,run-02,dns,a12735,ist,ist,False,stable,ist,0,0.0,104.5,304,0,0.0,,,3.616,3.611,0,0.0,False,,,
+flap,20,run-02,dns,a15924,ist,ist,False,stable,ist,0,0.0,104.5,304,0,0.0,,,1.847,1.869,0,0.0,False,,,
+flap,20,run-02,dns,a17547,sin,sin,True,stable,sin,0,0.0,104.5,304,0,0.0,,75.379,2.509,2.559,0,0.0,False,,,
+flap,20,run-02,dns,a18106,sin,sin,True,stable,sin,0,0.0,104.5,304,0,0.0,,75.379,1.29,1.315,0,0.0,False,,,
+flap,20,run-02,dns,a18403,sin,sin,True,stable,sin,0,0.0,104.5,304,0,0.0,,75.379,2.511,2.569,0,0.0,False,,,
+flap,20,run-02,dns,a31334,fra,fra,False,stable,fra,0,0.0,104.5,304,0,0.0,,,2.75,2.74,0,0.0,False,,,
+flap,20,run-02,dns,a3209,fra,fra,False,stable,fra,0,0.0,104.5,304,0,0.0,,,1.98,1.978,0,0.0,False,,,
+flap,20,run-02,dns,a3320,fra,fra,False,stable,fra,0,0.0,104.5,304,0,0.0,,,0.85,0.841,0,0.0,False,,,
+flap,20,run-02,dns,a34984,ist,ist,False,stable,ist,0,0.0,104.5,304,0,0.0,,,3.584,3.606,0,0.0,False,,,
+flap,20,run-02,dns,a4657,sin,sin,True,stable,sin,0,0.0,104.5,304,0,0.0,,75.379,1.31,1.349,0,0.0,False,,,
+flap,20,run-02,dns,a4788,sin,sin,True,stable,sin,0,0.0,104.5,304,0,0.0,,75.379,1.328,1.358,0,0.0,False,,,
+flap,20,run-02,dns,a6805,fra,fra,False,stable,fra,0,0.0,104.5,304,0,0.0,,,1.623,1.607,0,0.0,False,,,
+flap,20,run-02,dns,a8422,fra,fra,False,stable,fra,0,0.0,104.5,304,0,0.0,,,0.857,0.845,0,0.0,False,,,
+flap,20,run-02,dns,a8717,ist,ist,False,stable,ist,0,0.0,104.5,304,0,0.0,,,70.553,70.651,0,0.0,False,,,
+flap,20,run-02,dns,a8866,ist,ist,False,stable,ist,0,0.0,104.5,304,0,0.0,,,70.548,70.654,0,0.0,False,,,
+flap,20,run-02,dns,a8881,fra,fra,False,stable,fra,0,0.0,104.5,304,0,0.0,,,1.627,1.612,0,0.0,False,,,
+flap,20,run-02,dns,a9121,ist,ist,False,stable,ist,0,0.0,104.5,304,0,0.0,,,3.599,3.625,0,0.0,False,,,
+flap,20,run-02,dns,a9930,sin,sin,True,stable,sin,0,0.0,104.5,304,0,0.0,,75.379,1.322,1.359,0,0.0,False,,,
+flap,20,run-02,anycast,a12735,ist,ist,False,stable,ist,0,0.0,104.5,304,0,0.0,,,3.524,3.534,0,0.0,False,,,
+flap,20,run-02,anycast,a15924,ist,ist,False,stable,ist,0,0.0,104.5,304,0,0.0,,,1.805,1.813,0,0.0,False,,,
+flap,20,run-02,anycast,a17547,sin,sin,True,flapping,sin fra sin fra sin fra sin fra sin,8,4.593,39.5,304,4,0.25,0.379,75.379,2.46,2.462,8,0.26,True,5.071,167.377,167.377
+flap,20,run-02,anycast,a18106,sin,sin,True,flapping,sin ist sin ist sin ist sin ist sin,8,4.593,39.75,304,2,0.25,0.379,75.379,1.275,1.276,8,0.2583,True,5.036,229.749,229.749
+flap,20,run-02,anycast,a18403,sin,sin,True,flapping,sin fra sin fra sin fra sin fra sin,8,4.593,39.5,304,4,0.25,0.379,75.379,2.463,2.473,8,0.26,True,5.071,167.354,167.354
+flap,20,run-02,anycast,a31334,fra,fra,False,stable,fra,0,0.0,104.5,304,0,0.0,,,2.741,2.754,0,0.0,False,,,
+flap,20,run-02,anycast,a3209,fra,fra,False,stable,fra,0,0.0,104.5,304,0,0.0,,,1.998,1.997,0,0.0,False,,,
+flap,20,run-02,anycast,a3320,fra,fra,False,stable,fra,0,0.0,104.5,304,0,0.0,,,0.856,0.859,0,0.0,False,,,
+flap,20,run-02,anycast,a34984,ist,ist,False,stable,ist,0,0.0,104.5,304,0,0.0,,,3.533,3.533,0,0.0,False,,,
+flap,20,run-02,anycast,a4657,sin,sin,True,flapping,sin fra sin fra sin fra sin fra sin,8,4.593,39.75,304,2,0.25,0.379,75.379,1.269,1.284,8,0.2583,True,5.036,168.555,168.555
+flap,20,run-02,anycast,a4788,sin,sin,True,flapping,sin ist sin ist sin ist sin ist sin,8,4.593,39.75,304,2,0.25,0.379,75.379,1.276,1.292,8,0.2583,True,5.036,203.909,203.909
+flap,20,run-02,anycast,a6805,sin,sin,True,flapping,sin fra sin fra sin fra sin fra sin,8,4.593,39.5,304,2,0.25,0.129,75.379,170.229,170.233,8,0.2781,True,5.107,-168.582,168.582
+flap,20,run-02,anycast,a8422,fra,fra,False,stable,fra,0,0.0,104.5,304,0,0.0,,,0.854,0.854,0,0.0,False,,,
+flap,20,run-02,anycast,a8717,sin,sin,True,flapping,sin fra sin fra sin fra sin fra sin,8,4.593,39.25,304,5,0.25,0.129,75.379,230.357,230.375,8,0.2843,True,5.143,-195.105,195.105
+flap,20,run-02,anycast,a8866,sin,sin,True,flapping,sin fra sin fra sin fra sin fra sin,8,4.593,39.5,304,5,0.25,0.129,75.379,230.386,230.371,8,0.2809,True,5.107,-195.112,195.112
+flap,20,run-02,anycast,a8881,sin,sin,True,flapping,sin fra sin fra sin fra sin fra sin,8,4.593,39.5,304,2,0.25,0.129,75.379,170.226,170.226,8,0.2781,True,5.107,-168.594,168.594
+flap,20,run-02,anycast,a9121,ist,ist,False,stable,ist,0,0.0,104.5,304,0,0.0,,,3.539,3.543,0,0.0,False,,,
+flap,20,run-02,anycast,a9930,sin,sin,True,flapping,sin ist sin ist sin ist sin ist sin,8,4.593,39.75,304,2,0.25,0.379,75.379,1.266,1.286,8,0.2583,True,5.036,216.897,216.897
+flap,20,run-03,dns,a12735,ist,ist,False,stable,ist,0,0.0,90.0,303,0,0.0,,,3.504,3.521,0,0.0,False,,,
+flap,20,run-03,dns,a15924,ist,ist,False,stable,ist,0,0.0,90.0,303,0,0.0,,,1.8,1.812,0,0.0,False,,,
+flap,20,run-03,dns,a17547,sin,sin,True,stable,sin,0,0.0,90.0,303,0,0.0,,75.24,2.433,2.455,0,0.0,False,,,
+flap,20,run-03,dns,a18106,sin,sin,True,stable,sin,0,0.0,90.0,303,0,0.0,,75.24,1.24,1.259,0,0.0,False,,,
+flap,20,run-03,dns,a18403,sin,sin,True,stable,sin,0,0.0,90.0,303,0,0.0,,75.24,2.425,2.451,0,0.0,False,,,
+flap,20,run-03,dns,a31334,fra,fra,False,stable,fra,0,0.0,90.0,303,0,0.0,,,2.696,2.712,0,0.0,False,,,
+flap,20,run-03,dns,a3209,fra,fra,False,stable,fra,0,0.0,90.0,303,0,0.0,,,1.94,1.953,0,0.0,False,,,
+flap,20,run-03,dns,a3320,fra,fra,False,stable,fra,0,0.0,90.0,303,0,0.0,,,0.816,0.835,0,0.0,False,,,
+flap,20,run-03,dns,a34984,ist,ist,False,stable,ist,0,0.0,90.0,303,0,0.0,,,3.527,3.528,0,0.0,False,,,
+flap,20,run-03,dns,a4657,sin,sin,True,stable,sin,0,0.0,90.0,303,0,0.0,,75.24,1.247,1.27,0,0.0,False,,,
+flap,20,run-03,dns,a4788,sin,sin,True,stable,sin,0,0.0,90.0,303,0,0.0,,75.24,1.236,1.271,0,0.0,False,,,
+flap,20,run-03,dns,a6805,fra,fra,False,stable,fra,0,0.0,90.0,303,0,0.0,,,1.576,1.586,0,0.0,False,,,
+flap,20,run-03,dns,a8422,fra,fra,False,stable,fra,0,0.0,90.0,303,0,0.0,,,0.829,0.831,0,0.0,False,,,
+flap,20,run-03,dns,a8717,ist,ist,False,stable,ist,0,0.0,90.0,303,0,0.0,,,70.454,70.461,0,0.0,False,,,
+flap,20,run-03,dns,a8866,ist,ist,False,stable,ist,0,0.0,90.0,303,0,0.0,,,70.436,70.456,0,0.0,False,,,
+flap,20,run-03,dns,a8881,fra,fra,False,stable,fra,0,0.0,90.0,303,0,0.0,,,1.591,1.595,0,0.0,False,,,
+flap,20,run-03,dns,a9121,ist,ist,False,stable,ist,0,0.0,90.0,303,0,0.0,,,3.532,3.533,0,0.0,False,,,
+flap,20,run-03,dns,a9930,sin,sin,True,stable,sin,0,0.0,90.0,303,0,0.0,,75.24,1.243,1.266,0,0.0,False,,,
+flap,20,run-03,anycast,a12735,ist,ist,False,stable,ist,0,0.0,90.0,303,0,0.0,,,3.493,3.522,0,0.0,False,,,
+flap,20,run-03,anycast,a15924,ist,ist,False,stable,ist,0,0.0,90.0,303,0,0.0,,,1.788,1.805,0,0.0,False,,,
+flap,20,run-03,anycast,a17547,sin,sin,True,flapping,sin fra sin fra sin fra sin fra sin,8,5.333,39.75,303,2,0.25,0.24,75.24,2.441,2.443,8,0.2625,True,5.036,167.254,167.254
+flap,20,run-03,anycast,a18106,sin,sin,True,flapping,sin ist sin ist sin ist sin ist sin,8,5.333,39.75,303,5,0.25,0.24,75.24,1.247,1.267,8,0.255,True,5.036,229.614,229.614
+flap,20,run-03,anycast,a18403,sin,sin,True,flapping,sin fra sin fra sin fra sin fra sin,8,5.333,39.75,303,2,0.25,0.24,75.24,2.436,2.45,8,0.2625,True,5.036,167.251,167.251
+flap,20,run-03,anycast,a31334,fra,fra,False,stable,fra,0,0.0,90.0,303,0,0.0,,,2.713,2.719,0,0.0,False,,,
+flap,20,run-03,anycast,a3209,fra,fra,False,stable,fra,0,0.0,90.0,303,0,0.0,,,1.964,1.977,0,0.0,False,,,
+flap,20,run-03,anycast,a3320,fra,fra,False,stable,fra,0,0.0,90.0,303,0,0.0,,,0.815,0.847,0,0.0,False,,,
+flap,20,run-03,anycast,a34984,ist,ist,False,stable,ist,0,0.0,90.0,303,0,0.0,,,3.506,3.521,0,0.0,False,,,
+flap,20,run-03,anycast,a4657,sin,sin,True,flapping,sin fra sin fra sin fra sin fra sin,8,5.333,39.75,303,3,0.25,0.24,75.24,1.248,1.266,8,0.26,True,5.036,168.428,168.428
+flap,20,run-03,anycast,a4788,sin,sin,True,flapping,sin ist sin ist sin ist sin ist sin,8,5.333,39.75,303,4,0.25,0.24,75.24,1.26,1.268,8,0.2575,True,5.036,203.745,203.745
+flap,20,run-03,anycast,a6805,sin,sin,True,flapping,sin fra sin fra sin fra sin fra sin,8,5.333,39.5,303,3,0.25,0.24,75.24,170.125,170.144,8,0.28,True,5.071,-168.528,168.528
+flap,20,run-03,anycast,a8422,fra,fra,False,stable,fra,0,0.0,90.0,303,0,0.0,,,0.831,0.845,0,0.0,False,,,
+flap,20,run-03,anycast,a8717,sin,sin,True,flapping,sin fra sin fra sin fra sin fra sin,8,5.333,39.5,303,5,0.25,0.24,75.24,230.339,230.344,8,0.2819,True,5.071,-195.149,195.149
+flap,20,run-03,anycast,a8866,sin,sin,True,flapping,sin fra sin fra sin fra sin fra sin,8,5.333,39.5,303,5,0.25,0.24,75.24,230.332,230.327,8,0.2819,True,5.071,-195.134,195.134
+flap,20,run-03,anycast,a8881,sin,sin,True,flapping,sin fra sin fra sin fra sin fra sin,8,5.333,39.5,303,3,0.25,0.24,75.24,170.14,170.127,8,0.28,True,5.071,-168.514,168.514
+flap,20,run-03,anycast,a9121,ist,ist,False,stable,ist,0,0.0,90.0,303,0,0.0,,,3.505,3.518,0,0.0,False,,,
+flap,20,run-03,anycast,a9930,sin,sin,True,flapping,sin ist sin ist sin ist sin ist sin,8,5.333,39.75,303,4,0.25,0.24,75.24,1.248,1.264,8,0.2575,True,5.036,216.668,216.668
+flap,20,run-04,dns,a12735,ist,ist,False,stable,ist,0,0.0,90.0,303,0,0.0,,,3.527,3.555,0,0.0,False,,,
+flap,20,run-04,dns,a15924,ist,ist,False,stable,ist,0,0.0,90.0,303,0,0.0,,,1.813,1.85,0,0.0,False,,,
+flap,20,run-04,dns,a17547,sin,sin,True,stable,sin,0,0.0,90.0,303,0,0.0,,75.279,2.478,2.491,0,0.0,False,,,
+flap,20,run-04,dns,a18106,sin,sin,True,stable,sin,0,0.0,90.0,303,0,0.0,,75.279,1.282,1.285,0,0.0,False,,,
+flap,20,run-04,dns,a18403,sin,sin,True,stable,sin,0,0.0,90.0,303,0,0.0,,75.279,2.486,2.498,0,0.0,False,,,
+flap,20,run-04,dns,a31334,fra,fra,False,stable,fra,0,0.0,90.0,303,0,0.0,,,2.718,2.73,0,0.0,False,,,
+flap,20,run-04,dns,a3209,fra,fra,False,stable,fra,0,0.0,90.0,303,0,0.0,,,1.953,1.975,0,0.0,False,,,
+flap,20,run-04,dns,a3320,fra,fra,False,stable,fra,0,0.0,90.0,303,0,0.0,,,0.83,0.845,0,0.0,False,,,
+flap,20,run-04,dns,a34984,ist,ist,False,stable,ist,0,0.0,90.0,303,0,0.0,,,3.521,3.559,0,0.0,False,,,
+flap,20,run-04,dns,a4657,sin,sin,True,stable,sin,0,0.0,90.0,303,0,0.0,,75.279,1.285,1.312,0,0.0,False,,,
+flap,20,run-04,dns,a4788,sin,sin,True,stable,sin,0,0.0,90.0,303,0,0.0,,75.279,1.293,1.317,0,0.0,False,,,
+flap,20,run-04,dns,a6805,fra,fra,False,stable,fra,0,0.0,90.0,303,0,0.0,,,1.582,1.604,0,0.0,False,,,
+flap,20,run-04,dns,a8422,fra,fra,False,stable,fra,0,0.0,90.0,303,0,0.0,,,0.823,0.847,0,0.0,False,,,
+flap,20,run-04,dns,a8717,ist,ist,False,stable,ist,0,0.0,90.0,303,0,0.0,,,70.472,70.523,0,0.0,False,,,
+flap,20,run-04,dns,a8866,ist,ist,False,stable,ist,0,0.0,90.0,303,0,0.0,,,70.471,70.519,0,0.0,False,,,
+flap,20,run-04,dns,a8881,fra,fra,False,stable,fra,0,0.0,90.0,303,0,0.0,,,1.593,1.61,0,0.0,False,,,
+flap,20,run-04,dns,a9121,ist,ist,False,stable,ist,0,0.0,90.0,303,0,0.0,,,3.543,3.578,0,0.0,False,,,
+flap,20,run-04,dns,a9930,sin,sin,True,stable,sin,0,0.0,90.0,303,0,0.0,,75.279,1.296,1.305,0,0.0,False,,,
+flap,20,run-04,anycast,a12735,ist,ist,False,stable,ist,0,0.0,90.0,303,0,0.0,,,3.505,3.543,0,0.0,False,,,
+flap,20,run-04,anycast,a15924,ist,ist,False,stable,ist,0,0.0,90.0,303,0,0.0,,,1.793,1.833,0,0.0,False,,,
+flap,20,run-04,anycast,a17547,sin,sin,True,flapping,sin fra sin fra sin fra sin fra sin,8,5.333,39.75,303,2,0.25,0.279,75.279,2.431,2.48,8,0.2625,True,5.036,167.25,167.25
+flap,20,run-04,anycast,a18106,sin,sin,True,flapping,sin ist sin ist sin ist sin ist sin,8,5.333,39.75,303,4,0.25,0.279,75.279,1.25,1.305,8,0.2542,True,5.036,229.613,229.613
+flap,20,run-04,anycast,a18403,sin,sin,True,flapping,sin fra sin fra sin fra sin fra sin,8,5.333,39.75,303,2,0.25,0.279,75.279,2.431,2.473,8,0.2625,True,5.036,167.282,167.282
+flap,20,run-04,anycast,a31334,fra,fra,False,stable,fra,0,0.0,90.0,303,0,0.0,,,2.716,2.773,0,0.0,False,,,
+flap,20,run-04,anycast,a3209,fra,fra,False,stable,fra,0,0.0,90.0,303,0,0.0,,,1.979,2.017,0,0.0,False,,,
+flap,20,run-04,anycast,a3320,fra,fra,False,stable,fra,0,0.0,90.0,303,0,0.0,,,0.829,0.87,0,0.0,False,,,
+flap,20,run-04,anycast,a34984,ist,ist,False,stable,ist,0,0.0,90.0,303,0,0.0,,,3.517,3.543,0,0.0,False,,,
+flap,20,run-04,anycast,a4657,sin,sin,True,flapping,sin fra sin fra sin fra sin fra sin,8,5.333,39.75,303,3,0.25,0.279,75.279,1.256,1.292,8,0.2567,True,5.036,168.478,168.478
+flap,20,run-04,anycast,a4788,sin,sin,True,flapping,sin ist sin ist sin ist sin ist sin,8,5.333,39.75,303,3,0.25,0.279,75.279,1.262,1.297,8,0.2567,True,5.036,203.78,203.78
+flap,20,run-04,anycast,a6805,sin,sin,True,flapping,sin fra sin fra sin fra sin fra sin,8,5.333,39.5,303,3,0.25,0.279,75.279,170.171,170.195,8,0.28,True,5.071,-168.523,168.523
+flap,20,run-04,anycast,a8422,fra,fra,False,stable,fra,0,0.0,90.0,303,0,0.0,,,0.819,0.883,0,0.0,False,,,
+flap,20,run-04,anycast,a8717,sin,sin,True,flapping,sin fra sin fra sin fra sin fra sin,8,5.333,39.5,303,2,0.25,0.029,75.279,230.33,230.352,8,0.2857,True,5.107,-195.122,195.122
+flap,20,run-04,anycast,a8866,sin,sin,True,flapping,sin fra sin fra sin fra sin fra sin,8,5.333,39.5,303,2,0.25,0.029,75.279,230.327,230.357,8,0.2857,True,5.107,-195.11,195.11
+flap,20,run-04,anycast,a8881,sin,sin,True,flapping,sin fra sin fra sin fra sin fra sin,8,5.333,39.5,303,3,0.25,0.279,75.279,170.18,170.201,8,0.28,True,5.071,-168.53,168.53
+flap,20,run-04,anycast,a9121,ist,ist,False,stable,ist,0,0.0,90.0,303,0,0.0,,,3.498,3.546,0,0.0,False,,,
+flap,20,run-04,anycast,a9930,sin,sin,True,flapping,sin ist sin ist sin ist sin ist sin,8,5.333,39.75,303,3,0.25,0.279,75.279,1.237,1.302,8,0.2567,True,5.036,216.649,216.649
+flap,20,run-05,dns,a12735,ist,ist,False,stable,ist,0,0.0,97.75,304,0,0.0,,,3.577,3.583,0,0.0,False,,,
+flap,20,run-05,dns,a15924,ist,ist,False,stable,ist,0,0.0,97.75,304,0,0.0,,,1.882,1.877,0,0.0,False,,,
+flap,20,run-05,dns,a17547,sin,sin,True,stable,sin,0,0.0,97.75,304,0,0.0,,75.292,2.527,2.535,0,0.0,False,,,
+flap,20,run-05,dns,a18106,sin,sin,True,stable,sin,0,0.0,97.75,304,0,0.0,,75.292,1.296,1.309,0,0.0,False,,,
+flap,20,run-05,dns,a18403,sin,sin,True,stable,sin,0,0.0,97.75,304,0,0.0,,75.292,2.5,2.53,0,0.0,False,,,
+flap,20,run-05,dns,a31334,fra,fra,False,stable,fra,0,0.0,97.75,304,0,0.0,,,2.771,2.758,0,0.0,False,,,
+flap,20,run-05,dns,a3209,fra,fra,False,stable,fra,0,0.0,97.75,304,0,0.0,,,2.01,2.005,0,0.0,False,,,
+flap,20,run-05,dns,a3320,fra,fra,False,stable,fra,0,0.0,97.75,304,0,0.0,,,0.865,0.873,0,0.0,False,,,
+flap,20,run-05,dns,a34984,ist,ist,False,stable,ist,0,0.0,97.75,304,0,0.0,,,3.59,3.596,0,0.0,False,,,
+flap,20,run-05,dns,a4657,sin,sin,True,stable,sin,0,0.0,97.75,304,0,0.0,,75.292,1.328,1.334,0,0.0,False,,,
+flap,20,run-05,dns,a4788,sin,sin,True,stable,sin,0,0.0,97.75,304,0,0.0,,75.292,1.332,1.351,0,0.0,False,,,
+flap,20,run-05,dns,a6805,fra,fra,False,stable,fra,0,0.0,97.75,304,0,0.0,,,1.633,1.633,0,0.0,False,,,
+flap,20,run-05,dns,a8422,fra,fra,False,stable,fra,0,0.0,97.75,304,0,0.0,,,0.865,0.873,0,0.0,False,,,
+flap,20,run-05,dns,a8717,ist,ist,False,stable,ist,0,0.0,97.75,304,0,0.0,,,70.61,70.606,0,0.0,False,,,
+flap,20,run-05,dns,a8866,ist,ist,False,stable,ist,0,0.0,97.75,304,0,0.0,,,70.596,70.609,0,0.0,False,,,
+flap,20,run-05,dns,a8881,fra,fra,False,stable,fra,0,0.0,97.75,304,0,0.0,,,1.641,1.648,0,0.0,False,,,
+flap,20,run-05,dns,a9121,ist,ist,False,stable,ist,0,0.0,97.75,304,0,0.0,,,3.618,3.609,0,0.0,False,,,
+flap,20,run-05,dns,a9930,sin,sin,True,stable,sin,0,0.0,97.75,304,0,0.0,,75.292,1.338,1.356,0,0.0,False,,,
+flap,20,run-05,anycast,a12735,ist,ist,False,stable,ist,0,0.0,97.75,304,0,0.0,,,3.572,3.59,0,0.0,False,,,
+flap,20,run-05,anycast,a15924,ist,ist,False,stable,ist,0,0.0,97.75,304,0,0.0,,,1.865,1.875,0,0.0,False,,,
+flap,20,run-05,anycast,a17547,sin,sin,True,flapping,sin fra sin fra sin fra sin fra sin,8,4.91,39.75,304,2,0.25,0.292,75.292,2.516,2.514,8,0.2616,True,5.036,167.305,167.305
+flap,20,run-05,anycast,a18106,sin,sin,True,flapping,sin ist sin ist sin ist sin ist sin,8,4.91,39.75,304,4,0.25,0.292,75.292,1.314,1.337,8,0.2533,True,5.036,229.666,229.666
+flap,20,run-05,anycast,a18403,sin,sin,True,flapping,sin fra sin fra sin fra sin fra sin,8,4.91,39.75,304,2,0.25,0.292,75.292,2.516,2.523,8,0.2616,True,5.036,167.281,167.281
+flap,20,run-05,anycast,a31334,fra,fra,False,stable,fra,0,0.0,97.75,304,0,0.0,,,2.814,2.841,0,0.0,False,,,
+flap,20,run-05,anycast,a3209,fra,fra,False,stable,fra,0,0.0,97.75,304,0,0.0,,,2.046,2.073,0,0.0,False,,,
+flap,20,run-05,anycast,a3320,fra,fra,False,stable,fra,0,0.0,97.75,304,0,0.0,,,0.909,0.921,0,0.0,False,,,
+flap,20,run-05,anycast,a34984,ist,ist,False,stable,ist,0,0.0,97.75,304,0,0.0,,,3.593,3.598,0,0.0,False,,,
+flap,20,run-05,anycast,a4657,sin,sin,True,flapping,sin fra sin fra sin fra sin fra sin,8,4.91,39.75,304,3,0.25,0.292,75.292,1.329,1.337,8,0.2558,True,5.036,168.454,168.454
+flap,20,run-05,anycast,a4788,sin,sin,True,flapping,sin ist sin ist sin ist sin ist sin,8,4.91,39.75,304,3,0.25,0.292,75.292,1.332,1.344,8,0.2558,True,5.036,203.815,203.815
+flap,20,run-05,anycast,a6805,sin,sin,True,flapping,sin fra sin fra sin fra sin fra sin,8,4.91,39.5,304,3,0.25,0.292,75.292,170.232,170.282,8,0.2791,True,5.071,-168.542,168.542
+flap,20,run-05,anycast,a8422,fra,fra,False,stable,fra,0,0.0,97.75,304,0,0.0,,,0.912,0.918,0,0.0,False,,,
+flap,20,run-05,anycast,a8717,sin,sin,True,flapping,sin fra sin fra sin fra sin fra sin,8,4.91,39.5,304,3,0.25,0.042,75.292,230.383,230.421,8,0.2857,True,5.107,-195.117,195.117
+flap,20,run-05,anycast,a8866,sin,sin,True,flapping,sin fra sin fra sin fra sin fra sin,8,4.91,39.5,304,3,0.25,0.042,75.292,230.416,230.418,8,0.2857,True,5.107,-195.103,195.103
+flap,20,run-05,anycast,a8881,sin,sin,True,flapping,sin fra sin fra sin fra sin fra sin,8,4.91,39.5,304,3,0.25,0.292,75.292,170.236,170.302,8,0.2791,True,5.071,-168.566,168.566
+flap,20,run-05,anycast,a9121,ist,ist,False,stable,ist,0,0.0,97.75,304,0,0.0,,,3.583,3.599,0,0.0,False,,,
+flap,20,run-05,anycast,a9930,sin,sin,True,flapping,sin ist sin ist sin ist sin ist sin,8,4.91,39.75,304,3,0.25,0.292,75.292,1.318,1.341,8,0.2558,True,5.036,216.781,216.781
+multipath,20,run-01,dns,a12735,ist,ist,False,stable,ist,0,0.0,48.75,147,0,0.0,,,3.527,3.547,0,0.0,False,,,
+multipath,20,run-01,dns,a15924,ist,ist,False,stable,ist,0,0.0,48.75,147,0,0.0,,,1.804,1.826,0,0.0,False,,,
+multipath,20,run-01,dns,a17547,sin,sin,False,stable,sin,0,0.0,48.75,147,0,0.0,,,2.536,2.488,0,0.0,False,,,
+multipath,20,run-01,dns,a18106,sin,sin,False,stable,sin,0,0.0,48.75,147,0,0.0,,,1.324,1.308,0,0.0,False,,,
+multipath,20,run-01,dns,a18403,sin,sin,False,stable,sin,0,0.0,48.75,147,0,0.0,,,2.536,2.486,0,0.0,False,,,
+multipath,20,run-01,dns,a31334,fra,fra,False,stable,fra,0,0.0,48.75,147,0,0.0,,,2.732,2.741,0,0.0,False,,,
+multipath,20,run-01,dns,a3209,fra,fra,False,stable,fra,0,0.0,48.75,147,0,0.0,,,2.003,1.987,0,0.0,False,,,
+multipath,20,run-01,dns,a3320,fra,fra,False,stable,fra,0,0.0,48.75,147,0,0.0,,,0.857,0.863,0,0.0,False,,,
+multipath,20,run-01,dns,a34984,ist,ist,False,stable,ist,0,0.0,48.75,147,0,0.0,,,3.535,3.538,0,0.0,False,,,
+multipath,20,run-01,dns,a4657,sin,sin,False,stable,sin,0,0.0,48.75,147,0,0.0,,,1.34,1.314,0,0.0,False,,,
+multipath,20,run-01,dns,a4788,sin,sin,False,stable,sin,0,0.0,48.75,147,0,0.0,,,1.347,1.303,0,0.0,False,,,
+multipath,20,run-01,dns,a6805,fra,fra,False,stable,fra,0,0.0,48.75,147,0,0.0,,,1.622,1.622,0,0.0,False,,,
+multipath,20,run-01,dns,a8422,fra,fra,False,stable,fra,0,0.0,48.75,147,0,0.0,,,0.874,0.862,0,0.0,False,,,
+multipath,20,run-01,dns,a8717,ist,ist,False,stable,ist,0,0.0,48.75,147,0,0.0,,,70.538,70.537,0,0.0,False,,,
+multipath,20,run-01,dns,a8866,ist,ist,False,stable,ist,0,0.0,48.75,147,0,0.0,,,70.491,70.577,0,0.0,False,,,
+multipath,20,run-01,dns,a8881,fra,fra,False,stable,fra,0,0.0,48.75,147,0,0.0,,,1.643,1.632,0,0.0,False,,,
+multipath,20,run-01,dns,a9121,ist,ist,False,stable,ist,0,0.0,48.75,147,0,0.0,,,3.534,3.551,0,0.0,False,,,
+multipath,20,run-01,dns,a9930,sin,sin,False,stable,sin,0,0.0,48.75,147,0,0.0,,,1.344,1.302,0,0.0,False,,,
+multipath,20,run-01,anycast,a12735,ist,sin,False,flapping,ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin,67,82.462,13.0,147,0,0.0,0.562,,3.583,230.349,67,0.483,True,0.538,-226.76,226.76
+multipath,20,run-01,anycast,a15924,ist,ist,False,stable,ist,0,0.0,48.75,147,0,0.0,,,1.862,1.847,0,0.0,False,,,
+multipath,20,run-01,anycast,a17547,sin,sin,False,stable,sin,0,0.0,48.75,147,0,0.0,,,2.506,2.485,0,0.0,False,,,
+multipath,20,run-01,anycast,a18106,sin,sin,False,stable,sin,0,0.0,48.75,147,0,0.0,,,1.348,1.311,0,0.0,False,,,
+multipath,20,run-01,anycast,a18403,sin,sin,False,stable,sin,0,0.0,48.75,147,0,0.0,,,2.536,2.499,0,0.0,False,,,
+multipath,20,run-01,anycast,a31334,fra,fra,False,stable,fra,0,0.0,48.75,147,0,0.0,,,2.802,2.781,0,0.0,False,,,
+multipath,20,run-01,anycast,a3209,fra,fra,False,stable,fra,0,0.0,48.75,147,0,0.0,,,2.041,2.039,0,0.0,False,,,
+multipath,20,run-01,anycast,a3320,fra,fra,False,stable,fra,0,0.0,48.75,147,0,0.0,,,0.907,0.886,0,0.0,False,,,
+multipath,20,run-01,anycast,a34984,ist,ist,False,stable,ist,0,0.0,48.75,147,0,0.0,,,3.611,3.568,0,0.0,False,,,
+multipath,20,run-01,anycast,a4657,sin,sin,False,stable,sin,0,0.0,48.75,147,0,0.0,,,1.332,1.312,0,0.0,False,,,
+multipath,20,run-01,anycast,a4788,sin,sin,False,stable,sin,0,0.0,48.75,147,0,0.0,,,1.341,1.311,0,0.0,False,,,
+multipath,20,run-01,anycast,a6805,sin,sin,False,stable,sin,0,0.0,48.75,147,0,0.0,,,170.218,170.178,0,0.0,False,,,
+multipath,20,run-01,anycast,a8422,fra,fra,False,stable,fra,0,0.0,48.75,147,0,0.0,,,0.908,0.893,0,0.0,False,,,
+multipath,20,run-01,anycast,a8717,sin,sin,False,stable,sin,0,0.0,48.75,147,0,0.0,,,230.387,230.354,0,0.0,False,,,
+multipath,20,run-01,anycast,a8866,sin,sin,False,stable,sin,0,0.0,48.75,147,0,0.0,,,230.363,230.369,0,0.0,False,,,
+multipath,20,run-01,anycast,a8881,sin,sin,False,stable,sin,0,0.0,48.75,147,0,0.0,,,170.188,170.183,0,0.0,False,,,
+multipath,20,run-01,anycast,a9121,ist,sin,False,flapping,ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin,71,87.385,13.25,147,0,0.0,0.812,,3.579,230.371,71,0.4898,True,0.504,-226.808,226.808
+multipath,20,run-01,anycast,a9930,sin,sin,False,stable,sin,0,0.0,48.75,147,0,0.0,,,1.331,1.311,0,0.0,False,,,
+multipath,20,run-02,dns,a12735,ist,ist,False,stable,ist,0,0.0,65.0,146,0,0.0,,,3.495,3.5,0,0.0,False,,,
+multipath,20,run-02,dns,a15924,ist,ist,False,stable,ist,0,0.0,65.0,146,0,0.0,,,1.779,1.777,0,0.0,False,,,
+multipath,20,run-02,dns,a17547,sin,sin,False,stable,sin,0,0.0,65.0,146,0,0.0,,,2.422,2.452,0,0.0,False,,,
+multipath,20,run-02,dns,a18106,sin,sin,False,stable,sin,0,0.0,65.0,146,0,0.0,,,1.23,1.242,0,0.0,False,,,
+multipath,20,run-02,dns,a18403,sin,sin,False,stable,sin,0,0.0,65.0,146,0,0.0,,,2.418,2.442,0,0.0,False,,,
+multipath,20,run-02,dns,a31334,fra,fra,False,stable,fra,0,0.0,65.0,146,0,0.0,,,2.667,2.667,0,0.0,False,,,
+multipath,20,run-02,dns,a3209,fra,fra,False,stable,fra,0,0.0,65.0,146,0,0.0,,,1.905,1.903,0,0.0,False,,,
+multipath,20,run-02,dns,a3320,fra,fra,False,stable,fra,0,0.0,65.0,146,0,0.0,,,0.789,0.792,0,0.0,False,,,
+multipath,20,run-02,dns,a34984,ist,ist,False,stable,ist,0,0.0,65.0,146,0,0.0,,,3.493,3.501,0,0.0,False,,,
+multipath,20,run-02,dns,a4657,sin,sin,False,stable,sin,0,0.0,65.0,146,0,0.0,,,1.241,1.25,0,0.0,False,,,
+multipath,20,run-02,dns,a4788,sin,sin,False,stable,sin,0,0.0,65.0,146,0,0.0,,,1.243,1.255,0,0.0,False,,,
+multipath,20,run-02,dns,a6805,fra,fra,False,stable,fra,0,0.0,65.0,146,0,0.0,,,1.543,1.543,0,0.0,False,,,
+multipath,20,run-02,dns,a8422,fra,fra,False,stable,fra,0,0.0,65.0,146,0,0.0,,,0.795,0.789,0,0.0,False,,,
+multipath,20,run-02,dns,a8717,ist,ist,False,stable,ist,0,0.0,65.0,146,0,0.0,,,70.434,70.482,0,0.0,False,,,
+multipath,20,run-02,dns,a8866,ist,ist,False,stable,ist,0,0.0,65.0,146,0,0.0,,,70.44,70.484,0,0.0,False,,,
+multipath,20,run-02,dns,a8881,fra,fra,False,stable,fra,0,0.0,65.0,146,0,0.0,,,1.544,1.546,0,0.0,False,,,
+multipath,20,run-02,dns,a9121,ist,ist,False,stable,ist,0,0.0,65.0,146,0,0.0,,,3.492,3.495,0,0.0,False,,,
+multipath,20,run-02,dns,a9930,sin,sin,False,stable,sin,0,0.0,65.0,146,0,0.0,,,1.24,1.245,0,0.0,False,,,
+multipath,20,run-02,anycast,a12735,ist,sin,False,flapping,ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin,65,60.0,29.75,146,0,0.0,0.879,,3.473,230.305,65,0.411,True,0.547,226.832,226.832
+multipath,20,run-02,anycast,a15924,ist,ist,False,stable,ist,0,0.0,65.0,146,0,0.0,,,1.752,1.761,0,0.0,False,,,
+multipath,20,run-02,anycast,a17547,sin,sin,False,stable,sin,0,0.0,65.0,146,0,0.0,,,2.387,2.393,0,0.0,False,,,
+multipath,20,run-02,anycast,a18106,sin,sin,False,stable,sin,0,0.0,65.0,146,0,0.0,,,1.215,1.22,0,0.0,False,,,
+multipath,20,run-02,anycast,a18403,sin,sin,False,stable,sin,0,0.0,65.0,146,0,0.0,,,2.386,2.391,0,0.0,False,,,
+multipath,20,run-02,anycast,a31334,fra,fra,False,stable,fra,0,0.0,65.0,146,0,0.0,,,2.663,2.67,0,0.0,False,,,
+multipath,20,run-02,anycast,a3209,fra,fra,False,stable,fra,0,0.0,65.0,146,0,0.0,,,1.927,1.919,0,0.0,False,,,
+multipath,20,run-02,anycast,a3320,fra,fra,False,stable,fra,0,0.0,65.0,146,0,0.0,,,0.8,0.798,0,0.0,False,,,
+multipath,20,run-02,anycast,a34984,ist,ist,False,stable,ist,0,0.0,65.0,146,0,0.0,,,3.468,3.473,0,0.0,False,,,
+multipath,20,run-02,anycast,a4657,sin,sin,False,stable,sin,0,0.0,65.0,146,0,0.0,,,1.215,1.216,0,0.0,False,,,
+multipath,20,run-02,anycast,a4788,sin,sin,False,stable,sin,0,0.0,65.0,146,0,0.0,,,1.213,1.218,0,0.0,False,,,
+multipath,20,run-02,anycast,a6805,sin,sin,False,stable,sin,0,0.0,65.0,146,0,0.0,,,170.075,170.099,0,0.0,False,,,
+multipath,20,run-02,anycast,a8422,fra,fra,False,stable,fra,0,0.0,65.0,146,0,0.0,,,0.798,0.796,0,0.0,False,,,
+multipath,20,run-02,anycast,a8717,sin,sin,False,stable,sin,0,0.0,65.0,146,0,0.0,,,230.283,230.296,0,0.0,False,,,
+multipath,20,run-02,anycast,a8866,sin,sin,False,stable,sin,0,0.0,65.0,146,0,0.0,,,230.274,230.296,0,0.0,False,,,
+multipath,20,run-02,anycast,a8881,sin,sin,False,stable,sin,0,0.0,65.0,146,0,0.0,,,170.082,170.104,0,0.0,False,,,
+multipath,20,run-02,anycast,a9121,ist,sin,False,flapping,ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin,69,63.692,30.0,146,0,0.0,1.129,,3.471,230.301,69,0.4521,True,0.504,226.823,226.823
+multipath,20,run-02,anycast,a9930,sin,sin,False,stable,sin,0,0.0,65.0,146,0,0.0,,,1.212,1.219,0,0.0,False,,,
+multipath,20,run-03,dns,a12735,ist,ist,False,stable,ist,0,0.0,50.75,146,0,0.0,,,3.526,3.569,0,0.0,False,,,
+multipath,20,run-03,dns,a15924,ist,ist,False,stable,ist,0,0.0,50.75,146,0,0.0,,,1.837,1.856,0,0.0,False,,,
+multipath,20,run-03,dns,a17547,sin,sin,False,stable,sin,0,0.0,50.75,146,0,0.0,,,2.532,2.538,0,0.0,False,,,
+multipath,20,run-03,dns,a18106,sin,sin,False,stable,sin,0,0.0,50.75,146,0,0.0,,,1.3,1.303,0,0.0,False,,,
+multipath,20,run-03,dns,a18403,sin,sin,False,stable,sin,0,0.0,50.75,146,0,0.0,,,2.537,2.538,0,0.0,False,,,
+multipath,20,run-03,dns,a31334,fra,fra,False,stable,fra,0,0.0,50.75,146,0,0.0,,,2.717,2.737,0,0.0,False,,,
+multipath,20,run-03,dns,a3209,fra,fra,False,stable,fra,0,0.0,50.75,146,0,0.0,,,1.965,1.978,0,0.0,False,,,
+multipath,20,run-03,dns,a3320,fra,fra,False,stable,fra,0,0.0,50.75,146,0,0.0,,,0.833,0.847,0,0.0,False,,,
+multipath,20,run-03,dns,a34984,ist,ist,False,stable,ist,0,0.0,50.75,146,0,0.0,,,3.524,3.558,0,0.0,False,,,
+multipath,20,run-03,dns,a4657,sin,sin,False,stable,sin,0,0.0,50.75,146,0,0.0,,,1.341,1.348,0,0.0,False,,,
+multipath,20,run-03,dns,a4788,sin,sin,False,stable,sin,0,0.0,50.75,146,0,0.0,,,1.327,1.345,0,0.0,False,,,
+multipath,20,run-03,dns,a6805,fra,fra,False,stable,fra,0,0.0,50.75,146,0,0.0,,,1.597,1.608,0,0.0,False,,,
+multipath,20,run-03,dns,a8422,fra,fra,False,stable,fra,0,0.0,50.75,146,0,0.0,,,0.839,0.845,0,0.0,False,,,
+multipath,20,run-03,dns,a8717,ist,ist,False,stable,ist,0,0.0,50.75,146,0,0.0,,,70.534,70.568,0,0.0,False,,,
+multipath,20,run-03,dns,a8866,ist,ist,False,stable,ist,0,0.0,50.75,146,0,0.0,,,70.556,70.525,0,0.0,False,,,
+multipath,20,run-03,dns,a8881,fra,fra,False,stable,fra,0,0.0,50.75,146,0,0.0,,,1.613,1.615,0,0.0,False,,,
+multipath,20,run-03,dns,a9121,ist,ist,False,stable,ist,0,0.0,50.75,146,0,0.0,,,3.544,3.579,0,0.0,False,,,
+multipath,20,run-03,dns,a9930,sin,sin,False,stable,sin,0,0.0,50.75,146,0,0.0,,,1.351,1.345,0,0.0,False,,,
+multipath,20,run-03,anycast,a12735,sin,sin,False,flapping,sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin,74,87.488,15.25,146,1,0.25,0.74,,230.362,230.362,74,0.4552,True,0.479,226.79,226.79
+multipath,20,run-03,anycast,a15924,ist,ist,False,stable,ist,0,0.0,50.75,146,0,0.0,,,1.808,1.842,0,0.0,False,,,
+multipath,20,run-03,anycast,a17547,sin,sin,False,stable,sin,0,0.0,50.75,146,0,0.0,,,2.456,2.475,0,0.0,False,,,
+multipath,20,run-03,anycast,a18106,sin,sin,False,stable,sin,0,0.0,50.75,146,0,0.0,,,1.298,1.296,0,0.0,False,,,
+multipath,20,run-03,anycast,a18403,sin,sin,False,stable,sin,0,0.0,50.75,146,0,0.0,,,2.466,2.479,0,0.0,False,,,
+multipath,20,run-03,anycast,a31334,fra,fra,False,stable,fra,0,0.0,50.75,146,0,0.0,,,2.744,2.776,0,0.0,False,,,
+multipath,20,run-03,anycast,a3209,fra,fra,False,stable,fra,0,0.0,50.75,146,0,0.0,,,1.993,2.03,0,0.0,False,,,
+multipath,20,run-03,anycast,a3320,fra,fra,False,stable,fra,0,0.0,50.75,146,0,0.0,,,0.856,0.885,0,0.0,False,,,
+multipath,20,run-03,anycast,a34984,ist,ist,False,stable,ist,0,0.0,50.75,146,0,0.0,,,3.562,3.554,0,0.0,False,,,
+multipath,20,run-03,anycast,a4657,sin,sin,False,stable,sin,0,0.0,50.75,146,0,0.0,,,1.292,1.292,0,0.0,False,,,
+multipath,20,run-03,anycast,a4788,sin,sin,False,stable,sin,0,0.0,50.75,146,0,0.0,,,1.27,1.299,0,0.0,False,,,
+multipath,20,run-03,anycast,a6805,sin,sin,False,stable,sin,0,0.0,50.75,146,0,0.0,,,170.187,170.199,0,0.0,False,,,
+multipath,20,run-03,anycast,a8422,fra,fra,False,stable,fra,0,0.0,50.75,146,0,0.0,,,0.865,0.879,0,0.0,False,,,
+multipath,20,run-03,anycast,a8717,sin,sin,False,stable,sin,0,0.0,50.75,146,0,0.0,,,230.383,230.367,0,0.0,False,,,
+multipath,20,run-03,anycast,a8866,sin,sin,False,stable,sin,0,0.0,50.75,146,0,0.0,,,230.38,230.337,0,0.0,False,,,
+multipath,20,run-03,anycast,a8881,sin,sin,False,stable,sin,0,0.0,50.75,146,0,0.0,,,170.186,170.203,0,0.0,False,,,
+multipath,20,run-03,anycast,a9121,sin,ist,False,flapping,sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist,63,74.483,15.75,146,1,0.25,1.24,,230.333,3.553,63,0.469,True,0.552,226.796,226.796
+multipath,20,run-03,anycast,a9930,sin,sin,False,stable,sin,0,0.0,50.75,146,0,0.0,,,1.277,1.303,0,0.0,False,,,
+multipath,20,run-04,dns,a12735,ist,ist,False,stable,ist,0,0.0,50.75,146,0,0.0,,,3.572,3.56,0,0.0,False,,,
+multipath,20,run-04,dns,a15924,ist,ist,False,stable,ist,0,0.0,50.75,146,0,0.0,,,1.839,1.844,0,0.0,False,,,
+multipath,20,run-04,dns,a17547,sin,sin,False,stable,sin,0,0.0,50.75,146,0,0.0,,,2.45,2.485,0,0.0,False,,,
+multipath,20,run-04,dns,a18106,sin,sin,False,stable,sin,0,0.0,50.75,146,0,0.0,,,1.26,1.294,0,0.0,False,,,
+multipath,20,run-04,dns,a18403,sin,sin,False,stable,sin,0,0.0,50.75,146,0,0.0,,,2.445,2.48,0,0.0,False,,,
+multipath,20,run-04,dns,a31334,fra,fra,False,stable,fra,0,0.0,50.75,146,0,0.0,,,2.737,2.728,0,0.0,False,,,
+multipath,20,run-04,dns,a3209,fra,fra,False,stable,fra,0,0.0,50.75,146,0,0.0,,,1.973,1.966,0,0.0,False,,,
+multipath,20,run-04,dns,a3320,fra,fra,False,stable,fra,0,0.0,50.75,146,0,0.0,,,0.84,0.847,0,0.0,False,,,
+multipath,20,run-04,dns,a34984,ist,ist,False,stable,ist,0,0.0,50.75,146,0,0.0,,,3.595,3.561,0,0.0,False,,,
+multipath,20,run-04,dns,a4657,sin,sin,False,stable,sin,0,0.0,50.75,146,0,0.0,,,1.272,1.295,0,0.0,False,,,
+multipath,20,run-04,dns,a4788,sin,sin,False,stable,sin,0,0.0,50.75,146,0,0.0,,,1.268,1.301,0,0.0,False,,,
+multipath,20,run-04,dns,a6805,fra,fra,False,stable,fra,0,0.0,50.75,146,0,0.0,,,1.615,1.603,0,0.0,False,,,
+multipath,20,run-04,dns,a8422,fra,fra,False,stable,fra,0,0.0,50.75,146,0,0.0,,,0.839,0.843,0,0.0,False,,,
+multipath,20,run-04,dns,a8717,ist,ist,False,stable,ist,0,0.0,50.75,146,0,0.0,,,70.552,70.536,0,0.0,False,,,
+multipath,20,run-04,dns,a8866,ist,ist,False,stable,ist,0,0.0,50.75,146,0,0.0,,,70.515,70.55,0,0.0,False,,,
+multipath,20,run-04,dns,a8881,fra,fra,False,stable,fra,0,0.0,50.75,146,0,0.0,,,1.597,1.609,0,0.0,False,,,
+multipath,20,run-04,dns,a9121,ist,ist,False,stable,ist,0,0.0,50.75,146,0,0.0,,,3.591,3.57,0,0.0,False,,,
+multipath,20,run-04,dns,a9930,sin,sin,False,stable,sin,0,0.0,50.75,146,0,0.0,,,1.272,1.292,0,0.0,False,,,
+multipath,20,run-04,anycast,a12735,ist,ist,False,flapping,ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist,70,82.759,15.0,146,0,0.0,0.529,,3.538,3.534,70,0.4795,True,0.514,-226.797,226.797
+multipath,20,run-04,anycast,a15924,ist,ist,False,stable,ist,0,0.0,50.75,146,0,0.0,,,1.808,1.823,0,0.0,False,,,
+multipath,20,run-04,anycast,a17547,sin,sin,False,stable,sin,0,0.0,50.75,146,0,0.0,,,2.457,2.472,0,0.0,False,,,
+multipath,20,run-04,anycast,a18106,sin,sin,False,stable,sin,0,0.0,50.75,146,0,0.0,,,1.267,1.28,0,0.0,False,,,
+multipath,20,run-04,anycast,a18403,sin,sin,False,stable,sin,0,0.0,50.75,146,0,0.0,,,2.455,2.466,0,0.0,False,,,
+multipath,20,run-04,anycast,a31334,fra,fra,False,stable,fra,0,0.0,50.75,146,0,0.0,,,2.756,2.754,0,0.0,False,,,
+multipath,20,run-04,anycast,a3209,fra,fra,False,stable,fra,0,0.0,50.75,146,0,0.0,,,1.999,2.013,0,0.0,False,,,
+multipath,20,run-04,anycast,a3320,fra,fra,False,stable,fra,0,0.0,50.75,146,0,0.0,,,0.859,0.866,0,0.0,False,,,
+multipath,20,run-04,anycast,a34984,ist,ist,False,stable,ist,0,0.0,50.75,146,0,0.0,,,3.53,3.532,0,0.0,False,,,
+multipath,20,run-04,anycast,a4657,sin,sin,False,stable,sin,0,0.0,50.75,146,0,0.0,,,1.264,1.28,0,0.0,False,,,
+multipath,20,run-04,anycast,a4788,sin,sin,False,stable,sin,0,0.0,50.75,146,0,0.0,,,1.282,1.276,0,0.0,False,,,
+multipath,20,run-04,anycast,a6805,sin,sin,False,stable,sin,0,0.0,50.75,146,0,0.0,,,170.166,170.19,0,0.0,False,,,
+multipath,20,run-04,anycast,a8422,fra,fra,False,stable,fra,0,0.0,50.75,146,0,0.0,,,0.855,0.867,0,0.0,False,,,
+multipath,20,run-04,anycast,a8717,sin,sin,False,stable,sin,0,0.0,50.75,146,0,0.0,,,230.344,230.332,0,0.0,False,,,
+multipath,20,run-04,anycast,a8866,sin,sin,False,stable,sin,0,0.0,50.75,146,0,0.0,,,230.336,230.334,0,0.0,False,,,
+multipath,20,run-04,anycast,a8881,sin,sin,False,stable,sin,0,0.0,50.75,146,0,0.0,,,170.161,170.185,0,0.0,False,,,
+multipath,20,run-04,anycast,a9121,ist,ist,False,flapping,ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist,80,94.581,15.25,146,0,0.0,0.779,,3.537,3.548,80,0.4795,True,0.44,-226.779,226.779
+multipath,20,run-04,anycast,a9930,sin,sin,False,stable,sin,0,0.0,50.75,146,0,0.0,,,1.27,1.282,0,0.0,False,,,
+multipath,20,run-05,dns,a12735,ist,ist,False,stable,ist,0,0.0,58.5,147,0,0.0,,,3.54,3.537,0,0.0,False,,,
+multipath,20,run-05,dns,a15924,ist,ist,False,stable,ist,0,0.0,58.5,147,0,0.0,,,1.806,1.822,0,0.0,False,,,
+multipath,20,run-05,dns,a17547,sin,sin,False,stable,sin,0,0.0,58.5,147,0,0.0,,,2.447,2.457,0,0.0,False,,,
+multipath,20,run-05,dns,a18106,sin,sin,False,stable,sin,0,0.0,58.5,147,0,0.0,,,1.228,1.264,0,0.0,False,,,
+multipath,20,run-05,dns,a18403,sin,sin,False,stable,sin,0,0.0,58.5,147,0,0.0,,,2.436,2.463,0,0.0,False,,,
+multipath,20,run-05,dns,a31334,fra,fra,False,stable,fra,0,0.0,58.5,147,0,0.0,,,2.676,2.697,0,0.0,False,,,
+multipath,20,run-05,dns,a3209,fra,fra,False,stable,fra,0,0.0,58.5,147,0,0.0,,,1.904,1.925,0,0.0,False,,,
+multipath,20,run-05,dns,a3320,fra,fra,False,stable,fra,0,0.0,58.5,147,0,0.0,,,0.788,0.808,0,0.0,False,,,
+multipath,20,run-05,dns,a34984,ist,ist,False,stable,ist,0,0.0,58.5,147,0,0.0,,,3.571,3.542,0,0.0,False,,,
+multipath,20,run-05,dns,a4657,sin,sin,False,stable,sin,0,0.0,58.5,147,0,0.0,,,1.249,1.273,0,0.0,False,,,
+multipath,20,run-05,dns,a4788,sin,sin,False,stable,sin,0,0.0,58.5,147,0,0.0,,,1.256,1.268,0,0.0,False,,,
+multipath,20,run-05,dns,a6805,fra,fra,False,stable,fra,0,0.0,58.5,147,0,0.0,,,1.547,1.567,0,0.0,False,,,
+multipath,20,run-05,dns,a8422,fra,fra,False,stable,fra,0,0.0,58.5,147,0,0.0,,,0.796,0.814,0,0.0,False,,,
+multipath,20,run-05,dns,a8717,ist,ist,False,stable,ist,0,0.0,58.5,147,0,0.0,,,70.507,70.524,0,0.0,False,,,
+multipath,20,run-05,dns,a8866,ist,ist,False,stable,ist,0,0.0,58.5,147,0,0.0,,,70.513,70.537,0,0.0,False,,,
+multipath,20,run-05,dns,a8881,fra,fra,False,stable,fra,0,0.0,58.5,147,0,0.0,,,1.55,1.566,0,0.0,False,,,
+multipath,20,run-05,dns,a9121,ist,ist,False,stable,ist,0,0.0,58.5,147,0,0.0,,,3.511,3.522,0,0.0,False,,,
+multipath,20,run-05,dns,a9930,sin,sin,False,stable,sin,0,0.0,58.5,147,0,0.0,,,1.257,1.262,0,0.0,False,,,
+multipath,20,run-05,anycast,a12735,ist,ist,False,flapping,ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist,74,75.897,22.75,147,0,0.0,0.542,,3.471,3.511,74,0.4694,True,0.486,-226.82,226.82
+multipath,20,run-05,anycast,a15924,ist,ist,False,stable,ist,0,0.0,58.5,147,0,0.0,,,1.757,1.778,0,0.0,False,,,
+multipath,20,run-05,anycast,a17547,sin,sin,False,stable,sin,0,0.0,58.5,147,0,0.0,,,2.394,2.405,0,0.0,False,,,
+multipath,20,run-05,anycast,a18106,sin,sin,False,stable,sin,0,0.0,58.5,147,0,0.0,,,1.214,1.229,0,0.0,False,,,
+multipath,20,run-05,anycast,a18403,sin,sin,False,stable,sin,0,0.0,58.5,147,0,0.0,,,2.391,2.412,0,0.0,False,,,
+multipath,20,run-05,anycast,a31334,fra,fra,False,stable,fra,0,0.0,58.5,147,0,0.0,,,2.668,2.696,0,0.0,False,,,
+multipath,20,run-05,anycast,a3209,fra,fra,False,stable,fra,0,0.0,58.5,147,0,0.0,,,1.931,1.951,0,0.0,False,,,
+multipath,20,run-05,anycast,a3320,fra,fra,False,stable,fra,0,0.0,58.5,147,0,0.0,,,0.8,0.82,0,0.0,False,,,
+multipath,20,run-05,anycast,a34984,ist,ist,False,stable,ist,0,0.0,58.5,147,0,0.0,,,3.469,3.489,0,0.0,False,,,
+multipath,20,run-05,anycast,a4657,sin,sin,False,stable,sin,0,0.0,58.5,147,0,0.0,,,1.216,1.238,0,0.0,False,,,
+multipath,20,run-05,anycast,a4788,sin,sin,False,stable,sin,0,0.0,58.5,147,0,0.0,,,1.224,1.241,0,0.0,False,,,
+multipath,20,run-05,anycast,a6805,sin,sin,False,stable,sin,0,0.0,58.5,147,0,0.0,,,170.142,170.155,0,0.0,False,,,
+multipath,20,run-05,anycast,a8422,fra,fra,False,stable,fra,0,0.0,58.5,147,0,0.0,,,0.806,0.824,0,0.0,False,,,
+multipath,20,run-05,anycast,a8717,sin,sin,False,stable,sin,0,0.0,58.5,147,0,0.0,,,230.307,230.318,0,0.0,False,,,
+multipath,20,run-05,anycast,a8866,sin,sin,False,stable,sin,0,0.0,58.5,147,0,0.0,,,230.312,230.33,0,0.0,False,,,
+multipath,20,run-05,anycast,a8881,sin,sin,False,stable,sin,0,0.0,58.5,147,0,0.0,,,170.144,170.146,0,0.0,False,,,
+multipath,20,run-05,anycast,a9121,ist,sin,False,flapping,ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin ist sin,73,74.872,22.75,147,0,0.0,0.542,,3.467,230.326,73,0.4762,True,0.493,226.816,226.816
+multipath,20,run-05,anycast,a9930,sin,sin,False,stable,sin,0,0.0,58.5,147,0,0.0,,,1.22,1.253,0,0.0,False,,,
