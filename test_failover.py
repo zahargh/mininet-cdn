@@ -50,7 +50,7 @@ class FlipTests(unittest.TestCase):
             row["rtt_ms"] = 60.0 if row["site"] == "B" else 10.0
         report = flip_report(rows)
         self.assertEqual((report["flips"], report["off_mode_share"], report["flipping"]), (4, 0.2, True))
-        self.assertEqual((report["mean_time_between_flips_s"], report["extra_rtt_ms"]), (1.333, 50))
+        self.assertEqual((report["mean_time_between_flips_s"], report["extra_rtt_ms"], report["rtt_gap_ms"]), (1.333, 50, 50))
 
     def test_rare_change_is_not_flipping(self):
         self.assertFalse(flip_report(trace("A" * 19 + "B"))["flipping"])

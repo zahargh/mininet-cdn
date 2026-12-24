@@ -203,7 +203,7 @@ def timeline_chart(plt, folder, result, path):
     axis.set_yticks(range(len(lanes)), [f"{LABELS[m]}  {client}" for m, client in lanes])
     axis.set_ylim(len(lanes) - 0.5, -0.5)
     axis.set_xlim(left, right)
-    axis.set_xlabel("Seconds since the failure", color=MUTED, fontsize=9)
+    axis.set_xlabel("Seconds since the event", color=MUTED, fontsize=9)
     style(axis)
     axis.tick_params(axis="y", labelcolor=INK)
     handles = [plt.Rectangle((0, 0), 1, 1, color=color, label=f"served by {site}") for site, color in colors.items()]
@@ -316,10 +316,10 @@ def report(runs, charts=True):
                 resets = sum(value.get("http:reset", 0) for value in each(group, mechanism, "errors"))
                 rows.append([scenario, ttl, LABELS[mechanism], f"{len(flipping)} of {len(clients)}", resets] + [
                     statistics_of(flipping, key, digits, scale) for key, digits, scale in (
-                        ("off_mode_share", 0, 100), ("mean_time_between_flips_s", 1, 1), ("extra_rtt_ms", 1, 1),
+                        ("off_mode_share", 0, 100), ("mean_time_between_flips_s", 1, 1), ("rtt_gap_ms", 1, 1),
                         ("flips_per_minute", 1, 1))])
     parts.append(markdown(["Scenario", "TTL", "Mechanism", "Flipping client traces", "Connection resets", "Off main site (%)",
-                           "Time between flips (s)", "Extra RTT off main site (ms)", "Flips per minute, whole run"], rows)
+                           "Time between flips (s)", "RTT gap between its sites (ms)", "Flips per minute, whole run"], rows)
                  if rows else "No client was flipping in these runs.\n")
 
     if charts:

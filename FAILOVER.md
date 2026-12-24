@@ -68,8 +68,8 @@ The thresholds are choices for this lab, not values taken from a paper.
 **Flipping metrics** give a second view, inspired by Zhang et al., *Characterizing
 Anycast Flipping: Prevalence and Impact* (2025, doi 10.1007/978-3-031-85960-1_15).
 For connections after the event the report gives the share that misses the client's
-most used site, the mean time between changes, and the extra RTT away from the
-most used site. As in their CDN experiment, a client is flipping when that share
+most used site, the mean time between changes, and the RTT gap between the
+slowest and fastest site it used. As in their CDN experiment, a client is flipping when that share
 exceeds 10%. The share ignores order, so a slow failover can look like flipping.
 The trace classes above keep the order and separate the two.
 

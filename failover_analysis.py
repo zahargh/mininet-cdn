@@ -114,15 +114,19 @@ def flip_report(rows, share_limit=0.1):
     """
     good = [row for row in rows if row["ok"]]
     if not good:
-        return dict(flips=0, off_mode_share=None, flipping=False, mean_time_between_flips_s=None, extra_rtt_ms=None)
+        return dict(flips=0, off_mode_share=None, flipping=False, mean_time_between_flips_s=None,
+                    extra_rtt_ms=None, rtt_gap_ms=None)
     mode = Counter(row["site"] for row in good).most_common(1)[0][0]
     other = [row["rtt_ms"] for row in good if row["site"] != mode]
     flips = [b["scheduled"] for a, b in zip(good, good[1:]) if a["site"] != b["site"]]
     share = len(other) / len(good)
     extra = median(other) - median(row["rtt_ms"] for row in good if row["site"] == mode) if other else None
+    # With an even split the most used site is arbitrary, so also give the unsigned gap.
+    typical = [median(row["rtt_ms"] for row in good if row["site"] == site) for site in {row["site"] for row in good}]
     return dict(flips=len(flips), off_mode_share=round(share, 4), flipping=share > share_limit,
                 mean_time_between_flips_s=round((flips[-1] - flips[0]) / (len(flips) - 1), 3) if len(flips) > 1 else None,
-                extra_rtt_ms=None if extra is None else round(extra, 3))
+                extra_rtt_ms=None if extra is None else round(extra, 3),
+                rtt_gap_ms=round(max(typical) - min(typical), 3) if other else None)
 
 
 def client_report(rows, failure, cut, failed_site, interval):
