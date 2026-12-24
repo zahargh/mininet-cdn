@@ -1,0 +1,330 @@
+{
+  "caida_file": "20261201.as-rel2.txt.bz2",
+  "caida_source": "https://data.caida.org/datasets/as-relationships/serial-2/",
+  "peeringdb_access_date": "2026-12-23",
+  "atlas_method": "One RIPE Atlas IPv4 traceroute per pair as displayed by Traceroute Map. Use half the destination RTT in both directions.",
+  "atlas": [
+    {
+      "pair": [
+        "lon",
+        "ams"
+      ],
+      "measurement": 130457251,
+      "source_probe": 6657,
+      "target": "nl-ams-as1101.anchors.atlas.ripe.net",
+      "utc": "2026-12-20T01:34:31Z",
+      "rtt_ms": 7.3,
+      "source": "https://atlas.ripe.net/measurements/130457251/",
+      "observation": "https://traceroutemap.com/route/london-to-amsterdam/"
+    },
+    {
+      "pair": [
+        "lon",
+        "par"
+      ],
+      "measurement": 26066609,
+      "source_probe": 6657,
+      "target": "fr-par-as12876.anchors.atlas.ripe.net",
+      "utc": "2026-12-20T01:33:54Z",
+      "rtt_ms": 8.4,
+      "source": "https://atlas.ripe.net/measurements/26066609/",
+      "observation": "https://traceroutemap.com/route/london-to-paris/"
+    },
+    {
+      "pair": [
+        "ams",
+        "par"
+      ],
+      "measurement": 29416891,
+      "source_probe": 7139,
+      "target": "fr-par-as29152.anchors.atlas.ripe.net",
+      "utc": "2026-12-22T18:05:06Z",
+      "rtt_ms": 8.1,
+      "source": "https://atlas.ripe.net/measurements/29416891/",
+      "observation": "https://traceroutemap.com/route/amsterdam-to-paris/"
+    },
+    {
+      "pair": [
+        "syd",
+        "akl"
+      ],
+      "measurement": 159455582,
+      "source_probe": 6660,
+      "target": "nz-akl-as133950.anchors.atlas.ripe.net",
+      "utc": "2026-12-22T00:32:01Z",
+      "rtt_ms": 25,
+      "source": "https://atlas.ripe.net/measurements/159455582/",
+      "observation": "https://traceroutemap.com/route/sydney-to-auckland/"
+    },
+    {
+      "pair": [
+        "syd",
+        "lax"
+      ],
+      "measurement": 29751735,
+      "source_probe": 7830,
+      "target": "us-lax-as12008.anchors.atlas.ripe.net",
+      "utc": "2026-12-22T18:17:43Z",
+      "rtt_ms": 142,
+      "source": "https://atlas.ripe.net/measurements/29751735/",
+      "observation": "https://traceroutemap.com/route/sydney-to-los-angeles/"
+    },
+    {
+      "pair": [
+        "akl",
+        "lax"
+      ],
+      "measurement": 29751735,
+      "source_probe": 7316,
+      "target": "us-lax-as12008.anchors.atlas.ripe.net",
+      "utc": "2026-12-21T18:32:50Z",
+      "rtt_ms": 139,
+      "source": "https://atlas.ripe.net/measurements/29751735/",
+      "observation": "https://traceroutemap.com/route/auckland-to-los-angeles/"
+    }
+  ],
+  "metros": {
+    "lon": {
+      "name": "London",
+      "clients": [
+        5607,
+        13037,
+        56478,
+        58273,
+        202596,
+        42689
+      ],
+      "transit": [
+        3257,
+        6461
+      ],
+      "dns_site": "lon",
+      "exchange": "LINX LON1",
+      "source": "https://www.peeringdb.com/ix/18",
+      "exchange_members": {
+        "3257": "GTT Communications (AS3257)",
+        "5607": "Sky Broadband",
+        "6461": "Zayo",
+        "13037": "Zen Internet",
+        "13335": "Cloudflare",
+        "42689": "Glide",
+        "56478": "Hyperoptic",
+        "58273": "Broadband for the Rural North (B4RN)",
+        "202596": "G.Network Communications"
+      },
+      "other_facilities": {}
+    },
+    "ams": {
+      "name": "Amsterdam",
+      "clients": [
+        1103,
+        39686,
+        47172,
+        49981,
+        50266,
+        3327
+      ],
+      "transit": [
+        6762,
+        3491
+      ],
+      "dns_site": "ams",
+      "exchange": "AMS-IX",
+      "source": "https://www.peeringdb.com/ix/26",
+      "exchange_members": {
+        "1103": "SURF",
+        "3327": "CITIC Telecom CPC Netherlands",
+        "3491": "PCCW Global",
+        "6762": "Telecom Italia Sparkle",
+        "13335": "Cloudflare",
+        "39686": "Eurofiber",
+        "47172": "Greenhost",
+        "49981": "Worldstream BV",
+        "50266": "Odido"
+      },
+      "other_facilities": {}
+    },
+    "par": {
+      "name": "Paris",
+      "clients": [
+        15557,
+        12876,
+        30781,
+        34177,
+        8309,
+        29075
+      ],
+      "transit": [
+        5511,
+        9002
+      ],
+      "dns_site": "par",
+      "exchange": "France-IX Paris",
+      "source": "https://www.peeringdb.com/ix/359",
+      "exchange_members": {
+        "8309": "Sipartech",
+        "9002": "RETN",
+        "12876": "Scaleway",
+        "13335": "Cloudflare",
+        "15557": "SFR Group",
+        "29075": "IELO",
+        "30781": "Free Pro",
+        "34177": "CELESTE"
+      },
+      "other_facilities": {
+        "5511": {
+          "network": "Orange",
+          "facility": "Digital Realty Paris PAR1",
+          "source": "https://www.peeringdb.com/net/495"
+        }
+      }
+    },
+    "syd": {
+      "name": "Sydney",
+      "clients": [
+        4764,
+        7575,
+        17477,
+        64098,
+        134090,
+        24516
+      ],
+      "transit": [
+        4826,
+        1221,
+        2914
+      ],
+      "dns_site": "syd",
+      "exchange": "Equinix Sydney",
+      "source": "https://www.peeringdb.com/ix/94",
+      "exchange_members": {
+        "4764": "Aussie Broadband",
+        "4826": "Vocus Communications",
+        "7575": "AARNet",
+        "13335": "Cloudflare",
+        "17477": "Macquarie Telecom",
+        "24516": "Virtutel",
+        "64098": "TasmaNet AS64098",
+        "134090": "Leaptel"
+      },
+      "other_facilities": {
+        "1221": {
+          "network": "Telstra Corporation Ltd",
+          "facility": "Equinix SY4 - Sydney",
+          "source": "https://www.peeringdb.com/net/19777"
+        },
+        "2914": {
+          "network": "NTT Global IP Network",
+          "facility": "Equinix SY5 - Sydney",
+          "source": "https://www.peeringdb.com/net/1045"
+        }
+      }
+    },
+    "akl": {
+      "name": "Auckland",
+      "clients": [
+        9500,
+        9790,
+        24183,
+        45177,
+        55850,
+        135069
+      ],
+      "transit": [
+        4637
+      ],
+      "dns_site": "syd",
+      "exchange": "AKL-IX",
+      "source": "https://www.peeringdb.com/ix/977",
+      "exchange_members": {
+        "4637": "Telstra (International)",
+        "9500": "One New Zealand Ltd.",
+        "9790": "2degrees Next Gen",
+        "13335": "Cloudflare",
+        "24183": "DTS New Zealand Limited",
+        "45177": "Devoli",
+        "55850": "Mercury NZ",
+        "135069": "Feenix Communications"
+      },
+      "other_facilities": {}
+    },
+    "lax": {
+      "name": "Los Angeles",
+      "clients": [
+        21928,
+        30041,
+        16591,
+        54483,
+        23473,
+        27630
+      ],
+      "transit": [
+        6453,
+        6461,
+        3491
+      ],
+      "dns_site": "lax",
+      "exchange": "Any2West",
+      "source": "https://www.peeringdb.com/ix/142",
+      "exchange_members": {
+        "3491": "PCCW Global",
+        "13335": "Cloudflare",
+        "16591": "GFiber",
+        "21928": "T-Mobile USA",
+        "23473": "Pavlov Media",
+        "27630": "Xfernet",
+        "30041": "Race Telecommunications, LLC",
+        "54483": "GeoLinks"
+      },
+      "other_facilities": {
+        "6453": {
+          "network": "TATA Communications Ltd",
+          "facility": "Equinix LA1 - Los Angeles",
+          "source": "https://www.peeringdb.com/net/437"
+        },
+        "6461": {
+          "network": "Zayo",
+          "facility": "CoreSite - Los Angeles (LA1) One Wilshire",
+          "source": "https://www.peeringdb.com/net/541"
+        }
+      }
+    }
+  },
+  "scenarios": {
+    "europe": {
+      "metros": [
+        "lon",
+        "ams",
+        "par"
+      ],
+      "sites": [
+        "lon",
+        "ams",
+        "par"
+      ],
+      "services": {
+        "auth": 3257,
+        "resolver": 6762,
+        "origin": 5511
+      },
+      "default_site": "ams"
+    },
+    "pacific": {
+      "metros": [
+        "syd",
+        "akl",
+        "lax"
+      ],
+      "sites": [
+        "syd",
+        "lax"
+      ],
+      "services": {
+        "auth": 2914,
+        "resolver": 6453,
+        "origin": 6461
+      },
+      "default_site": "lax"
+    }
+  }
+}

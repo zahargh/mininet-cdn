@@ -1,16 +1,19 @@
 """Generate and run the authoritative DNS, recursive DNS, origin and edge services."""
 import ipaddress
+import json
 import re
 import tempfile
 from pathlib import Path
+from delivery import DEFAULT_THRESHOLD, DeliveryPolicy, provider_objects
 
 
 class CDNStack:
-    def __init__(self, model, directory, port=8080, ecs=True):
+    def __init__(self, model, directory, port=8080, ecs=True, delivery_mode="mixed", dns_threshold_bytes=DEFAULT_THRESHOLD):
         self.model = model
         self.root = Path(directory).resolve()
         self.port = port
         self.ecs = ecs
+        self.policy = DeliveryPolicy(delivery_mode, dns_threshold_bytes)
         spec = model.config["cdn"]
         self.ecs_bits = spec.get("ecs_bits", 24)
         if type(self.ecs_bits) is not int or not 1 <= self.ecs_bits <= 32:
@@ -22,6 +25,9 @@ class CDNStack:
         self.services = []
         self.edges = {}
         self.resolver_config = None
+        self.objects = {name: provider_objects(name, provider)
+                        for name, provider in self.providers.items()}
+        self.catalog_path = self.root / "objects.json"
         if not self.providers or type(self.ttl) is not int or not 1 <= self.ttl <= 86400:
             raise ValueError("Configure providers and a TTL from 1 to 86400 seconds")
         placements = [self.authority, self.resolver]
@@ -70,18 +76,25 @@ class CDNStack:
             chunks.append(f" {branch} netmask({{'{prefix}'}}) then p='{sites[site]}'")
         default = sites[provider["default_site"]]
         chunks.append(f" else p='{default}' end " if rules else f" p='{default}' ")
+        if self.model.config["cdn"].get("health_checks", True):
+            chunks.extend(self.health_policy(sites, auth_ip))
+        else:
+            chunks.append("return p")
+        records.append('cdn IN LUA A (\n' + '\n'.join(f' "{part}"' for part in chunks) + '\n)')
+        return '\n'.join(records) + '\n'
+
+    def health_policy(self, sites, auth_ip):
         # 4.5 accepts one flat pool. "all" also returns the full pool on
         # total failure. Include an unserved loopback in the authority namespace
         # to distinguish that fallback from a list of genuinely healthy edges.
-        chunks.append("local up=ifportup(" + str(self.port) + ",{'127.0.0.2',")
+        chunks = ["local up=ifportup(" + str(self.port) + ",{'127.0.0.2',"]
         chunks.extend(f"'{address}'," for address in sites.values())
         chunks.append("},{source='" + auth_ip + "',selector='all',backupSelector='all',timeout='1'}) ")
         chunks.append("local first=nil local preferred=false ")
         chunks.append("for _,ip in ipairs(up) do if ip=='127.0.0.2' then return {} end ")
         chunks.append("first=first or ip if ip==p then preferred=true end end ")
         chunks.append("if preferred then return p end return first or {}")
-        records.append('cdn IN LUA A (\n' + '\n'.join(f' "{part}"' for part in chunks) + '\n)')
-        return '\n'.join(records) + '\n'
+        return chunks
 
     def render_authority(self):
         node = self.authority
@@ -140,7 +153,20 @@ guardian=no
         origin_ip = self.model.router_ids[origin]
         directory = self.root / origin / "objects"
         directory.mkdir(parents=True, exist_ok=True)
-        (directory / "object.txt").write_text(name + "\n", encoding="ascii")
+        # Reuse a fixed block so even a 128 MiB file needs little memory.
+        block = ((name + "\n").encode("ascii") * (65536 // (len(name) + 1) + 1))[:65536]
+        for metadata in self.objects[name].values():
+            path = directory / metadata.path
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open("wb") as output:
+                blocks, remainder = divmod(metadata.size_bytes, len(block))
+                for _ in range(blocks):
+                    output.write(block)
+                output.write(block[:remainder])
+            path.chmod(0o644)
+        locations = "\n".join(
+            f'        location = /{metadata.path} {{ default_type {metadata.content_type}; }}'
+            for metadata in self.objects[name].values())
         origin_dir = directory.parent
         config = self.write(origin, "nginx.conf", f"""daemon off;
 worker_processes 1;
@@ -153,6 +179,9 @@ http {{
     server {{
         listen {origin_ip}:8081;
         root "{directory}";
+        types {{ }}
+        gzip off;
+    {locations}
     }}
 }}
 """)
@@ -170,6 +199,14 @@ http {{
             self.render_content(name, provider)
         self.render_authority()
         self.render_resolver(resolver_directory)
+        catalog = dict(delivery_mode=self.policy.mode,
+                       dns_threshold_bytes=self.policy.dns_threshold_bytes, port=self.port,
+                       providers={name: dict(zone=spec["zone"], sites=self.sites(name),
+                                  anycast=spec["anycast"].split("/")[0],
+                                  objects={path: metadata.to_dict()
+                                           for path, metadata in self.objects[name].items()})
+                                  for name, spec in self.providers.items()})
+        self.catalog_path.write_text(json.dumps(catalog, indent=2) + "\n", encoding="ascii")
 
     def start(self, lab, resolver_directory=Path("/etc/unbound")):
         self.render(resolver_directory)

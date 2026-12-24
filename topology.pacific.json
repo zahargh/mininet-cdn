@@ -1,0 +1,683 @@
+{
+  "local_preference": {
+    "customer": 300,
+    "peer": 200,
+    "provider": 100
+  },
+  "timers": {
+    "keepalive": 3,
+    "hold": 9
+  },
+  "link_defaults": {
+    "bw_mbps": 100,
+    "loss_pct": 0
+  },
+  "routers": {
+    "a4764": {
+      "asn": 4764,
+      "role": "client",
+      "metro": "syd",
+      "client_ip": "10.254.1.1"
+    },
+    "a7575": {
+      "asn": 7575,
+      "role": "client",
+      "metro": "syd",
+      "client_ip": "10.254.1.2"
+    },
+    "a17477": {
+      "asn": 17477,
+      "role": "client",
+      "metro": "syd",
+      "client_ip": "10.254.1.3"
+    },
+    "a64098": {
+      "asn": 64098,
+      "role": "client",
+      "metro": "syd",
+      "client_ip": "10.254.1.4"
+    },
+    "a134090": {
+      "asn": 134090,
+      "role": "client",
+      "metro": "syd",
+      "client_ip": "10.254.1.5"
+    },
+    "a24516": {
+      "asn": 24516,
+      "role": "client",
+      "metro": "syd",
+      "client_ip": "10.254.1.6"
+    },
+    "a4826": {
+      "asn": 4826,
+      "role": "transit",
+      "metro": "syd"
+    },
+    "a1221": {
+      "asn": 1221,
+      "role": "transit",
+      "metro": "syd"
+    },
+    "a2914": {
+      "asn": 2914,
+      "role": "transit",
+      "metro": "syd"
+    },
+    "a9500": {
+      "asn": 9500,
+      "role": "client",
+      "metro": "akl",
+      "client_ip": "10.254.2.1"
+    },
+    "a9790": {
+      "asn": 9790,
+      "role": "client",
+      "metro": "akl",
+      "client_ip": "10.254.2.2"
+    },
+    "a24183": {
+      "asn": 24183,
+      "role": "client",
+      "metro": "akl",
+      "client_ip": "10.254.2.3"
+    },
+    "a45177": {
+      "asn": 45177,
+      "role": "client",
+      "metro": "akl",
+      "client_ip": "10.254.2.4"
+    },
+    "a55850": {
+      "asn": 55850,
+      "role": "client",
+      "metro": "akl",
+      "client_ip": "10.254.2.5"
+    },
+    "a135069": {
+      "asn": 135069,
+      "role": "client",
+      "metro": "akl",
+      "client_ip": "10.254.2.6"
+    },
+    "a4637": {
+      "asn": 4637,
+      "role": "transit",
+      "metro": "akl"
+    },
+    "a21928": {
+      "asn": 21928,
+      "role": "client",
+      "metro": "lax",
+      "client_ip": "10.254.3.1"
+    },
+    "a30041": {
+      "asn": 30041,
+      "role": "client",
+      "metro": "lax",
+      "client_ip": "10.254.3.2"
+    },
+    "a16591": {
+      "asn": 16591,
+      "role": "client",
+      "metro": "lax",
+      "client_ip": "10.254.3.3"
+    },
+    "a54483": {
+      "asn": 54483,
+      "role": "client",
+      "metro": "lax",
+      "client_ip": "10.254.3.4"
+    },
+    "a23473": {
+      "asn": 23473,
+      "role": "client",
+      "metro": "lax",
+      "client_ip": "10.254.3.5"
+    },
+    "a27630": {
+      "asn": 27630,
+      "role": "client",
+      "metro": "lax",
+      "client_ip": "10.254.3.6"
+    },
+    "a6453": {
+      "asn": 6453,
+      "role": "transit",
+      "metro": "lax"
+    },
+    "a6461": {
+      "asn": 6461,
+      "role": "transit",
+      "metro": "lax"
+    },
+    "a3491": {
+      "asn": 3491,
+      "role": "transit",
+      "metro": "lax"
+    },
+    "syd": {
+      "asn": 13335,
+      "role": "site",
+      "metro": "syd",
+      "provider": "alpha",
+      "unicast": "198.51.100.11/32"
+    },
+    "lax": {
+      "asn": 13335,
+      "role": "site",
+      "metro": "lax",
+      "provider": "alpha",
+      "unicast": "198.51.100.12/32"
+    },
+    "auth": {
+      "asn": 64512,
+      "metro": "syd",
+      "role": "transit"
+    },
+    "resolver": {
+      "asn": 64513,
+      "metro": "lax",
+      "role": "resolver"
+    },
+    "origin": {
+      "asn": 64514,
+      "metro": "lax",
+      "role": "transit"
+    }
+  },
+  "links": [
+    {
+      "a": "a1221",
+      "b": "a4764",
+      "delay_ms": 0.5,
+      "relationship": "provider-customer"
+    },
+    {
+      "a": "a1221",
+      "b": "syd",
+      "delay_ms": 0.5,
+      "relationship": "provider-customer"
+    },
+    {
+      "a": "a1221",
+      "b": "a24516",
+      "delay_ms": 0.5,
+      "relationship": "provider-customer"
+    },
+    {
+      "a": "a2914",
+      "b": "a3491",
+      "delay_ms": 71.0,
+      "relationship": "peer"
+    },
+    {
+      "a": "a2914",
+      "b": "a4637",
+      "delay_ms": 12.5,
+      "relationship": "peer"
+    },
+    {
+      "a": "a2914",
+      "b": "a4826",
+      "delay_ms": 0.5,
+      "relationship": "provider-customer"
+    },
+    {
+      "a": "a2914",
+      "b": "a6453",
+      "delay_ms": 71.0,
+      "relationship": "peer"
+    },
+    {
+      "a": "a2914",
+      "b": "a6461",
+      "delay_ms": 71.0,
+      "relationship": "peer"
+    },
+    {
+      "a": "a2914",
+      "b": "a7575",
+      "delay_ms": 0.5,
+      "relationship": "provider-customer"
+    },
+    {
+      "a": "a2914",
+      "b": "syd",
+      "delay_ms": 0.5,
+      "relationship": "provider-customer"
+    },
+    {
+      "a": "a2914",
+      "b": "a23473",
+      "delay_ms": 71.0,
+      "relationship": "provider-customer"
+    },
+    {
+      "a": "a2914",
+      "b": "a27630",
+      "delay_ms": 71.0,
+      "relationship": "provider-customer"
+    },
+    {
+      "a": "a2914",
+      "b": "a45177",
+      "delay_ms": 12.5,
+      "relationship": "provider-customer"
+    },
+    {
+      "a": "a2914",
+      "b": "a54483",
+      "delay_ms": 71.0,
+      "relationship": "provider-customer"
+    },
+    {
+      "a": "a2914",
+      "b": "a135069",
+      "delay_ms": 12.5,
+      "relationship": "provider-customer"
+    },
+    {
+      "a": "a3491",
+      "b": "a6453",
+      "delay_ms": 0.5,
+      "relationship": "peer"
+    },
+    {
+      "a": "a3491",
+      "b": "a6461",
+      "delay_ms": 0.5,
+      "relationship": "peer"
+    },
+    {
+      "a": "a3491",
+      "b": "a24516",
+      "delay_ms": 71.0,
+      "relationship": "provider-customer"
+    },
+    {
+      "a": "a3491",
+      "b": "a27630",
+      "delay_ms": 0.5,
+      "relationship": "provider-customer"
+    },
+    {
+      "a": "a4637",
+      "b": "a1221",
+      "delay_ms": 12.5,
+      "relationship": "provider-customer"
+    },
+    {
+      "a": "a4637",
+      "b": "a3491",
+      "delay_ms": 69.5,
+      "relationship": "peer"
+    },
+    {
+      "a": "a4637",
+      "b": "a9500",
+      "delay_ms": 0.5,
+      "relationship": "provider-customer"
+    },
+    {
+      "a": "a4637",
+      "b": "a45177",
+      "delay_ms": 0.5,
+      "relationship": "provider-customer"
+    },
+    {
+      "a": "a4637",
+      "b": "a55850",
+      "delay_ms": 0.5,
+      "relationship": "provider-customer"
+    },
+    {
+      "a": "a4637",
+      "b": "a135069",
+      "delay_ms": 0.5,
+      "relationship": "provider-customer"
+    },
+    {
+      "a": "a4764",
+      "b": "a4826",
+      "delay_ms": 0.5,
+      "relationship": "peer"
+    },
+    {
+      "a": "a4764",
+      "b": "a7575",
+      "delay_ms": 0.5,
+      "relationship": "peer"
+    },
+    {
+      "a": "a4764",
+      "b": "syd",
+      "delay_ms": 0.5,
+      "relationship": "peer"
+    },
+    {
+      "a": "a4764",
+      "b": "a17477",
+      "delay_ms": 0.5,
+      "relationship": "peer"
+    },
+    {
+      "a": "a4764",
+      "b": "a24516",
+      "delay_ms": 0.5,
+      "relationship": "peer"
+    },
+    {
+      "a": "a4764",
+      "b": "a64098",
+      "delay_ms": 0.5,
+      "relationship": "peer"
+    },
+    {
+      "a": "a4764",
+      "b": "a134090",
+      "delay_ms": 0.5,
+      "relationship": "peer"
+    },
+    {
+      "a": "a4826",
+      "b": "a1221",
+      "delay_ms": 0.5,
+      "relationship": "peer"
+    },
+    {
+      "a": "a4826",
+      "b": "a4637",
+      "delay_ms": 12.5,
+      "relationship": "peer"
+    },
+    {
+      "a": "a4826",
+      "b": "a6461",
+      "delay_ms": 71.0,
+      "relationship": "peer"
+    },
+    {
+      "a": "a4826",
+      "b": "a9790",
+      "delay_ms": 12.5,
+      "relationship": "provider-customer"
+    },
+    {
+      "a": "a4826",
+      "b": "syd",
+      "delay_ms": 0.5,
+      "relationship": "provider-customer"
+    },
+    {
+      "a": "a4826",
+      "b": "a17477",
+      "delay_ms": 0.5,
+      "relationship": "provider-customer"
+    },
+    {
+      "a": "a4826",
+      "b": "a24183",
+      "delay_ms": 12.5,
+      "relationship": "provider-customer"
+    },
+    {
+      "a": "a4826",
+      "b": "a64098",
+      "delay_ms": 0.5,
+      "relationship": "provider-customer"
+    },
+    {
+      "a": "a4826",
+      "b": "a134090",
+      "delay_ms": 0.5,
+      "relationship": "provider-customer"
+    },
+    {
+      "a": "a6453",
+      "b": "a4637",
+      "delay_ms": 69.5,
+      "relationship": "peer"
+    },
+    {
+      "a": "a6453",
+      "b": "a4826",
+      "delay_ms": 71.0,
+      "relationship": "peer"
+    },
+    {
+      "a": "a6453",
+      "b": "a6461",
+      "delay_ms": 0.5,
+      "relationship": "peer"
+    },
+    {
+      "a": "a6453",
+      "b": "lax",
+      "delay_ms": 0.5,
+      "relationship": "provider-customer"
+    },
+    {
+      "a": "a6453",
+      "b": "a16591",
+      "delay_ms": 0.5,
+      "relationship": "provider-customer"
+    },
+    {
+      "a": "a6453",
+      "b": "a135069",
+      "delay_ms": 69.5,
+      "relationship": "provider-customer"
+    },
+    {
+      "a": "a6461",
+      "b": "a4637",
+      "delay_ms": 69.5,
+      "relationship": "provider-customer"
+    },
+    {
+      "a": "a6461",
+      "b": "a9500",
+      "delay_ms": 69.5,
+      "relationship": "provider-customer"
+    },
+    {
+      "a": "a6461",
+      "b": "a21928",
+      "delay_ms": 0.5,
+      "relationship": "provider-customer"
+    },
+    {
+      "a": "a6461",
+      "b": "a30041",
+      "delay_ms": 0.5,
+      "relationship": "provider-customer"
+    },
+    {
+      "a": "a6461",
+      "b": "a54483",
+      "delay_ms": 0.5,
+      "relationship": "provider-customer"
+    },
+    {
+      "a": "a7575",
+      "b": "a1221",
+      "delay_ms": 0.5,
+      "relationship": "peer"
+    },
+    {
+      "a": "a7575",
+      "b": "a4826",
+      "delay_ms": 0.5,
+      "relationship": "peer"
+    },
+    {
+      "a": "a7575",
+      "b": "syd",
+      "delay_ms": 0.5,
+      "relationship": "peer"
+    },
+    {
+      "a": "a7575",
+      "b": "a17477",
+      "delay_ms": 0.5,
+      "relationship": "peer"
+    },
+    {
+      "a": "a7575",
+      "b": "a24516",
+      "delay_ms": 0.5,
+      "relationship": "peer"
+    },
+    {
+      "a": "a7575",
+      "b": "a64098",
+      "delay_ms": 0.5,
+      "relationship": "peer"
+    },
+    {
+      "a": "a7575",
+      "b": "a134090",
+      "delay_ms": 0.5,
+      "relationship": "peer"
+    },
+    {
+      "a": "a9790",
+      "b": "a4637",
+      "delay_ms": 0.5,
+      "relationship": "peer"
+    },
+    {
+      "a": "a9790",
+      "b": "a9500",
+      "delay_ms": 0.5,
+      "relationship": "peer"
+    },
+    {
+      "a": "a9790",
+      "b": "a45177",
+      "delay_ms": 0.5,
+      "relationship": "peer"
+    },
+    {
+      "a": "a9790",
+      "b": "a135069",
+      "delay_ms": 0.5,
+      "relationship": "peer"
+    },
+    {
+      "a": "lax",
+      "b": "a3491",
+      "delay_ms": 0.5,
+      "relationship": "peer"
+    },
+    {
+      "a": "lax",
+      "b": "a6461",
+      "delay_ms": 0.5,
+      "relationship": "peer"
+    },
+    {
+      "a": "syd",
+      "b": "a24516",
+      "delay_ms": 0.5,
+      "relationship": "peer"
+    },
+    {
+      "a": "a17477",
+      "b": "a24516",
+      "delay_ms": 0.5,
+      "relationship": "peer"
+    },
+    {
+      "a": "a23473",
+      "b": "lax",
+      "delay_ms": 0.5,
+      "relationship": "peer"
+    },
+    {
+      "a": "a23473",
+      "b": "a21928",
+      "delay_ms": 0.5,
+      "relationship": "peer"
+    },
+    {
+      "a": "a24516",
+      "b": "a134090",
+      "delay_ms": 0.5,
+      "relationship": "peer"
+    },
+    {
+      "a": "a27630",
+      "b": "a23473",
+      "delay_ms": 0.5,
+      "relationship": "peer"
+    },
+    {
+      "a": "a45177",
+      "b": "a24516",
+      "delay_ms": 12.5,
+      "relationship": "provider-customer"
+    },
+    {
+      "a": "a64098",
+      "b": "a24516",
+      "delay_ms": 0.5,
+      "relationship": "peer"
+    },
+    {
+      "a": "a134090",
+      "b": "a64098",
+      "delay_ms": 0.5,
+      "relationship": "provider-customer"
+    },
+    {
+      "a": "a2914",
+      "b": "auth",
+      "relationship": "provider-customer",
+      "delay_ms": 1
+    },
+    {
+      "a": "a6453",
+      "b": "resolver",
+      "relationship": "provider-customer",
+      "delay_ms": 1
+    },
+    {
+      "a": "a6461",
+      "b": "origin",
+      "relationship": "provider-customer",
+      "delay_ms": 1
+    }
+  ],
+  "cdn": {
+    "authority": "auth",
+    "resolver": "resolver",
+    "ttl": 8,
+    "providers": {
+      "alpha": {
+        "zone": "alpha.test",
+        "origin": "origin",
+        "anycast": "203.0.113.1/32",
+        "default_site": "lax",
+        "mappings": {
+          "10.254.1.0/24": "syd",
+          "10.254.2.0/24": "syd",
+          "10.254.3.0/24": "lax"
+        },
+        "objects": {
+          "small.bin": {
+            "size_bytes": 65536
+          },
+          "large.bin": {
+            "size_bytes": 4194304
+          },
+          "forced.bin": {
+            "size_bytes": 32768,
+            "forced_method": "dns-based"
+          }
+        }
+      }
+    }
+  }
+}

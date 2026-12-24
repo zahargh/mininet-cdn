@@ -1,0 +1,416 @@
+{
+  "caida_snapshot": "20261201",
+  "peeringdb_ix_ids": {
+    "fra": 31,
+    "ist": 1150,
+    "sin": 158
+  },
+  "peeringdb_cache_file_utc": {
+    "fra": "2026-12-18T09:22:52.847434+00:00",
+    "ist": "2026-12-18T09:22:52.263460+00:00",
+    "sin": "2026-12-18T09:23:32.533645+00:00"
+  },
+  "bandwidth_scale": 0.001,
+  "atlas_utc_day": "20261201",
+  "metro_rtt_ms": {
+    "fra-fra": 0.742,
+    "fra-ist": 34.274,
+    "fra-sin": 168.827,
+    "ist-ist": 1.701,
+    "ist-sin": 229.005,
+    "sin-sin": 1.161
+  },
+  "atlas_measurements": [
+    {
+      "measurement_id": 10103385,
+      "source_probe": 6429,
+      "target_probe": 6313,
+      "metro_pair": [
+        "fra",
+        "ist"
+      ],
+      "samples": 1065,
+      "median_rtt_ms": 33.709102
+    },
+    {
+      "measurement_id": 10103385,
+      "source_probe": 6477,
+      "target_probe": 6313,
+      "metro_pair": [
+        "fra",
+        "sin"
+      ],
+      "samples": 1068,
+      "median_rtt_ms": 169.546648
+    },
+    {
+      "measurement_id": 10103385,
+      "source_probe": 6506,
+      "target_probe": 6313,
+      "metro_pair": [
+        "fra",
+        "sin"
+      ],
+      "samples": 1065,
+      "median_rtt_ms": 168.827111
+    },
+    {
+      "measurement_id": 10103385,
+      "source_probe": 6534,
+      "target_probe": 6313,
+      "metro_pair": [
+        "fra",
+        "fra"
+      ],
+      "samples": 1059,
+      "median_rtt_ms": 0.589077
+    },
+    {
+      "measurement_id": 10103385,
+      "source_probe": 6561,
+      "target_probe": 6313,
+      "metro_pair": [
+        "fra",
+        "fra"
+      ],
+      "samples": 1071,
+      "median_rtt_ms": 0.893965
+    },
+    {
+      "measurement_id": 10103385,
+      "source_probe": 6662,
+      "target_probe": 6313,
+      "metro_pair": [
+        "fra",
+        "ist"
+      ],
+      "samples": 1062,
+      "median_rtt_ms": 36.504220000000004
+    },
+    {
+      "measurement_id": 10103385,
+      "source_probe": 7150,
+      "target_probe": 6313,
+      "metro_pair": [
+        "fra",
+        "ist"
+      ],
+      "samples": 1064,
+      "median_rtt_ms": 39.695617
+    },
+    {
+      "measurement_id": 17762848,
+      "source_probe": 6313,
+      "target_probe": 6429,
+      "metro_pair": [
+        "fra",
+        "ist"
+      ],
+      "samples": 1068,
+      "median_rtt_ms": 33.603295
+    },
+    {
+      "measurement_id": 17762848,
+      "source_probe": 6477,
+      "target_probe": 6429,
+      "metro_pair": [
+        "ist",
+        "sin"
+      ],
+      "samples": 1063,
+      "median_rtt_ms": 266.063195
+    },
+    {
+      "measurement_id": 17762848,
+      "source_probe": 6506,
+      "target_probe": 6429,
+      "metro_pair": [
+        "ist",
+        "sin"
+      ],
+      "samples": 1066,
+      "median_rtt_ms": 179.2574855
+    },
+    {
+      "measurement_id": 17762848,
+      "source_probe": 6534,
+      "target_probe": 6429,
+      "metro_pair": [
+        "fra",
+        "ist"
+      ],
+      "samples": 1069,
+      "median_rtt_ms": 34.838871
+    },
+    {
+      "measurement_id": 17762848,
+      "source_probe": 6561,
+      "target_probe": 6429,
+      "metro_pair": [
+        "fra",
+        "ist"
+      ],
+      "samples": 1070,
+      "median_rtt_ms": 33.079398
+    },
+    {
+      "measurement_id": 17762848,
+      "source_probe": 6662,
+      "target_probe": 6429,
+      "metro_pair": [
+        "ist",
+        "ist"
+      ],
+      "samples": 1065,
+      "median_rtt_ms": 1.454711
+    },
+    {
+      "measurement_id": 17762848,
+      "source_probe": 7150,
+      "target_probe": 6429,
+      "metro_pair": [
+        "ist",
+        "ist"
+      ],
+      "samples": 1065,
+      "median_rtt_ms": 1.946745
+    },
+    {
+      "measurement_id": 18854638,
+      "source_probe": 6313,
+      "target_probe": 6477,
+      "metro_pair": [
+        "fra",
+        "sin"
+      ],
+      "samples": 1065,
+      "median_rtt_ms": 169.491572
+    },
+    {
+      "measurement_id": 18854638,
+      "source_probe": 6429,
+      "target_probe": 6477,
+      "metro_pair": [
+        "ist",
+        "sin"
+      ],
+      "samples": 1063,
+      "median_rtt_ms": 266.154127
+    },
+    {
+      "measurement_id": 18854638,
+      "source_probe": 6506,
+      "target_probe": 6477,
+      "metro_pair": [
+        "sin",
+        "sin"
+      ],
+      "samples": 1068,
+      "median_rtt_ms": 1.160633
+    },
+    {
+      "measurement_id": 18854638,
+      "source_probe": 6534,
+      "target_probe": 6477,
+      "metro_pair": [
+        "fra",
+        "sin"
+      ],
+      "samples": 1071,
+      "median_rtt_ms": 159.770956
+    },
+    {
+      "measurement_id": 18854638,
+      "source_probe": 6561,
+      "target_probe": 6477,
+      "metro_pair": [
+        "fra",
+        "sin"
+      ],
+      "samples": 1077,
+      "median_rtt_ms": 156.823241
+    },
+    {
+      "measurement_id": 18854638,
+      "source_probe": 6662,
+      "target_probe": 6477,
+      "metro_pair": [
+        "ist",
+        "sin"
+      ],
+      "samples": 1065,
+      "median_rtt_ms": 229.004827
+    },
+    {
+      "measurement_id": 18854638,
+      "source_probe": 7150,
+      "target_probe": 6477,
+      "metro_pair": [
+        "ist",
+        "sin"
+      ],
+      "samples": 1062,
+      "median_rtt_ms": 186.7038535
+    }
+  ],
+  "caida_sha256": "d247eb71610cef51c717bc05b5290d1715bef7b088341d65d52402f1e2bcce62",
+  "peeringdb_port_examples": {
+    "fra": {
+      "8422": {
+        "id": 483,
+        "speed": 200000,
+        "updated": "2021-10-13T15:00:44Z"
+      },
+      "6939": {
+        "id": 1240,
+        "speed": 800000,
+        "updated": "2025-02-19T18:28:39Z"
+      },
+      "8717": {
+        "id": 7697,
+        "speed": 80000,
+        "updated": "2024-03-19T14:11:40Z"
+      },
+      "3209": {
+        "id": 9309,
+        "speed": 100000,
+        "updated": "2026-03-30T12:55:33Z"
+      },
+      "34984": {
+        "id": 9652,
+        "speed": 10000,
+        "updated": "2018-06-01T00:20:41Z"
+      },
+      "9121": {
+        "id": 9848,
+        "speed": 200000,
+        "updated": "2020-05-06T08:45:09Z"
+      },
+      "13335": {
+        "id": 10445,
+        "speed": 600000,
+        "updated": "2025-04-03T04:08:44Z"
+      },
+      "18403": {
+        "id": 47178,
+        "speed": 20000,
+        "updated": "2020-04-01T07:46:49Z"
+      },
+      "8866": {
+        "id": 14368,
+        "speed": 300000,
+        "updated": "2026-02-17T22:36:06Z"
+      },
+      "6805": {
+        "id": 14670,
+        "speed": 400000,
+        "updated": "2019-03-01T13:40:13Z"
+      },
+      "3320": {
+        "id": 21500,
+        "speed": 910000,
+        "updated": "2026-12-09T14:38:11Z"
+      },
+      "4657": {
+        "id": 25367,
+        "speed": 5000,
+        "updated": "2025-10-28T08:27:12Z"
+      },
+      "8881": {
+        "id": 29704,
+        "speed": 500000,
+        "updated": "2018-11-16T11:24:33Z"
+      },
+      "12956": {
+        "id": 41709,
+        "speed": 10000,
+        "updated": "2018-08-08T10:22:34Z"
+      },
+      "18106": {
+        "id": 41871,
+        "speed": 10000,
+        "updated": "2024-06-04T10:22:51Z"
+      },
+      "9930": {
+        "id": 83284,
+        "speed": 10000,
+        "updated": "2023-06-01T04:21:08Z"
+      }
+    },
+    "ist": {
+      "34984": {
+        "id": 35192,
+        "speed": 100000,
+        "updated": "2018-06-01T00:20:45Z"
+      },
+      "13335": {
+        "id": 39906,
+        "speed": 100000,
+        "updated": "2020-07-09T09:08:00Z"
+      },
+      "12735": {
+        "id": 39922,
+        "speed": 100000,
+        "updated": "2020-09-07T11:34:51Z"
+      },
+      "15924": {
+        "id": 46202,
+        "speed": 100000,
+        "updated": "2020-12-07T19:03:46Z"
+      },
+      "6939": {
+        "id": 59700,
+        "speed": 100000,
+        "updated": "2021-06-12T01:14:33Z"
+      }
+    },
+    "sin": {
+      "4788": {
+        "id": 27282,
+        "speed": 200000,
+        "updated": "2020-06-09T07:27:27Z"
+      },
+      "1273": {
+        "id": 27283,
+        "speed": 10000,
+        "updated": "2016-03-14T21:08:27Z"
+      },
+      "6939": {
+        "id": 27286,
+        "speed": 1200000,
+        "updated": "2026-09-29T23:44:33Z"
+      },
+      "17547": {
+        "id": 27325,
+        "speed": 100000,
+        "updated": "2026-08-07T08:44:14Z"
+      },
+      "18106": {
+        "id": 27347,
+        "speed": 100000,
+        "updated": "2024-11-27T09:54:55Z"
+      },
+      "13335": {
+        "id": 27402,
+        "speed": 800000,
+        "updated": "2026-04-17T01:17:16Z"
+      },
+      "9930": {
+        "id": 28150,
+        "speed": 100000,
+        "updated": "2020-02-17T03:38:31Z"
+      },
+      "4657": {
+        "id": 28710,
+        "speed": 200000,
+        "updated": "2025-10-28T08:27:34Z"
+      },
+      "18403": {
+        "id": 29820,
+        "speed": 100000,
+        "updated": "2025-03-16T04:09:06Z"
+      }
+    }
+  },
+  "bandwidth_method": "Maximum reported operational attachment per ASN at selected IX; scale the smaller of the two endpoint examples by 0.001 and cap at 500 Mbps; only same-metro pairs; otherwise 100 Mbps. Not available link capacity."
+}

@@ -14,17 +14,18 @@ from pathlib import Path
 
 from model import Model
 from cdn_stack import CDNStack
-
+from delivery import DEFAULT_THRESHOLD, MODES
+from experiments import prepare_plan, run_plan
 from node_command import run
 
 
 class Lab:
-    def __init__(self, model, directory, frr_bin, port, ecs=True):
+    def __init__(self, model, directory, frr_bin, port, ecs=True, delivery_mode="mixed", dns_threshold_bytes=DEFAULT_THRESHOLD):
         self.model = model
         self.directory = Path(directory)
         self.frr_bin = Path(frr_bin)
         self.port = port
-        self.stack = CDNStack(model, directory, port, ecs)
+        self.stack = CDNStack(model, directory, port, ecs, delivery_mode, dns_threshold_bytes)
         self.net = None
         self.nodes = {}
         self.processes = []
@@ -146,15 +147,30 @@ def main(argv=None, demonstration=None):
     parser.add_argument("--config", type=Path, default=Path(__file__).with_name("topology.stack.json"))
     parser.add_argument("--generate", type=Path, metavar="DIRECTORY", help="Generate FRR configs without Linux/root/Mininet")
     parser.add_argument("--frr-bin", default="/usr/lib/frr")
-    parser.add_argument("--check", action="store_true", help="Check live DNS, HTTP and catchments; exercise withdrawal when configured")
+    task = parser.add_mutually_exclusive_group()
+    task.add_argument("--check", action="store_true", help="Check live DNS, HTTP and catchments; exercise withdrawal when configured")
+    task.add_argument("--workload", choices=("wikimedia", "sizes"), help="Replay the bundled trace or test file sizes")
+    task.add_argument("--wikimedia", type=Path, metavar="FILE", help="Replay a different Wikimedia 2019 TSV or .gz")
+    parser.add_argument("--limit", type=int, help="Only run the first N requests of a workload")
     parser.add_argument("--timeout", type=float, default=90)
     parser.add_argument("--port", type=int, default=8080)
     parser.add_argument("--no-ecs", action="store_true", help="Disable ECS in the CDN profile")
+    parser.add_argument("--delivery-mode", choices=MODES, default="mixed",
+                        help="Client object selection policy (default: mixed)")
+    parser.add_argument("--dns-threshold-bytes", type=int, default=DEFAULT_THRESHOLD,
+                        help="Mixed mode: sizes at or above this use DNS (default: 1048576)")
     args = parser.parse_args(argv)
     model = Model.load(args.config)
+    if args.limit is not None and not (args.workload or args.wikimedia):
+        parser.error("--limit requires --workload or --wikimedia")
+    plan = prepare_plan(model, args) if args.workload or args.wikimedia else None
+
     if args.generate:
         model.write_configs(args.generate)
-        CDNStack(model, args.generate, args.port, not args.no_ecs).render()
+        if plan:
+            (args.generate / "plan.json").write_text(json.dumps(plan, indent=2) + "\n")
+        CDNStack(model, args.generate, args.port, not args.no_ecs,
+                 args.delivery_mode, args.dns_threshold_bytes).render()
         print(f"Generated {len(model.routers)} routers in {args.generate}")
         return
     if not sys.platform.startswith("linux") or os.geteuid() != 0:
@@ -170,8 +186,11 @@ def main(argv=None, demonstration=None):
             parser.error(f"Missing FRR daemon: {daemon}")
     directory = Path(tempfile.mkdtemp(prefix="cdn-", dir="/tmp"))
     directory.chmod(0o755)
-    lab = Lab(model, directory, args.frr_bin, args.port, ecs=not args.no_ecs)
+    lab = Lab(model, directory, args.frr_bin, args.port, ecs=not args.no_ecs,
+              delivery_mode=args.delivery_mode, dns_threshold_bytes=args.dns_threshold_bytes)
     print(f"Runtime configs, sockets, logs and results: {directory}", flush=True)
+    if plan:
+        (directory / "plan.json").write_text(json.dumps(plan, indent=2) + "\n")
     try:
         lab.start()
         lab.wait_convergence(args.timeout)
@@ -179,6 +198,8 @@ def main(argv=None, demonstration=None):
         lab.stack.start(lab)
         if demonstration:
             demonstration(lab)
+        elif plan:
+            run_plan(lab, plan["requests"])
         elif args.check:
             from stack_checks import check_stack
             check_stack(lab)

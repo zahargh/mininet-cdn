@@ -2,10 +2,10 @@
 import subprocess
 
 
-def run(node, *command):
+def run(node, *command, timeout=15):
     process = node.popen(list(command), stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     try:
-        output, error = process.communicate(timeout=15)
+        output, error = process.communicate(timeout=timeout)
     except subprocess.TimeoutExpired:
         process.kill()
         process.communicate()
