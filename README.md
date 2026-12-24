@@ -24,4 +24,6 @@ The individual demo tasks are environment, topology, bgp, dataset, anycast, dns,
 4. `stack_checks.py` checks DNS and HTTP delivery, cache misses and hits, and actual anycast catchments. `node_command.py` runs commands in the nodes.
 5. `demo.py` presents the live evidence. `bgp_dataset.py` replays route records; `measurement.py` and `measure.py` analyze RTT samples.
 
+For induced failovers, recovery timing and the failover report see FAILOVER.md.
+
 For generation, the unit suite, native config validation, and packet-level inspection see TESTING.md. PROJECT_PROPOSAL.md describes the research goals.
