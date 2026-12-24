@@ -14,6 +14,8 @@ INK, MUTED, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
 # Validated for all pairs, so any two can touch. Used for sites and mechanisms.
 SERIES = ("#257de0", "#f47230", "#00b894")
 LABELS = dict(dns="DNS", anycast="Anycast")
+# A flap injects several failures and multipath none, so neither has one recovery time.
+NO_RECOVERY = ("flap", "multipath")
 CAUSES = {"http:timeout": "no response", "http:refused": "connection refused", "http:reset": "connection reset",
           "http:errno-101": "network unreachable", "http:errno-113": "host unreachable",
           "http:truncated": "truncated response", "dns:timeout": "no DNS answer", "dns:rcode-2": "DNS SERVFAIL",
@@ -55,7 +57,7 @@ def run_rows(runs):
                     recovery_s=report["recovery_s"], stable_s=report["stable_s"],
                     outage_total_s=report["outage_total_s"],
                     clients_affected=report["clients_affected"], clients_recovered=report["clients_recovered"],
-                    mapping_changes=report["mapping_changes"],
+                    mapping_changes=report["mapping_changes"], clients_flipping=report["clients_flipping"],
                     classifications=" ".join(f"{k}={v}" for k, v in sorted(report["classifications"].items())),
                     rtt_before_ms=report["rtt_ms"]["before"], rtt_during_ms=report["rtt_ms"]["during"],
                     rtt_after_ms=report["rtt_ms"]["after"],
@@ -99,6 +101,10 @@ def spread(values, digits=1, missing="not recovered"):
     return text
 
 
+def statistics_of(clients, key, digits, scale):
+    return spread([client[key] * scale for client in clients if client[key] is not None], digits, "none")
+
+
 def markdown(header, rows):
     lines = ["| " + " | ".join(header) + " |", "|" + " --- |" * len(header)]
     return "\n".join(lines + ["| " + " | ".join(map(str, row)) + " |" for row in rows]) + "\n"
@@ -114,8 +120,7 @@ def style(axis):
 
 def recovery_chart(plt, runs, path):
     """One dot per run, a range line per mechanism, and open dots for no recovery."""
-    # A flap injects several failures, so one recovery time does not describe it.
-    runs = {key: group for key, group in runs.items() if key[0] != "flap"}
+    runs = {key: group for key, group in runs.items() if key[0] not in NO_RECOVERY}
     if not runs:
         return
     names = [f"{scenario}, TTL {ttl}" for scenario, ttl in runs]
@@ -150,7 +155,7 @@ def recovery_chart(plt, runs, path):
 
 def markers(events, failure, scenario):
     """Pick the events to draw. A flap repeats, so only its first failure is marked."""
-    names = dict(failure="failure", detected="monitor detects", withdraw="route withdrawn", restore="repaired")
+    names = dict(failure="multipath enabled" if scenario == "multipath" else "failure", detected="monitor detects", withdraw="route withdrawn", restore="repaired")
     seen = []
     for event in events:
         when = event["time"] - failure
@@ -176,7 +181,8 @@ def timeline_chart(plt, folder, result, path):
     colors = dict(zip(settings["sites"], SERIES))
     clients = sorted(settings["homes"])
     if len(clients) > 8:  # Large topologies: keep the clients that the failure can move.
-        clients = [name for name in clients if settings["site"] in settings["homes"][name].values()]
+        clients = [name for name in clients if settings["site"] in settings["homes"][name].values()
+                   or any(result["mechanisms"][m]["clients"][name]["mapping_changes"] for m in MECHANISMS)] or clients
     lanes = [(mechanism, client) for mechanism in MECHANISMS for client in clients]
     figure, axis = plt.subplots(figsize=(10, 0.36 * len(lanes) + 1.9))
     left, right = -10, 0
@@ -192,7 +198,7 @@ def timeline_chart(plt, folder, result, path):
             axis.broken_barh(spans, (lane - height / 2, height), facecolor=colors.get(site, INK), linewidth=0)
     for index, (when, label) in enumerate(markers(events, failure, settings["scenario"])):
         axis.axvline(when, color=MUTED, linewidth=1.2, linestyle=(0, (5, 3)), zorder=4)
-        axis.annotate(label if label == "failure" else f"{label}, {when:.1f} s", (when, 1), (4, 4 + 11 * index), xycoords=("data", "axes fraction"),
+        axis.annotate(label if when == 0 else f"{label}, {when:.1f} s", (when, 1), (4, 4 + 11 * index), xycoords=("data", "axes fraction"),
                       textcoords="offset points", fontsize=8, color=MUTED)
     axis.set_yticks(range(len(lanes)), [f"{LABELS[m]}  {client}" for m, client in lanes])
     axis.set_ylim(len(lanes) - 0.5, -0.5)
@@ -204,7 +210,7 @@ def timeline_chart(plt, folder, result, path):
     handles.append(plt.Rectangle((0, 0), 1, 1, color=INK, label="request failed"))
     axis.legend(handles=handles, loc="upper left", bbox_to_anchor=(0, -0.42 / (0.36 * len(lanes) + 0.6)),
                 ncols=len(handles), frameon=False, fontsize=9, labelcolor=MUTED)
-    axis.set_title(f"{settings['scenario']} at {settings['site']}, TTL {settings['ttl']} s", loc="left",
+    axis.set_title(settings["scenario"] + (f" at {settings['site']}" if settings["site"] else "") + f", TTL {settings['ttl']} s", loc="left",
                    color=INK, fontsize=12, pad=52)
     figure.savefig(path, dpi=150, bbox_inches="tight", facecolor="white")
     plt.close(figure)
@@ -243,15 +249,15 @@ def report(runs, charts=True):
              "## Recovery\n",
              "Recovery is the start of the first three consecutive rounds in which at least 95% of clients receive a valid "
              "object, counted after service first drops. Zero means service never dropped. Outage adds up the time below that "
-             "level. A flap injects several failures, so it has an outage time but no single recovery time.\n"]
+             "level. A flap injects several failures and multipath none, so they have no single recovery time.\n"]
     if charts:
         parts.append("![Recovery time for each scenario](charts/recovery.png)\n")
     header = ["Scenario", "TTL", "Runs", "Failed site"]
     parts.append(markdown(
         header + ["DNS recovery (s)", "Anycast recovery (s)", "DNS outage (s)", "Anycast outage (s)",
                   "DNS failed requests", "Anycast failed requests"],
-        [[scenario, ttl, len(group), ", ".join(sorted({r["settings"]["site"] for _, r in group})),
-          *("-" if scenario == "flap" else spread(each(group, m, "recovery_s")) for m in MECHANISMS),
+        [[scenario, ttl, len(group), ", ".join(sorted({r["settings"]["site"] or "none" for _, r in group})),
+          *("-" if scenario in NO_RECOVERY else spread(each(group, m, "recovery_s")) for m in MECHANISMS),
           *(spread(each(group, m, "outage_total_s"), missing="not recovered") for m in MECHANISMS),
           spread([100 * v for v in each(group, "dns", "failed_fraction")]) + "%",
           spread([100 * v for v in each(group, "anycast", "failed_fraction")]) + "%"]
@@ -297,10 +303,29 @@ def report(runs, charts=True):
                            "RTT after (ms)", "Max/mean load before", "Max/mean load after"], rows))
     parts.append("RTT is the median TCP connect time of clients that used the failed site. Classes are defined in FAILOVER.md.\n")
 
+    parts.append("## Flipping\n")
+    parts.append("A second view of the same traces, inspired by Zhang et al., *Characterizing Anycast Flipping* (2025). A client is "
+                 "flipping when more than 10% of its connections after the event miss its most used site. Rows are limited to "
+                 "scenarios with at least one such client. The last four columns are medians over flipping clients.\n")
+    rows = []
+    for (scenario, ttl), group in runs.items():
+        for mechanism in MECHANISMS:
+            clients = [client for value in each(group, mechanism, "clients") for client in value.values()]
+            flipping = [client for client in clients if client["flipping"]]
+            if flipping:
+                resets = sum(value.get("http:reset", 0) for value in each(group, mechanism, "errors"))
+                rows.append([scenario, ttl, LABELS[mechanism], f"{len(flipping)} of {len(clients)}", resets] + [
+                    statistics_of(flipping, key, digits, scale) for key, digits, scale in (
+                        ("off_mode_share", 0, 100), ("mean_time_between_flips_s", 1, 1), ("extra_rtt_ms", 1, 1),
+                        ("flips_per_minute", 1, 1))])
+    parts.append(markdown(["Scenario", "TTL", "Mechanism", "Flipping client traces", "Connection resets", "Off main site (%)",
+                           "Time between flips (s)", "Extra RTT off main site (ms)", "Flips per minute, whole run"], rows)
+                 if rows else "No client was flipping in these runs.\n")
+
     if charts:
         parts.append("## Timelines\n")
         parts.append("Each chart shows the first run of a scenario. With more than eight clients, only those that used the failed "
-                     "site through either mechanism are drawn.\n")
+                     "site or changed site are drawn.\n")
         for scenario, ttl in runs:
             parts.append(f"### {scenario}, TTL {ttl}\n\n{SCENARIOS[scenario]}\n\n"
                          f"![Serving site over time](charts/timeline-{scenario}-ttl{ttl}.png)\n")

@@ -28,6 +28,7 @@ SCENARIOS = {
     "link-down": "Every link of the site goes down, so both ends lose carrier.",
     "link-silent": "Every link of the site drops all packets while it stays up.",
     "flap": "The site repeatedly withdraws and announces the anycast prefix.",
+    "multipath": "Nothing fails. Every router starts to balance connections over equally good BGP paths.",
 }
 
 
@@ -80,7 +81,7 @@ class Watcher:
 class Injector:
     def __init__(self, lab, provider, site, timeline):
         self.lab, self.site, self.timeline = lab, site, timeline
-        self.node = lab.nodes[site]
+        self.node = lab.nodes.get(site)
         self.prefix = lab.stack.providers[provider]["anycast"]
         self.killed = set()
         # Withdrawals can come from the scenario and from the monitor thread.
@@ -128,18 +129,28 @@ class Injector:
         command = next(command for node, command in self.lab.stack.services if node == self.site)
         self.lab.stack.edges[self.site] = self.lab.start_process(self.site, command, "service-restart.log")
 
+    def multipath(self, enabled):
+        """Let paths of equal length share traffic, hashed per connection (addresses and ports)."""
+        for name, node in self.lab.nodes.items():
+            run(node, "sysctl", "-qw", f"net.ipv4.fib_multipath_hash_policy={int(enabled)}")
+            run(node, "vtysh", "--vty_socket", str(self.lab.directory / name), "-c", "configure terminal",
+                "-c", f"router bgp {self.lab.model.routers[name]['asn']}",
+                "-c", ("" if enabled else "no ") + "bgp bestpath as-path multipath-relax")
+
     def fail(self, scenario):
         self.timeline.add("failure", site=self.site, scenario=scenario)
         {"withdraw": lambda: self.announce(False), "flap": lambda: self.announce(False),
          "crash": self.crash, "crash-monitor": self.crash,
-         "link-down": lambda: self.carrier("down"), "link-silent": lambda: self.blackhole(True)}[scenario]()
+         "link-down": lambda: self.carrier("down"), "link-silent": lambda: self.blackhole(True),
+         "multipath": lambda: self.multipath(True)}[scenario]()
 
     def restore(self, scenario):
         self.timeline.add("restore", site=self.site, scenario=scenario)
         # The monitor announces the route again once the server is healthy.
         {"withdraw": lambda: self.announce(True), "flap": lambda: self.announce(True),
          "crash": self.restart, "crash-monitor": self.restart,
-         "link-down": lambda: self.carrier("up"), "link-silent": lambda: self.blackhole(False)}[scenario]()
+         "link-down": lambda: self.carrier("up"), "link-silent": lambda: self.blackhole(False),
+         "multipath": lambda: self.multipath(False)}[scenario]()
 
     def assert_alive(self):
         """Any daemon that died on its own, such as PowerDNS, invalidates the run."""
@@ -176,6 +187,7 @@ def best_paths(lab, clients, prefix):
     for name in clients:
         table = json.loads(lab.vty(name, f"show bgp ipv4 unicast {prefix} json"))
         result[name] = [dict(selected=bool(path.get("bestpath", {}).get("overall")),
+                             multipath=bool(path.get("multipath")),
                              as_path=path.get("aspath", {}).get("string"),
                              local_pref=path.get("locPrf", path.get("localpref")),
                              next_hop=next((hop.get("ip") for hop in path.get("nexthops", [])), None))
@@ -201,7 +213,9 @@ def route_handler(timeline, name, address):
         words = words[1:] if deleted else words
         if not words or words[0].removesuffix("/32") != address:
             return
-        gateway = None if deleted or "via" not in words else words[words.index("via") + 1]
+        # A balanced route lists several next hops.
+        hops = [after for word, after in zip(words, words[1:]) if word == "via"]
+        gateway = None if deleted or not hops else ",".join(sorted(hops))
         if gateway != last[0] or gateway is None:
             timeline.add("route", when, node=name, next_hop=gateway)
         last[0] = gateway
@@ -240,6 +254,8 @@ def experiment(lab, args, output):
     site = args.site or min(popular, key=lambda name: (-popular[name], name))
     if site not in sites:
         raise ValueError(f"Choose a site from {sorted(sites)}")
+    if args.scenario == "multipath":
+        site = None
     print("Baseline", json.dumps(homes), "failing", site, flush=True)
 
     timeline = Timeline()
@@ -275,7 +291,7 @@ def experiment(lab, args, output):
     try:
         # A client with one upstream keeps its next hop, so watch every router.
         for name, node in lab.nodes.items():
-            watchers.append(Watcher(node, ["ip", "monitor", "route"], route_handler(timeline, name, shared)))
+            watchers.append(Watcher(node, ["ip", "-o", "monitor", "route"], route_handler(timeline, name, shared)))
         for name, client in clients.items():
             watchers.append(Watcher(lab.nodes[lab.stack.authority], [
                 sys.executable, str(ROOT / "failover_watch.py"), "authority", "--source", authority,

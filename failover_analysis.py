@@ -105,6 +105,26 @@ def longest_failure(rows, interval):
     return round(longest * interval, 3)
 
 
+def flip_report(rows, share_limit=0.1):
+    """Describe flipping with metrics inspired by Zhang et al., Characterizing Anycast Flipping (2025).
+
+    A flip is a change of site between consecutive successful requests. A client
+    is flipping when more than 10% of its connections miss its most used site.
+    That share ignores time order, so it complements classify().
+    """
+    good = [row for row in rows if row["ok"]]
+    if not good:
+        return dict(flips=0, off_mode_share=None, flipping=False, mean_time_between_flips_s=None, extra_rtt_ms=None)
+    mode = Counter(row["site"] for row in good).most_common(1)[0][0]
+    other = [row["rtt_ms"] for row in good if row["site"] != mode]
+    flips = [b["scheduled"] for a, b in zip(good, good[1:]) if a["site"] != b["site"]]
+    share = len(other) / len(good)
+    extra = median(other) - median(row["rtt_ms"] for row in good if row["site"] == mode) if other else None
+    return dict(flips=len(flips), off_mode_share=round(share, 4), flipping=share > share_limit,
+                mean_time_between_flips_s=round((flips[-1] - flips[0]) / (len(flips) - 1), 3) if len(flips) > 1 else None,
+                extra_rtt_ms=None if extra is None else round(extra, 3))
+
+
 def client_report(rows, failure, cut, failed_site, interval):
     before = [row for row in rows if row["scheduled"] < cut]
     after = [row for row in rows if row["scheduled"] >= cut]
@@ -126,7 +146,7 @@ def client_report(rows, failure, cut, failed_site, interval):
         last_failed_site_success_s=round(old[-1] - failure, 3) if old else None,
         rtt_before_ms=median(row["rtt_ms"] for row in before if row["ok"]),
         rtt_after_ms=median(row["rtt_ms"] for row in after if row["ok"] and row["site"] == runs[-1][0])
-        if runs else None)
+        if runs else None, **flip_report(after))
 
 
 def mechanism_report(rows, failure, cut, failed_site, sites, interval):
@@ -166,6 +186,7 @@ def mechanism_report(rows, failure, cut, failed_site, sites, interval):
                               for report in reports.values()),
         classifications=dict(Counter(report["classification"] for report in reports.values())),
         mapping_changes=sum(report["mapping_changes"] for report in reports.values()),
+        clients_flipping=sum(report["flipping"] for report in reports.values()),
         rtt_ms=dict(before=rtt(before), during=rtt(changing), after=rtt(steady)),
         load=dict(before=balance(before, sites), after=balance(steady, sites)),
         clients=reports)

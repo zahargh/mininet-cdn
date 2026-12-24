@@ -5,8 +5,10 @@ import sys
 import time
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 
-from failover_analysis import analyze, balance, classify, outages
+from failover import route_handler
+from failover_analysis import analyze, balance, classify, flip_report, outages
 from failover_probe import encode_query, parse_answer, parse_response
 from run_failover import plan
 
@@ -39,6 +41,39 @@ class ClassificationTests(unittest.TestCase):
         slow = "A" * 40 + "B" * 40 + "A" * 40 + "B" * 40
         self.assertEqual(classify(trace(slow)), "multi_step")
         self.assertEqual(classify(trace(slow), window_s=100), "flapping")
+
+
+class FlipTests(unittest.TestCase):
+    def test_share_and_spacing(self):
+        rows = trace("AABAABAAAA")
+        for row in rows:
+            row["rtt_ms"] = 60.0 if row["site"] == "B" else 10.0
+        report = flip_report(rows)
+        self.assertEqual((report["flips"], report["off_mode_share"], report["flipping"]), (4, 0.2, True))
+        self.assertEqual((report["mean_time_between_flips_s"], report["extra_rtt_ms"]), (1.333, 50))
+
+    def test_rare_change_is_not_flipping(self):
+        self.assertFalse(flip_report(trace("A" * 19 + "B"))["flipping"])
+        self.assertFalse(flip_report(trace("...."))["flipping"])
+
+    def test_share_alone_cannot_separate_a_failover(self):
+        # Half of the connections use each site, but there is only one change.
+        rows = trace("AAAAABBBBB")
+        self.assertTrue(flip_report(rows)["flipping"])
+        self.assertEqual(classify(rows), "single_failover")
+
+
+class RouteTests(unittest.TestCase):
+    def test_balanced_route(self):
+        seen = []
+        timeline = SimpleNamespace(add=lambda kind, when, **fields: seen.append(fields["next_hop"]))
+        handle = route_handler(timeline, "t1", "203.0.113.1")
+        for line in ("203.0.113.1 nhid 9 via 10.0.0.2 dev a proto bgp metric 20",
+                     "198.51.100.11 via 10.0.0.6 dev b proto bgp",
+                     "203.0.113.1 nhid 12 proto bgp metric 20 \\\tnexthop via 10.0.0.6 dev b weight 1 \\\tnexthop via 10.0.0.2 dev a weight 1",
+                     "Deleted 203.0.113.1 nhid 12 proto bgp metric 20"):
+            handle(line, 0)
+        self.assertEqual(seen, ["10.0.0.2", "10.0.0.2,10.0.0.6", None])
 
 
 class RecoveryTests(unittest.TestCase):
@@ -114,9 +149,9 @@ class ReportTests(unittest.TestCase):
 class PlanTests(unittest.TestCase):
     def test_matrix(self):
         jobs = plan(3)
-        self.assertEqual((len(jobs), len(set(jobs))), (27, 27))
+        self.assertEqual((len(jobs), len(set(jobs))), (30, 30))
         self.assertEqual({ttl for scenario, ttl, _ in jobs if scenario == "withdraw"}, {20})
-        self.assertEqual(len(plan(2, [20])), 12)
+        self.assertEqual(len(plan(2, [20])), 14)
         self.assertEqual(plan(1, [20], ["flap"]), [("flap", 20, 1)])
 
 

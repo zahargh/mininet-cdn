@@ -19,7 +19,8 @@ TESTING.md. Charts also need python3-matplotlib.
 | crash-monitor | As crash, plus a monitor on the site that withdraws the route after three failed checks, one second apart. | Cost of detection against cost of withdrawal. |
 | link-down | Every link of the site is set down, so both ends lose carrier. | Fast session teardown. |
 | link-silent | Every link of the site drops all packets while it stays up. | Detection by the BGP hold timer (9 s here). |
-| flap | The site withdraws and announces the prefix in cycles. | Repeated catchment changes. |
+| flap | The site withdraws and announces the prefix in cycles. | Flipping caused by an unstable route. |
+| multipath | Nothing fails. Every router starts to balance connections over BGP paths of equal length. | Flipping caused by load balancing. |
 
 By default the site serving the most clients fails. Choose another with
 `--site`. Add `--restore-after` to repair it and observe the return. Use
@@ -64,6 +65,18 @@ site used just before the current one.
 
 The thresholds are choices for this lab, not values taken from a paper.
 
+**Flipping metrics** give a second view, inspired by Zhang et al., *Characterizing
+Anycast Flipping: Prevalence and Impact* (2025, doi 10.1007/978-3-031-85960-1_15).
+For connections after the event the report gives the share that misses the client's
+most used site, the mean time between changes, and the extra RTT away from the
+most used site. As in their CDN experiment, a client is flipping when that share
+exceeds 10%. The share ignores order, so a slow failover can look like flipping.
+The trace classes above keep the order and separate the two.
+
+This is not a reproduction of that study. It observes flipping on the Internet and
+names load balancing and BGP multipath as likely causes. Here each cause is switched
+on alone, on a known topology, so its effect can be measured directly.
+
 ## Output
 
 Each run directory holds `probe-CLIENT.jsonl`, `events.jsonl` and `result.json`.
@@ -79,3 +92,5 @@ The report command recomputes all metrics from the raw rows and writes
 - Equal BGP paths are separated by FRR's tie-breakers, which can depend on
   arrival order. The fallback site can differ between runs of one scenario.
 - Overload is not covered. An overloaded edge stays reachable here.
+- multipath balances only BGP paths of equal length and equal policy, per
+  connection. Whether any client flips depends on the topology.
