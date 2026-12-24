@@ -68,8 +68,8 @@ Everything is additive to the existing phase-one lab and ECS/cache experiments.
    - `compare_methods.py` — baseline, oracle-latency, realistic-local-pref and
      site-selection in one lab with a shared candidate RTT matrix so unchanged
      paths compare without run-to-run ping noise.
-6. **Visual guide**: `local_pref_guide.gif`, `local_pref_guide.html` and
-   `LOCAL_PREF_GUIDE.md` show one measured decision (`ispmh`) step by step.
+6. **Walkthrough**: `LOCAL_PREF_GUIDE.md` shows one measured decision (`ispmh`)
+   step by step.
 
 ## Commands
 

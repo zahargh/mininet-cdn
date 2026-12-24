@@ -58,5 +58,5 @@ Related papers and phase report:
 - **BAUP** — Wei et al., TMA 2020,
   [Bidirectional Anycast/Unicast Probing](https://dl.ifip.org/db/conf/tma/tma2020/tma2020-camera-paper08.pdf)
   (next paper: anycast vs unicast latency probing and routing diagnosis).
-- Full phase report: `reports/local-pref/REPORT.md`; visual guide:
-  `local_pref_guide.gif` / `local_pref_guide.html`.
+- Full phase report: `reports/local-pref/REPORT.md`; written walkthrough:
+  `LOCAL_PREF_GUIDE.md`.

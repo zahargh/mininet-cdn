@@ -1,7 +1,4 @@
-# Realistic local-preference visual guide
-
-Visual walkthrough: [local_pref_guide.gif](local_pref_guide.gif) (7 slides) or
-interactive [local_pref_guide.html](local_pref_guide.html) (arrow keys to step).
+# Realistic local-preference walkthrough
 
 Example uses the scaled fixture decision for agent AS `ispmh` (AS 64526).
 
