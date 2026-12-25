@@ -4,12 +4,16 @@ import json
 import re
 import statistics
 import time
+from dataclasses import asdict
+from pathlib import Path
 
 from bgp_dataset import BGPDataset, ObservedRoute
 from lab import main as launch
+from delivery import DEFAULT_THRESHOLD, MODES
 from measurement import MeasurementSample
 from node_command import run
-from stack_checks import Client, check_stack, eventually
+from stack_checks import Client, check_stack
+from experiments import demo_workload, wait_for_site
 
 TASKS = ("environment", "topology", "bgp", "dataset", "anycast", "dns", "resolver",
          "measurements", "integrated")
@@ -41,7 +45,16 @@ def median_rtt(client, address):
     return statistics.median(samples)
 
 
+def get_as_path(lab, node, address):
+    data = json.loads(lab.vty(node, f"show bgp ipv4 unicast {address}/32 json"))
+    for path in data.get("paths", []):
+        if path.get("bestpath", {}).get("overall"):
+            return tuple(map(int, path["aspath"]["string"].split()))
+    return ()
+
+
 def service_demo(lab, task):
+    samples = []
     for node, router in lab.model.routers.items():
         if router.get("role") != "client":
             continue
@@ -51,7 +64,7 @@ def service_demo(lab, task):
             any_name = "any." + spec["zone"]
             sites = lab.stack.sites(provider)
             # Wait for the daemons and PowerDNS's asynchronous edge health probes.
-            eventually(lambda: client.lookup(dns_name) in sites.values(), True)
+            wait_for_site(lab, client, dns_name, sites)
             if task == "resolver":
                 for delay in (0, 1, lab.stack.ttl + 1):
                     time.sleep(delay)
@@ -60,6 +73,7 @@ def service_demo(lab, task):
                 continue
             names = {"dns": [dns_name], "anycast": [any_name],
                      "measurements": [dns_name, any_name]}[task]
+            candidates = {}
             if task == "measurements":
                 candidates = {site: median_rtt(client, addr) for site, addr in sites.items()}
             for name in names:
@@ -70,8 +84,12 @@ def service_demo(lab, task):
                 print(node, name, address, site, cache)
                 if task == "measurements":
                     mechanism = "dns" if name == dns_name else "anycast"
-                    sample = MeasurementSample(node, mechanism, name, site, candidates[site], candidates)
+                    sample = MeasurementSample(node, mechanism, name, site, candidates[site],
+                            candidates, as_path=get_as_path(lab, node, address))
+                    samples.append(asdict(sample))
                     print(json.dumps(sample.analyze()))
+    if task == "measurements":
+        (lab.directory / "measurements.json").write_text(json.dumps(samples, indent=2) + "\n")
 
 
 def show(lab, selected):
@@ -94,13 +112,24 @@ def show(lab, selected):
                         replay(lab, node, prefix)
         elif task == "integrated":
             check_stack(lab)
+        elif task == "workload":
+            demo_workload(lab)
         else:
             service_demo(lab, task)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--task", choices=("all", *TASKS), default="all")
+    parser.add_argument("--config", type=Path, default=Path(__file__).with_name("topology.stack.json"))
+    parser.add_argument("--timeout", type=float, default=90, help="BGP convergence timeout in seconds")
+    parser.add_argument("--task", choices=("all", "workload", *TASKS), default="all")
     parser.add_argument("--no-ecs", action="store_true")
+    parser.add_argument("--delivery-mode", choices=MODES, default="mixed")
+    parser.add_argument("--dns-threshold-bytes", type=int, default=DEFAULT_THRESHOLD)
     args = parser.parse_args()
-    launch(["--no-ecs"] if args.no_ecs else [], demonstration=lambda lab: show(lab, args.task))
+    options = ["--config", str(args.config), "--timeout", str(args.timeout),
+               "--delivery-mode", args.delivery_mode,
+               "--dns-threshold-bytes", str(args.dns_threshold_bytes)]
+    if args.no_ecs:
+        options.append("--no-ecs")
+    launch(options, demonstration=lambda lab: show(lab, args.task))
